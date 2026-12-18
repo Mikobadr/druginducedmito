@@ -566,6 +566,14 @@
       .bmj-banner-title { font-size:1.18rem; }
     }
 
+    /* Announcement card with multiple links (non-anchor wrapper) */
+    .bmj-banner.bmj-banner--multi:hover { transform:none; }
+    .bmj-banner-links { flex-shrink:0; display:flex; flex-direction:column; align-items:flex-start; gap:0.65rem; }
+    .bmj-banner-links a { display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:600; color:var(--e2-text); text-decoration:none; white-space:nowrap; transition:color 0.2s; }
+    .bmj-banner-links a:hover { color:var(--e1); }
+    .bmj-banner-links a:focus-visible { outline:2px solid var(--e1); outline-offset:3px; border-radius:4px; }
+    @media (max-width:680px) { .bmj-banner-links { flex-direction:row; flex-wrap:wrap; gap:0.6rem 1.4rem; } }
+
     /* ══ FOOTER ══ */
     footer { background:radial-gradient(ellipse at 28% 0%,rgba(42,122,86,0.035) 0%,transparent 48%),linear-gradient(180deg,var(--bg-floor) 0%,#060F0B 100%); border-top:1px solid rgba(30,92,62,0.10); padding:3rem 2.5rem 1.8rem; }
     .footer-inner { max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.4rem; }
@@ -860,7 +868,7 @@
         <div class="hero-badges">
           <div class="hero-badge">
             <i class="fas fa-file-contract"></i>
-            <span>FDA Docket <strong>FDA-2026-P-5116</strong> — Citizen Petition Accepted</span>
+            <span>FDA Docket <strong>FDA-2026-P-5116</strong> — Interim FDA Response Received · Decision Pending</span>
           </div>
           <div class="hero-badge">
             <i class="fas fa-file-contract"></i>
@@ -898,14 +906,32 @@
       </div>
     </section>
 
-    <!-- NEW CITIZEN PETITION BANNER (gepotidacin / zoliflodacin) -->
+    <!-- ORIGINAL CITIZEN PETITION BANNER (FDA-2026-P-5116) -->
+    <section class="bmj-banner-wrap" style="padding-top:1.2rem;" id="pn-cp1">
+      <div class="section-inner">
+        <div class="bmj-banner bmj-banner--multi">
+          <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
+          <div class="bmj-banner-body">
+            <div class="bmj-banner-label">Regulatory Advocacy · May 2026</div>
+            <div class="bmj-banner-title">FDA Citizen Petition — Fluoroquinolone-Associated Disability</div>
+            <div class="bmj-banner-text"><strong>FDA Docket FDA-2026-P-5116.</strong> Calling for informed consent, clinician education, recognition of multisystem and mitochondrial injury, and long-term surveillance of patients experiencing persistent adverse effects following fluoroquinolone exposure. FDA interim response received November 2, 2026. Substantive decision pending.</div>
+          </div>
+          <div class="bmj-banner-links">
+            <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">Read Citizen Petition <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener">Submit Public Comment <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECOND CITIZEN PETITION BANNER (gepotidacin / zoliflodacin) -->
     <section class="bmj-banner-wrap" style="padding-top:1.2rem;">
       <div class="section-inner">
         <a href="#pn-cp2" class="bmj-banner">
           <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
           <div class="bmj-banner-body">
             <div class="bmj-banner-label">Regulatory Advocacy · December 17, 2026</div>
-            <div class="bmj-banner-title">New FDA Citizen Petition Submitted</div>
+            <div class="bmj-banner-title">Second FDA Citizen Petition — Gepotidacin &amp; Zoliflodacin</div>
             <div class="bmj-banner-text"><strong>Gepotidacin (Blujepa) &amp; Zoliflodacin (Nuzolvence).</strong> Applying four decades of fluoroquinolone evidence to the safety assessment and risk management of newly approved antibiotics. Calling for mitochondrial safety assessments, informed consent, clinician education and longitudinal surveillance. FDA docket assignment pending.</div>
           </div>
           <div class="bmj-banner-go">See the historical connection <i class="fas fa-arrow-down" aria-hidden="true"></i></div>
@@ -1027,7 +1053,7 @@
                 <div class="reg-year" style="color:var(--e1);">2026</div>
                 <div>
                   <h4>FDA Citizen Petition — Enhanced Informed Consent</h4>
-                  <p>Docket FDA-2026-P-5116 accepted for filing. Requests stronger informed-consent language and improved patient-facing risk communication to reflect what the regulatory record already documents.</p>
+                  <p>Docket FDA-2026-P-5116. Requests stronger informed-consent language and improved patient-facing risk communication to reflect what the regulatory record already documents. FDA interim response received November 2, 2026; decision pending.</p>
                 </div>
               </div>
             </div>
@@ -1175,7 +1201,7 @@
 
           <!-- 2026 -->
           <div class="dt-row">
-            <div class="dt-left dt-left-multi"><div class="dt-card dt-card-key"><h4>FDA Petition FDA-2026-P-5116 accepted</h4><p>Citizen Petition requesting enhanced informed consent for systemic fluoroquinolones accepted for filing. Open for public comment. The regulatory record and the molecular science are finally being brought into alignment.</p><span class="dt-tag dt-tag-key">Petition filed · Now</span></div><div class="dt-card"><h4>French HAS begins clinician information sheet</h4><p>After a 2024 formal alert from patient representatives, France's Haute Autorité de Santé concluded that current evidence could not yet support formal management guidelines, and instead began a clinician information sheet on recognizing, reporting, and managing serious fluoroquinolone adverse effects, including FQAD.</p><span class="dt-tag">Information sheet · Jan 2026</span></div></div>
+            <div class="dt-left dt-left-multi"><div class="dt-card dt-card-key"><h4>FDA Petition FDA-2026-P-5116 — interim response received</h4><p>Citizen Petition requesting enhanced informed consent for systemic fluoroquinolones. FDA interim response received November 2, 2026; decision pending. Public comments remain open. The regulatory record and the molecular science are finally being brought into alignment.</p><span class="dt-tag dt-tag-key">Petition filed · Now</span></div><div class="dt-card"><h4>French HAS begins clinician information sheet</h4><p>After a 2024 formal alert from patient representatives, France's Haute Autorité de Santé concluded that current evidence could not yet support formal management guidelines, and instead began a clinician information sheet on recognizing, reporting, and managing serious fluoroquinolone adverse effects, including FQAD.</p><span class="dt-tag">Information sheet · Jan 2026</span></div></div>
             <div class="dt-center"><div class="dt-year">2026</div><div class="dt-dot dt-dot-both dt-dot-landmark"></div></div>
             <div class="dt-right"><div class="dt-card dt-card-sci dt-card-key expandable" data-id="m2026"><div class="dt-card-top"><h4>Mitochondrial vulnerability confirmed independently — cardiac</h4><span class="expand-icon"><i class="fas fa-plus"></i></span></div><p>Mori et al. (Nature Communications, 2026) demonstrate that subclinical mitochondrial vulnerability — clinically silent at baseline — can be unmasked by biological stress, triggering cardiac dysfunction through mitochondrial ROS and necroptosis.</p><span class="dt-tag dt-tag-key">★ Independent validation</span><div class="dt-expand" id="m2026"><div class="dt-expand-inner"><p><strong>Why it matters for FQAD/DIMD:</strong> Mori 2026 comes from a completely independent research group studying a completely different exposure and arrives at the same conclusion: pre-existing mitochondrial vulnerability is a real, measurable risk factor that standard safety evaluation does not account for. Subclinical dysfunction, compensated at baseline, was unmasked under stress and produced organ damage. This is the second-hit phenomenon in a different context — and when two independent groups using different methods studying different exposures converge on the same mechanism, the scientific argument becomes substantially stronger.</p><p><strong>Key reference:</strong> Mori G, et al. Mitochondrial vulnerability underlies myocarditis from COVID-19 mRNA vaccine. <em>Nature Communications.</em> 2026. DOI: 10.1038/s41467-026-71295-1.</p></div></div></div></div>
           </div>
@@ -2182,7 +2208,7 @@
             <div class="petition-callout">
               <div class="pc-label">FDA Citizen Petition · Docket FDA-2026-P-5116</div>
               <div class="pc-title">Requesting Enhanced Informed Consent for Systemic Fluoroquinolone Antibiotics</div>
-              <div class="pc-meta">Accepted for filing · Open for public comment on regulations.gov · DOI: 10.5281/zenodo.20128765</div>
+              <div class="pc-meta">Interim FDA response received · Decision pending · Public comments open on regulations.gov · DOI: 10.5281/zenodo.20128765</div>
               <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">
                 <i class="fas fa-arrow-up-right-from-square"></i>
                 Read the Petition
