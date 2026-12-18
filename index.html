@@ -343,6 +343,87 @@
     .bmj-announce-text strong { color:var(--t1); font-weight:500; }
     .bmj-announce .btn-primary { padding:12px 28px; font-size:0.92rem; white-space:nowrap; }
 
+    /* ══ HOMEPAGE BANDS — Clinical & Scientific Engagement / Regulatory Advocacy ══
+       Reusable: each band = .home-band > .home-band-head + content.
+       Amber is reserved for regulatory status; bright green (--e1) for open public comment. */
+    :root {
+      --status-amber:        #E2BD6B;
+      --status-amber-bg:     rgba(226,189,107,0.09);
+      --status-amber-border: rgba(226,189,107,0.30);
+    }
+    .home-band { padding:0; border-top:1px solid var(--e3-border-lift); }
+    .home-band-head { max-width:1100px; margin:0 auto; padding:2.6rem 2.5rem 0; }
+    .home-band-label {
+      display:flex; align-items:center; gap:1rem;
+      font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:700;
+      letter-spacing:0.16em; text-transform:uppercase; color:var(--e2-text);
+    }
+    .home-band-label::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--e3-border-lift), transparent); }
+    .home-band-title { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(1.6rem,3vw,2.1rem); line-height:1.15; letter-spacing:-0.01em; color:var(--t1); margin-top:1.1rem; }
+    .home-band-intro { font-size:0.95rem; line-height:1.65; font-weight:300; color:var(--t2); max-width:720px; margin-top:0.55rem; }
+
+    /* Clinical & Scientific Engagement — reuses the existing BMJ block unchanged */
+    .home-band--engage {
+      background:
+        radial-gradient(ellipse at 100% 60%, rgba(61,158,114,0.08) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(16,48,30,0.62), rgba(10,30,20,0.72));
+    }
+    .home-band--engage .bmj-announce { background:none; border-top:none; padding-top:1.6rem; padding-bottom:2.6rem; }
+
+    /* Regulatory Advocacy */
+    .home-band--reg {
+      background:
+        radial-gradient(ellipse at 0% 40%, rgba(42,122,86,0.07) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(20,60,40,0.55), rgba(12,38,24,0.65));
+      border-bottom:1px solid var(--e3-border);
+      padding-bottom:2.8rem;
+    }
+    .reg-grid {
+      max-width:1100px; margin:0 auto; padding:1.8rem 2.5rem 0;
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap:1.3rem; align-items:stretch;
+    }
+    .reg-card {
+      display:flex; flex-direction:column;
+      background:linear-gradient(135deg, rgba(16,40,28,0.92), rgba(12,30,20,0.96));
+      border:1px solid var(--e3-border-lift); border-radius:16px;
+      padding:1.6rem 1.7rem 1.5rem;
+      box-shadow:inset 0 1px 0 rgba(42,122,86,0.055);
+    }
+    .reg-eyebrow { font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.45rem; }
+    .reg-title { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.55rem; line-height:1.2; color:var(--t1); }
+    .reg-subtitle { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.1rem; color:var(--e2-text); margin-top:0.2rem; }
+    .reg-status {
+      align-self:flex-start; margin:0.9rem 0 1rem;
+      background:var(--status-amber-bg); border:1px solid var(--status-amber-border);
+      border-radius:9px; padding:0.45rem 0.8rem;
+      font-size:0.84rem; font-weight:500; line-height:1.4; color:var(--status-amber);
+    }
+    .reg-status-key { font-weight:700; letter-spacing:0.03em; }
+    .reg-text { font-size:0.9rem; line-height:1.7; font-weight:300; color:var(--t2); margin-bottom:0.8rem; }
+    .reg-text--update { color:var(--t1); }
+    .reg-open-comment {
+      display:flex; align-items:center; gap:0.7rem; margin:0.4rem 0 0;
+      background:rgba(61,158,114,0.13); border:1px solid rgba(61,158,114,0.50);
+      border-left:4px solid var(--e1); border-radius:10px; padding:0.75rem 1rem;
+      font-size:0.95rem; color:var(--t1);
+    }
+    .reg-open-comment i { color:var(--e1); font-size:1.05rem; }
+    .reg-open-comment strong { color:#7FD3A8; font-weight:600; }
+    .reg-actions { display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; margin-top:auto; padding-top:1.3rem; }
+    .reg-card .btn-primary, .reg-card .petition-btn { padding:11px 24px; font-size:0.9rem; }
+    .reg-card .btn-primary:focus-visible, .reg-card .petition-btn:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
+    @media (max-width:1024px) { .home-band-head { padding:2.2rem 2rem 0; } .reg-grid { padding:1.6rem 2rem 0; } }
+    @media (max-width:680px) {
+      .home-band-head { padding:1.8rem 1.2rem 0; }
+      .home-band-label { font-size:0.7rem; letter-spacing:0.12em; }
+      .reg-grid { padding:1.4rem 1.2rem 0; gap:1rem; }
+      .reg-card { padding:1.3rem 1.2rem 1.2rem; }
+      .reg-title { font-size:1.3rem; }
+      .reg-actions { flex-direction:column; align-items:stretch; }
+      .reg-card .btn-primary, .reg-card .petition-btn { justify-content:center; width:100%; }
+      .home-band--engage .bmj-announce { padding-bottom:1.8rem; }
+    }
+
     /* ══ SHARED SECTIONS ══ */
     section { padding:5.5rem 2.5rem; position:relative; overflow:hidden; }
     .section-inner { max-width:1100px; margin:0 auto; position:relative; z-index:2; overflow-x:hidden; box-sizing:border-box; }
@@ -732,53 +813,82 @@
       </div>
     </section>
 
-    <!-- BMJ FUTURE HEALTH EUROPE 2026 ANNOUNCEMENT -->
-    <div class="bmj-announce">
-      <div class="bmj-announce-inner">
-        <div class="bmj-announce-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
-        <div>
-          <div class="bmj-announce-label">BMJ Future Health Europe 2026</div>
-          <h2 class="bmj-announce-title">Missed. Untracked. Uncounted.</h2>
-          <div class="bmj-announce-date">Virtual Problem Clinic | Held November 17, 2026</div>
-          <p class="bmj-announce-text">A collaborative discussion addressing three critical questions surrounding fluoroquinolone-associated disability (FQAD) and fluoroquinolone toxicity: Why are patients missed, why are they not tracked, and why do they remain uncounted? <strong>Thank you to all who joined the virtual BMJ Problem Clinic on November 17, 2026. The recap and slides are now online.</strong></p>
+    <!-- ═══════════════════════════════════════════════════════════
+         CLINICAL & SCIENTIFIC ENGAGEMENT
+         To add a future presentation or collaboration: duplicate a
+         .bmj-announce block inside .engage-list below.
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="home-band home-band--engage" role="region" aria-labelledby="engage-heading">
+      <div class="home-band-head">
+        <h2 class="home-band-label" id="engage-heading">Clinical &amp; Scientific Engagement</h2>
+      </div>
+      <div class="engage-list">
+
+        <!-- BMJ FUTURE HEALTH EUROPE 2026 ANNOUNCEMENT -->
+        <div class="bmj-announce">
+          <div class="bmj-announce-inner">
+            <div class="bmj-announce-icon"><i class="fas fa-video" aria-hidden="true"></i></div>
+            <div>
+              <div class="bmj-announce-label">BMJ Future Health Europe 2026</div>
+              <h3 class="bmj-announce-title">Missed. Untracked. Uncounted.</h3>
+              <div class="bmj-announce-date">Virtual Problem Clinic | Held November 17, 2026</div>
+              <p class="bmj-announce-text">A collaborative discussion addressing three critical questions surrounding fluoroquinolone-associated disability (FQAD) and fluoroquinolone toxicity: Why are patients missed, why are they not tracked, and why do they remain uncounted? <strong>Thank you to all who joined the virtual BMJ Problem Clinic on November 17, 2026. The recap and slides are now online.</strong></p>
+            </div>
+            <a href="bmj-2026.html#clinic" class="btn-primary">See the Recap <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
-        <a href="bmj-2026.html#clinic" class="btn-primary">See the Recap <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+
       </div>
     </div>
 
-    <!-- PETITION BANNER -->
-    <div class="petition-banner">
-      <div class="petition-inner">
-        <div class="petition-icon">📋</div>
-        <div>
-          <div class="petition-label">Official Filing — U.S. Food &amp; Drug Administration</div>
-          <div class="petition-title">FDA Citizen Petition Officially Accepted for Filing</div>
-          <div class="petition-docket">
-            Docket No. <strong>FDA-2026-P-5116</strong> &nbsp;·&nbsp;
-            Requesting stronger informed-consent language and improved patient-facing risk communication
-            for fluoroquinolone antibiotics. Now open for public comment on regulations.gov.
+    <!-- ═══════════════════════════════════════════════════════════
+         REGULATORY ADVOCACY
+         To add a future petition: duplicate one <article class="reg-card">
+         inside .reg-grid. To update a status, edit the text inside
+         .reg-status. To update a link, edit the href on the button.
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="home-band home-band--reg" role="region" aria-labelledby="reg-heading">
+      <div class="home-band-head">
+        <h2 class="home-band-label" id="reg-heading">Regulatory Advocacy</h2>
+        <h3 class="home-band-title">FDA Citizen Petitions</h3>
+        <p class="home-band-intro">Advancing drug safety, regulatory accountability, patient protection and recognition of drug-induced mitochondrial dysfunction.</p>
+      </div>
+
+      <div class="reg-grid">
+
+        <!-- PETITION I -->
+        <article class="reg-card" aria-labelledby="petition-1-title">
+          <div class="reg-eyebrow">Petition I &nbsp;·&nbsp; FDA-2026-P-5116</div>
+          <h4 class="reg-title" id="petition-1-title">Fluoroquinolone Antibiotics</h4>
+          <p class="reg-status"><span class="reg-status-key">Status:</span> Interim FDA Response Received — Final Decision Pending</p>
+          <p class="reg-text">Requesting stronger informed consent, clinician education, expanded safety labeling and longitudinal surveillance for fluoroquinolone-associated disability and toxicity.</p>
+          <p class="reg-text reg-text--update">The 180-day response period has elapsed. On November 2, 2026, the FDA issued an interim response citing complex issues requiring extensive review. A final determination remains pending.</p>
+          <div class="reg-open-comment">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+            <span><strong>Public comments remain open.</strong></span>
           </div>
-        </div>
-        <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener" class="petition-btn">View Petition on Regulations.gov <i class="fas fa-arrow-right"></i></a>
+          <div class="reg-actions">
+            <a href="https://www.regulations.gov/docket/FDA-2026-P-5116" target="_blank" rel="noopener" class="btn-primary reg-btn-comment">Submit a Public Comment <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a href="https://www.regulations.gov/docket/FDA-2026-P-5116" target="_blank" rel="noopener" class="petition-btn">View FDA Docket <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <!-- PETITION II -->
+        <article class="reg-card" aria-labelledby="petition-2-title">
+          <div class="reg-eyebrow">Petition II &nbsp;·&nbsp; Submitted December 17, 2026</div>
+          <h4 class="reg-title" id="petition-2-title">Gepotidacin &amp; Zoliflodacin</h4>
+          <p class="reg-subtitle">Blujepa &amp; Nuzolvence</p>
+          <p class="reg-status"><span class="reg-status-key">Status:</span> FDA Docket Assignment Pending</p>
+          <p class="reg-text">Challenging the adequacy of safety assessments and risk-management decisions for two newly approved antibiotics where ciprofloxacin and the fluoroquinolone class were invoked as safety comparators.</p>
+          <p class="reg-text">Applying four decades of fluoroquinolone scientific, clinical and regulatory evidence to calls for mitochondrial safety assessments, regulatory safeguards, informed consent, clinician education and longitudinal surveillance.</p>
+          <div class="reg-actions">
+            <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener" class="petition-btn">Read the Petition <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
       </div>
     </div>
 
-    <!-- PETITION BANNER 2 — gepotidacin / zoliflodacin (filed Dec 17, 2026) -->
-    <div class="petition-banner" style="border-top:none;">
-      <div class="petition-inner">
-        <div class="petition-icon">📋</div>
-        <div>
-          <div class="petition-label">Regulatory Advocacy · December 17, 2026</div>
-          <div class="petition-title">New FDA Citizen Petition Submitted</div>
-          <div class="petition-docket">
-            <strong>Gepotidacin (Blujepa) &amp; Zoliflodacin (Nuzolvence)</strong><br>
-            Applying four decades of fluoroquinolone evidence to the safety assessment and risk management of newly approved antibiotics. Calling for mitochondrial safety assessments, informed consent, clinician education and longitudinal surveillance.
-            <br><em>FDA docket assignment pending.</em>
-          </div>
-        </div>
-        <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener" class="petition-btn">Read the Petition <i class="fas fa-arrow-up-right-from-square"></i></a>
-      </div>
-    </div>
 
     <!-- WHAT IS DIMD -->
     <section class="what-is-dimd">
