@@ -191,6 +191,10 @@
       .petition-connect p { font-size:1rem; }
     }
 
+    .pc-progress { background:rgba(10,28,18,0.55); border:1px solid var(--e3-border); border-left:3px solid var(--e2); border-radius:12px; padding:1rem 1.3rem; margin-bottom:1.5rem; }
+    .pc-progress-label { font-size:0.70rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.4rem; }
+    .pc-progress p { font-size:0.92rem; color:var(--t2); line-height:1.7; font-weight:300; }
+
     /* What the petition requests */
     .petition-requests { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.5rem; }
     .request-card { background:rgba(12,30,20,0.70); border:1px solid var(--e3-border); border-radius:13px; padding:1.2rem 1.4rem; display:flex; gap:12px; align-items:flex-start; transition:border-color 0.3s; }
@@ -736,14 +740,18 @@
           <div class="petition-card-header">
             <div class="petition-card-icon">🏷️</div>
             <div class="petition-card-meta">
-              <div class="pc-status">Submitted · CDC / NCHS</div>
+              <div class="pc-status">Under Review · CDC / NCHS</div>
               <h3>Proposal for a Dedicated ICD-10-CM Diagnosis Code for FQAD</h3>
-              <div class="pc-docket">ICD-10-CM Coordination and Maintenance Committee &nbsp;·&nbsp; Submitted for consideration at the March 2027 meeting &nbsp;·&nbsp; Agenda decision expected December 5, 2026</div>
+              <div class="pc-docket">ICD-10-CM Coordination and Maintenance Committee &nbsp;·&nbsp; Submitted for consideration at the March 2027 meeting</div>
             </div>
           </div>
           <p class="petition-body">
             Existing ICD-10-CM codes can record that a fluoroquinolone caused an adverse effect. They cannot record the serious, multisystem disability itself. Without a diagnosis code, persistent fluoroquinolone-associated disability is scattered across unrelated symptom codes, and patients cannot be identified, counted, or followed. This proposal asks CDC's National Center for Health Statistics to create a dedicated diagnosis code for FQAD — because <strong>what cannot be coded cannot be counted.</strong>
           </p>
+          <div class="pc-progress">
+            <div class="pc-progress-label">December 10, 2026 — NCHS Review Update</div>
+            <p>CDC's National Center for Health Statistics has assigned a Medical Classification Specialist to work on the proposal submitted for consideration at the March 2027 Coordination and Maintenance Committee meeting. A further update is expected during the first week of January 2027.</p>
+          </div>
           <div class="petition-actions">
             <a href="https://doi.org/10.5281/zenodo.24121171" target="_blank" rel="noopener" class="btn-petition-primary">
               <i class="fas fa-arrow-up-right-from-square"></i> Read the Proposal
