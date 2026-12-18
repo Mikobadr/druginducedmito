@@ -165,6 +165,32 @@
     .petition-docket-pill { display:inline-flex; align-items:center; gap:7px; background:rgba(42,122,86,0.08); border:1px solid rgba(42,122,86,0.20); border-radius:9999px; padding:6px 14px; font-size:0.80rem; color:var(--t3); }
     .petition-docket-pill strong { color:var(--e2-text); font-weight:600; }
 
+    /* ══ FDA CITIZEN PETITIONS — side-by-side pair ══ */
+    .petition-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:stretch; margin-bottom:1.8rem; }
+    .petition-card--half { margin-bottom:0; padding:2rem 1.9rem; display:flex; flex-direction:column; }
+    .petition-card--half .petition-card-header { gap:1.1rem; margin-bottom:1.4rem; }
+    .petition-card--half .petition-card-icon { width:52px; height:52px; font-size:1.3rem; }
+    .petition-card--half .petition-card-meta { min-width:0; }
+    .petition-card--half .petition-card-meta h3 { font-size:1.3rem; }
+    .petition-card--half .petition-body { font-size:0.93rem; line-height:1.74; margin-bottom:1.1rem; }
+    .petition-card--half .petition-actions { margin-top:auto; padding-top:0.6rem; gap:0.8rem; }
+    .petition-card--half .btn-petition-primary,
+    .petition-card--half .btn-petition-outline { padding:11px 22px; font-size:0.9rem; }
+    .petition-card-meta .pc-status.pc-status--pending { color:#E2BD6B; }
+    .petition-card-meta .pc-status.pc-status--pending::before { background:#E2BD6B; animation:none; }
+    .pc-open-note { display:flex; align-items:center; gap:0.6rem; background:rgba(61,158,114,0.13); border:1px solid rgba(61,158,114,0.45); border-left:4px solid var(--e1); border-radius:10px; padding:0.65rem 0.95rem; font-size:0.9rem; font-weight:600; color:#7FD3A8; margin-bottom:1.3rem; }
+    .pc-open-note i { color:var(--e1); }
+    .petition-connect { margin:0 0 2.5rem; }
+    .petition-connect p { font-size:1.12rem; }
+    @media (max-width:900px) { .petition-pair { grid-template-columns:1fr; } }
+    @media (max-width:680px) {
+      .petition-card--half { padding:1.5rem 1.2rem; }
+      .petition-card--half .petition-card-meta h3 { font-size:1.12rem; }
+      .petition-card--half .btn-petition-primary,
+      .petition-card--half .btn-petition-outline { padding:12px 20px; }
+      .petition-connect p { font-size:1rem; }
+    }
+
     /* What the petition requests */
     .petition-requests { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.5rem; }
     .request-card { background:rgba(12,30,20,0.70); border:1px solid var(--e3-border); border-radius:13px; padding:1.2rem 1.4rem; display:flex; gap:12px; align-items:flex-start; transition:border-color 0.3s; }
@@ -538,33 +564,73 @@
     <section class="petition-featured" id="petition">
       <div class="section-inner">
         <div class="section-label">Primary Action</div>
-        <h2 class="section-title">The FDA Citizen Petition</h2>
+        <h2 class="section-title">FDA Citizen Petitions</h2>
         <div class="section-divider"></div>
 
-        <div class="petition-card">
-          <div class="petition-card-header">
-            <div class="petition-card-icon">📋</div>
-            <div class="petition-card-meta">
-              <div class="pc-status">Accepted for Filing · Open for Public Comment</div>
-              <h3>Citizen Petition Regarding Enhanced Informed Consent for Fluoroquinolone Antibiotics</h3>
-              <div class="pc-docket">Docket No. <strong>FDA-2026-P-5116</strong> &nbsp;·&nbsp; U.S. Food &amp; Drug Administration &nbsp;·&nbsp; Filed May 2026</div>
+        <div class="petition-pair">
+
+          <!-- PETITION I — original petition (update status text/links here as FDA acts) -->
+          <div class="petition-card petition-card--half">
+            <div class="petition-card-header">
+              <div class="petition-card-icon">📋</div>
+              <div class="petition-card-meta">
+                <div class="pc-status pc-status--pending">Interim FDA Response Received · Decision Pending</div>
+                <h3>Fluoroquinolones — Informed Consent and Patient Protection</h3>
+                <div class="pc-docket">FDA Docket <strong>FDA-2026-P-5116</strong> &nbsp;·&nbsp; U.S. Food &amp; Drug Administration &nbsp;·&nbsp; Filed May 2026</div>
+              </div>
             </div>
-          </div>
-          <p class="petition-body">
+            <p class="petition-body">
             This petition does not ask the FDA to ban fluoroquinolones. It asks for something more precise and more achievable: that the informed consent and patient-facing risk communication for systemic fluoroquinolone antibiotics be updated to accurately reflect what the regulatory record — and modern molecular science — already documents. Patients deserve to know, before they take these medications, that delayed, multisystem, and potentially permanent adverse effects are <strong>a recognized regulatory reality, not a rare coincidence.</strong>
           </p>
-          <div class="petition-actions">
-            <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener" class="btn-petition-primary">
-              <i class="fas fa-arrow-up-right-from-square"></i> Read the Full Petition
-            </a>
-            <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener" class="btn-petition-outline">
-              <i class="fas fa-comment"></i> Submit Public Comment
-            </a>
-            <div class="petition-docket-pill">
-              <i class="fas fa-hashtag"></i>
-              <span>Docket <strong>FDA-2026-P-5116</strong></span>
+            <p class="petition-body">
+              <strong>FDA interim response received November 2, 2026.</strong> The 180-day response period has elapsed. The FDA cited complex issues requiring extensive review, and a final determination remains pending.
+            </p>
+            <div class="pc-open-note"><i class="fas fa-comments" aria-hidden="true"></i> Public comments remain open.</div>
+            <div class="petition-actions">
+              <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener" class="btn-petition-primary">
+                <i class="fas fa-arrow-up-right-from-square"></i> Read the Full Petition
+              </a>
+              <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener" class="btn-petition-outline">
+                <i class="fas fa-comment"></i> Submit Public Comment
+              </a>
+              <div class="petition-docket-pill">
+                <i class="fas fa-hashtag"></i>
+                <span>Docket <strong>FDA-2026-P-5116</strong></span>
+              </div>
             </div>
           </div>
+
+          <!-- PETITION II — gepotidacin / zoliflodacin (add docket + public comment links when FDA assigns a docket) -->
+          <div class="petition-card petition-card--half">
+            <div class="petition-card-header">
+              <div class="petition-card-icon">📋</div>
+              <div class="petition-card-meta">
+                <div class="pc-status pc-status--pending">Submitted December 17, 2026 · FDA Docket Assignment Pending</div>
+                <h3>Gepotidacin &amp; Zoliflodacin — Antibiotic Safety and Risk Management</h3>
+                <div class="pc-docket">Blujepa &amp; Nuzolvence &nbsp;·&nbsp; U.S. Food &amp; Drug Administration &nbsp;·&nbsp; Submitted December 17, 2026</div>
+              </div>
+            </div>
+            <p class="petition-body">
+              Applying four decades of fluoroquinolone scientific, clinical and regulatory evidence to the safety assessments of two newly approved antibiotics. Calling for <strong>adequate mitochondrial safety characterization, informed consent, clinician education and appropriate risk-management safeguards.</strong>
+            </p>
+            <div class="petition-actions">
+              <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener" class="btn-petition-primary">
+                <i class="fas fa-arrow-up-right-from-square"></i> Read Citizen Petition
+              </a>
+              <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener" class="btn-petition-outline">
+                <i class="fas fa-box-archive"></i> View on Zenodo
+              </a>
+              <div class="petition-docket-pill">
+                <i class="fas fa-hashtag"></i>
+                <span>FDA docket <strong>pending</strong></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pull-quote petition-connect">
+          <p>These petitions address a shared regulatory concern: the need to apply existing scientific and clinical evidence to drug safety assessments, informed consent, risk management and long-term patient protection.</p>
         </div>
 
         <details class="supplements-accordion">
@@ -1106,7 +1172,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
   <script>
   (function(){
-    var SECTIONS = [{"id": "petition", "label": "FDA Citizen Petition"}, {"id": "requests", "label": "What the Petition Requests"}, {"id": "icd-code", "label": "ICD-10-CM Code Proposal"}, {"id": "eu-petition", "label": "EU Petition 1043/2026"}, {"id": "comment", "label": "Submit a Public Comment"}, {"id": "audiences", "label": "A Role for Every Audience"}, {"id": "asks", "label": "What Needs to Change"}, {"id": "not-blame", "label": "Evolution, Not Blame"}];
+    var SECTIONS = [{"id": "petition", "label": "FDA Citizen Petitions"}, {"id": "requests", "label": "What the Petition Requests"}, {"id": "icd-code", "label": "ICD-10-CM Code Proposal"}, {"id": "eu-petition", "label": "EU Petition 1043/2026"}, {"id": "comment", "label": "Submit a Public Comment"}, {"id": "audiences", "label": "A Role for Every Audience"}, {"id": "asks", "label": "What Needs to Change"}, {"id": "not-blame", "label": "Evolution, Not Blame"}];
 
     var pageNav = document.getElementById('pageNav');
     var toggle = document.getElementById('pageNavToggle');
