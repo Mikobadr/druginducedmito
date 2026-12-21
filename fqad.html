@@ -96,10 +96,6 @@
       .hero-with-logo { max-width:860px; display:flex; flex-direction:column-reverse; align-items:flex-start; gap:1.8rem; }
       .hero-fqad-logo { width:min(280px,74%); }
     }
-    @media (min-width:1700px) {
-      .hero-with-logo { max-width:860px; display:block; }
-      .hero-fqad-logo { position:absolute; top:0.6rem; left:calc(100% + 40px); width:300px; }
-    }
     .page-breadcrumb { display:inline-flex; align-items:center; gap:8px; font-size:0.76rem; color:var(--t3); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; margin-bottom:1.8rem; }
     .page-breadcrumb a { color:var(--t3); text-decoration:none; transition:color 0.2s; }
     .page-breadcrumb a:hover { color:var(--t2); }
@@ -640,15 +636,6 @@
     }
     .page-toc-links { display:flex; flex-direction:column; gap:2px; }
 
-    /* Desktop left-rail placement — wide screens only; below this, panel stays in its current stacked position */
-    @media (min-width:1700px) {
-      .page-hero { overflow:visible; }
-      .page-toc-wrap {
-        position:absolute; top:5rem; left:calc(50% - 770px);
-        width:300px; max-width:none; margin:0; padding:0; z-index:3;
-      }
-    }
-
     .back-to-top {
       position:fixed; bottom:28px; right:28px; z-index:900;
       width:46px; height:46px; border-radius:50%;
@@ -788,6 +775,92 @@
     @media (max-width:860px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } }
       @media (max-width:930px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } } /* nav collapse: room for BMJ 2026 link */
 </style>
+  <style id="layout-refinement">
+    :root { --t2:#C6DCD1; --t3:#A6C2B4; }
+    body { line-height:1.6; }
+    .section-inner, .agency-section .section-inner, .page-hero-inner.hero-with-logo, .page-toc-wrap { max-width:1200px; }
+    .footer-inner, .footer-bottom { max-width:1200px; }
+    .page-toc-wrap { padding:0; margin:2.4rem auto 0; position:relative; z-index:3; }
+    main section[id], main div[id] { scroll-margin-top:72px; }
+    main { overflow-x:clip; }
+
+    /* hero */
+    .page-hero { padding-bottom:2.5rem; }
+    .page-hero, section { padding-left:2.5rem; padding-right:2.5rem; }
+    .hero-with-logo { grid-template-columns:minmax(0,1fr) 380px; }
+    .hero-fqad-logo { justify-self:end; }
+    .page-toc { max-width:none; }
+    .page-toc-links { flex-direction:row; flex-wrap:wrap; gap:4px; }
+    .page-toc .page-nav-link { padding:6px 12px; }
+
+    section { padding-top:4rem; padding-bottom:4rem; }
+    section.bmj-banner-wrap { padding-top:1.2rem; padding-bottom:0; }
+    section.status-box-wrap { padding-top:2.5rem; padding-bottom:3rem; }
+
+    /* announcements */
+    .petition-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+    .petition-pair .bmj-banner { flex-direction:column; align-items:flex-start; gap:1rem; }
+    .petition-pair .bmj-banner-links { flex-direction:row; flex-wrap:wrap; gap:.6rem 1.4rem; margin-top:auto; }
+    .bmj-banner.dx-feature { background:linear-gradient(135deg,rgba(66,56,26,.62),rgba(34,29,14,.75)); border-color:rgba(217,190,134,.55); border-left-width:4px; }
+    .dx-feature .bmj-banner-icon, .dx-feature .bmj-banner-label, .dx-feature .bmj-banner-go { color:#E3C98F; }
+    .dx-feature .bmj-banner-title { font-size:1.55rem; }
+    .dx-figure { margin-top:1.2rem; }
+    .dx-figure img { display:block; width:100%; height:auto; border-radius:14px; border:1px solid rgba(217,190,134,.55); }
+    .dx-figure figcaption { font-size:.85rem; color:var(--t3); margin-top:.5rem; text-align:center; }
+    .milestones-section .reg-badge a { color:var(--e2-text); }
+    .milestones-section .reg-year { line-height:1.2; }
+    .btn-outline { border-color:var(--e1); color:var(--t1); text-align:center; }
+
+    /* definition, milestones, history */
+    .def-head .section-title { max-width:760px; }
+    .def-head .definition-card { border-left:3px solid var(--e1); padding:1.8rem 2.2rem; }
+    .what-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3.5rem; }
+    .def-narrative .pull-quote { border:0; border-top:1px solid var(--e2); border-bottom:1px solid var(--e2); border-radius:0; background:none; text-align:center; }
+    .def-narrative .pull-quote p { font-size:1.6rem; }
+    .milestones-section { background:var(--bg-mid); }
+    .milestones-section .reg-badges { gap:0; }
+    .milestones-section .reg-badge { display:grid; grid-template-columns:128px minmax(0,1fr); gap:0; background:none; border:0; border-radius:0; padding:0; }
+    .milestones-section .reg-year { font-size:1.45rem; padding-top:1rem; }
+    .milestones-section .reg-badge > div:last-child { border-left:2px solid var(--e2); padding:1.1rem 0 1.1rem 1.8rem; position:relative; }
+    .milestones-section .reg-badge > div:last-child::before { content:''; position:absolute; left:-7px; top:1.45rem; width:12px; height:12px; border-radius:50%; background:var(--e1); }
+    .milestones-section .reg-badge p { max-width:820px; }
+    .history-card { margin-top:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2.5rem; align-items:start; padding:2.2rem; }
+    .history-card .reg-badges { margin:0 !important; gap:.5rem; }
+    .history-card .pc-title { font-size:1.45rem; }
+
+    /* typography */
+    .page-hero-sub { font-size:1.125rem; font-weight:400; }
+    main .body-text { font-size:1.0625rem; line-height:1.8; font-weight:400; margin-bottom:1.35rem; }
+    main p[style*="0.88rem"].body-text { font-size:1rem !important; }
+    main .status-col li, main .gap-list li { font-size:1rem; line-height:1.7; font-weight:400; }
+    main .status-col ul { gap:0; }
+    main .status-col li { padding:.85rem 0; border-top:1px solid var(--e3-border-lift); }
+    main .status-col li strong { display:block; margin-bottom:.15rem; }
+    main .status-col-label { font-size:.85rem; }
+    .status-box { padding:2.2rem 2.4rem; }
+    main :is(.stat-desc,.stat-hero-desc,.citation-card .cit-finding,.sp-item p,.step-body p,.timeline-intro p,.phenotype-intro p,.steps-lead,.packet-sub,.dx-callout p,.gap-callout,.exp-subhead > p) { font-size:1rem; line-height:1.72; font-weight:400; }
+    main :is(.bmj-banner-text,.reg-badge p,.target-card p,.icd-card p,.counted-callout p.cc-note,.unknown-item p,.exposure-block p,.exposure-result p,.mismatch-card .mc-desc,.mdx-field p,.dt-card p,.dt-expand-inner p,.boundary-card .bc-finding,.citation-card .cit-why,.hypothesis-note p,.icd-note p,.petition-callout .pc-meta,.step-body .detail-list li,.overlap-table tbody td,.packet-tier-info p) { font-size:.9375rem; line-height:1.68; font-weight:400; }
+    main :is(.reg-badge h4,.target-card h4,.icd-card h4,.dt-card h4) { font-size:1rem; line-height:1.4; }
+    main :is(.bmj-banner-label,.section-label,.cit-label,.dt-tag,.pc-label,.mc-label,.exp-label,.dc-label) { font-size:.75rem; }
+    .footer-brand p, .footer-col a { color:#8FAF9F; }
+    .footer-bottom p, .footer-bottom a { color:#769687; }
+
+    @media (max-width:1024px) {
+      .petition-pair, .history-card { grid-template-columns:minmax(0,1fr); }
+      .what-grid { grid-template-columns:minmax(0,1fr); gap:2rem; }
+    }
+    @media (max-width:980px) { .hero-fqad-logo { justify-self:start; } }
+    @media (max-width:860px) { .page-toc-wrap { position:absolute; margin:0; } .dx-feature .bmj-banner-go { white-space:normal; } }
+    @media (max-width:680px) {
+      .page-hero, section { padding-left:1.2rem; padding-right:1.2rem; }
+      section { padding-top:3rem; padding-bottom:3rem; }
+      .status-box, .history-card { padding:1.4rem 1.2rem; }
+      .milestones-section .reg-badge { grid-template-columns:64px minmax(0,1fr); }
+      .milestones-section .reg-year { font-size:1.05rem; min-width:0; padding-right:8px; }
+      .milestones-section .reg-badge > div:last-child { padding-left:1.1rem; }
+      .history-card .reg-year { min-width:58px !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -867,14 +940,6 @@
         </div>
         <div class="hero-badges">
           <div class="hero-badge">
-            <i class="fas fa-file-contract"></i>
-            <span>FDA Docket <strong>FDA-2026-P-5116</strong> — Interim FDA Response Received · Decision Pending</span>
-          </div>
-          <div class="hero-badge">
-            <i class="fas fa-file-contract"></i>
-            <span>New FDA Citizen Petition filed Dec 17, 2026 — <strong><a href="#pn-cp2">Gepotidacin &amp; Zoliflodacin</a></strong></span>
-          </div>
-          <div class="hero-badge">
             <i class="fas fa-flask"></i>
             <span>Reinhardt et al. 2025 — <strong>AIFM1 &amp; IDH2 confirmed off-targets</strong></span>
           </div>
@@ -891,6 +956,57 @@
       </div>
     </div>
 
+    <!-- DIAGNOSIS CODE FEATURE -->
+    <section class="bmj-banner-wrap">
+      <div class="section-inner">
+        <a href="#pn-dxcode" class="bmj-banner dx-feature">
+          <div class="bmj-banner-icon"><i class="fas fa-file-circle-check" aria-hidden="true"></i></div>
+          <div class="bmj-banner-body">
+            <div class="bmj-banner-label">The Missing Code</div>
+            <div class="bmj-banner-title">FQAD needs a diagnosis code.</div>
+            <div class="bmj-banner-text"><strong>Submitted November 10, 2026:</strong> proposal to CDC/NCHS for consideration at the March 2027 ICD-10 Coordination and Maintenance Committee meeting.</div>
+          </div>
+          <div class="bmj-banner-go">Read more <i class="fas fa-arrow-down" aria-hidden="true"></i></div>
+        </a>
+        <figure class="dx-figure">
+          <a href="images/fqad-diagnosis-code-infographic.jpg" target="_blank" rel="noopener">
+            <img src="images/fqad-diagnosis-code-infographic.jpg" width="1536" height="1024" alt="Why a diagnosis code for FQAD is needed. A patient with persistent multisystem FQAD and a patient with an isolated tendon rupture can receive the same adverse-effect code, T36.AX5-. Incidence and prevalence can be estimated for individual diagnoses and for documented fluoroquinolone adverse effects, but FQAD cannot be identified directly because it has no dedicated diagnosis code.">
+          </a>
+          <figcaption>Select the graphic to open it full size.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CITIZEN PETITIONS -->
+    <section class="bmj-banner-wrap" id="pn-cp1">
+      <div class="section-inner petition-pair">
+        <div class="bmj-banner bmj-banner--multi">
+          <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
+          <div class="bmj-banner-body">
+            <div class="bmj-banner-label">Regulatory Advocacy · May 2026</div>
+            <div class="bmj-banner-title">FDA Citizen Petition — Fluoroquinolone-Associated Disability</div>
+            <div class="bmj-banner-text"><strong>FDA Docket FDA-2026-P-5116.</strong> Calling for informed consent, clinician education, recognition of multisystem and mitochondrial injury, and long-term surveillance of patients experiencing persistent adverse effects following fluoroquinolone exposure. FDA interim response received November 2, 2026. Substantive decision pending. DOI: 10.5281/zenodo.20128765</div>
+          </div>
+          <div class="bmj-banner-links">
+            <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">Read Citizen Petition <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener">Submit Public Comment <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="bmj-banner bmj-banner--multi" id="pn-cp2">
+          <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
+          <div class="bmj-banner-body">
+            <div class="bmj-banner-label">Regulatory Advocacy · December 17, 2026</div>
+            <div class="bmj-banner-title">Second FDA Citizen Petition — Gepotidacin &amp; Zoliflodacin</div>
+            <div class="bmj-banner-text"><strong>Gepotidacin (Blujepa) &amp; Zoliflodacin (Nuzolvence).</strong> Applying four decades of fluoroquinolone evidence to the safety assessment and risk management of newly approved antibiotics. Calling for mitochondrial safety assessments, informed consent, clinician education and longitudinal surveillance. FDA docket assignment pending. This petition is broader than FQAD alone. It asks FDA to address potential mitochondrial toxicity before another drug-related disability pattern emerges. DOI: 10.5281/zenodo.25345292</div>
+          </div>
+          <div class="bmj-banner-links">
+            <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener">Read Citizen Petition <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#pn-milestones">See it on the timeline <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- BMJ 2026 ANNOUNCEMENT BANNER -->
     <section class="bmj-banner-wrap">
       <div class="section-inner">
@@ -903,42 +1019,6 @@
           </div>
           <div class="bmj-banner-go">Recap &amp; slides <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
         </a>
-      </div>
-    </section>
-
-    <!-- ORIGINAL CITIZEN PETITION BANNER (FDA-2026-P-5116) -->
-    <section class="bmj-banner-wrap" style="padding-top:1.2rem;" id="pn-cp1">
-      <div class="section-inner">
-        <div class="bmj-banner bmj-banner--multi">
-          <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
-          <div class="bmj-banner-body">
-            <div class="bmj-banner-label">Regulatory Advocacy · May 2026</div>
-            <div class="bmj-banner-title">FDA Citizen Petition — Fluoroquinolone-Associated Disability</div>
-            <div class="bmj-banner-text"><strong>FDA Docket FDA-2026-P-5116.</strong> Calling for informed consent, clinician education, recognition of multisystem and mitochondrial injury, and long-term surveillance of patients experiencing persistent adverse effects following fluoroquinolone exposure. FDA interim response received November 2, 2026. Substantive decision pending.</div>
-          </div>
-          <div class="bmj-banner-links">
-            <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">Read Citizen Petition <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener">Submit Public Comment <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECOND CITIZEN PETITION BANNER (gepotidacin / zoliflodacin) -->
-    <section class="bmj-banner-wrap" style="padding-top:1.2rem;">
-      <div class="section-inner">
-        <div class="bmj-banner bmj-banner--multi">
-          <div class="bmj-banner-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></div>
-          <div class="bmj-banner-body">
-            <div class="bmj-banner-label">Regulatory Advocacy · December 17, 2026</div>
-            <div class="bmj-banner-title">Second FDA Citizen Petition — Gepotidacin &amp; Zoliflodacin</div>
-            <div class="bmj-banner-text"><strong>Gepotidacin (Blujepa) &amp; Zoliflodacin (Nuzolvence).</strong> Applying four decades of fluoroquinolone evidence to the safety assessment and risk management of newly approved antibiotics. Calling for mitochondrial safety assessments, informed consent, clinician education and longitudinal surveillance. FDA docket assignment pending.</div>
-          </div>
-          <div class="bmj-banner-links">
-            <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener">Read Citizen Petition <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#pn-cp2">See the historical connection <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -975,8 +1055,7 @@
     <!-- WHAT IS FQAD -->
     <section class="what-fqad" id="pn-regulatory">
       <div class="section-inner">
-        <div class="what-grid">
-          <div>
+        <div class="def-head">
             <div class="section-label">Definition</div>
             <h2 class="section-title">The Harm Is Recognized. The Population Is Not Yet Measured.</h2>
             <div class="section-divider"></div>
@@ -986,6 +1065,9 @@
               <p>A syndrome of delayed, persistent, and potentially disabling adverse effects involving tendons, muscles, joints, peripheral nerves, and the central nervous system following exposure to fluoroquinolone antibiotics.</p>
             </div>
 
+        </div>
+        <div class="what-grid">
+          <div>
             <div class="stat-hero">
               <div class="stat-hero-num">1 in 6</div>
               <div class="stat-hero-desc">of the disability reports FDA reviewed <strong>met the agency's own definition of FQAD</strong>: disabling effects across two or more body systems, persisting at least 30 days after the drug was stopped.</div>
@@ -1009,17 +1091,33 @@
               </div>
             </div>
 
-            <div class="counted-callout" style="margin-bottom:1.6rem;">
+            <div class="counted-callout">
               <p class="cc-line">178 was never the number of people harmed. It is the number that was counted.</p>
               <p class="cc-note">These are only the cases that were reported to FDA, contained enough detail to review, and met a strict definition. Spontaneous reporting systems capture only a fraction of real-world adverse reactions, and no dedicated surveillance system has ever counted the rest.</p>
             </div>
 
+          </div>
+          <div class="def-narrative">
             <p class="body-text">
               Fluoroquinolones are among the most widely prescribed antibiotic classes in the world. Ciprofloxacin, levofloxacin, and moxifloxacin are routinely used for urinary tract infections, respiratory infections, and a broad range of indications — often in patients who were previously healthy and had no warning that a standard course of antibiotics could produce lasting disability.
             </p>
+            <p class="body-text">
+              FQAD is not a patient-invented diagnosis. The FDA itself named Fluoroquinolone-Associated Disability (FQAD) and <strong>defined it for its own pharmacovigilance case review</strong>, requiring: substantial disability or disruption of normal life functions; adverse events involving <strong>two or more body systems</strong>; and adverse effects lasting <strong>at least 30 days</strong> after fluoroquinolone discontinuation. These were FDA's own pharmacovigilance case-review criteria, not a formal clinical diagnostic definition — formal clinical classification and diagnostic criteria for FQAD have since been published by <a href="evidence.html#sec-fq" style="color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); transition:color 0.2s;">Stefan Pieper</a>.
+            </p>
+            <p class="body-text">
+              What distinguishes FQAD from other drug adverse effects is its <strong>multisystem nature, delayed onset, and persistence</strong> long after the antibiotic has cleared the body. Symptoms may emerge or worsen after the course is finished, and disabling effects can persist for months or years.
+            </p>
+            <div class="pull-quote">
+              <p>"The drug is gone. The injury may not be."</p>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div>
+    <!-- KEY REGULATORY MILESTONES -->
+    <section class="milestones-section" id="pn-milestones">
+      <div class="section-inner">
             <div class="section-label">Regulatory Record</div>
             <h2 class="section-title">Key Regulatory Milestones</h2>
             <div class="section-divider"></div>
@@ -1032,10 +1130,31 @@
                 </div>
               </div>
               <div class="reg-badge">
+                <div class="reg-year">2009</div>
+                <div>
+                  <h4>Fluoroquinolone REMS Approved</h4>
+                  <p>FDA approves a Risk Evaluation and Mitigation Strategy (REMS) for systemic fluoroquinolones, consisting of a Medication Guide and a timetable for assessments (ciprofloxacin: April 27, 2009).</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">2011</div>
+                <div>
+                  <h4>REMS Released</h4>
+                  <p>FDA releases the fluoroquinolone REMS requirement, determining that the Medication Guide in approved labeling is adequate.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
                 <div class="reg-year">2013</div>
                 <div>
                   <h4>FDA Warning — Peripheral Neuropathy</h4>
                   <p>FDA updates labeling to warn that peripheral neuropathy may occur "soon after" initiation and may be <em>permanent</em> — a landmark acknowledgment of irreversibility.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">2015</div>
+                <div>
+                  <h4>FDA Names FQAD</h4>
+                  <p>At a joint advisory committee meeting on November 5, 2015, FDA names fluoroquinolone-associated disability and sets out its pharmacovigilance case definition.</p>
                 </div>
               </div>
               <div class="reg-badge">
@@ -1046,10 +1165,38 @@
                 </div>
               </div>
               <div class="reg-badge">
+                <div class="reg-year">2017</div>
+                <div>
+                  <h4>EU Review Begins; Delafloxacin Approved</h4>
+                  <p>February: EMA announces a review of long-lasting side effects at the request of the German medicines authority (BfArM). June 19: FDA approves delafloxacin, a fluoroquinolone, without a REMS.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
                 <div class="reg-year">2018</div>
                 <div>
-                  <h4>EMA Restriction — Disabling Musculoskeletal &amp; Nervous System Effects</h4>
-                  <p>European Medicines Agency recommends restrictions on fluoroquinolone use, citing disabling and long-lasting adverse reactions affecting the musculoskeletal system and nervous system.</p>
+                  <h4>EMA Restrictions and Further FDA Warnings</h4>
+                  <p>European Medicines Agency recommends restrictions on fluoroquinolone use, citing disabling and long-lasting adverse reactions affecting the musculoskeletal system and nervous system. FDA adds warnings on psychiatric effects and hypoglycemia (July) and aortic aneurysm and dissection (December).</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">2024–26</div>
+                <div>
+                  <h4>International Developments</h4>
+                  <p>European reassessment (2024); MHRA report and Swissmedic FQAD case (2025); French HAS information sheet, NICE recognition and a German ICD-10-GM fluoroquinolone complication code (2026). <a href="#pn-agencies">See the regulators that name FQAD</a>.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">2025</div>
+                <div>
+                  <h4>New Antibiotics Benchmarked Against Fluoroquinolones</h4>
+                  <p>FDA approves gepotidacin and zoliflodacin without a REMS, using fluoroquinolone-associated adverse events as a safety benchmark.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">Oct 2025</div>
+                <div>
+                  <h4>Adverse-Effect Codes Take Effect</h4>
+                  <p>US fluoroquinolone-specific ICD-10-CM codes (T36.AX) become effective on October 1.</p>
                 </div>
               </div>
               <div class="reg-badge" style="border-color:rgba(61,158,114,0.22);">
@@ -1059,42 +1206,22 @@
                   <p>Docket FDA-2026-P-5116. Requests stronger informed-consent language and improved patient-facing risk communication to reflect what the regulatory record already documents. FDA interim response received November 2, 2026; decision pending.</p>
                 </div>
               </div>
+              <div class="reg-badge">
+                <div class="reg-year">Nov 2026</div>
+                <div>
+                  <h4>FQAD Diagnosis Code Proposed</h4>
+                  <p>Proposal submitted to CDC/NCHS on November 10, 2026. <a href="#pn-dxcode">Details</a>.</p>
+                </div>
+              </div>
+              <div class="reg-badge">
+                <div class="reg-year">Dec 2026</div>
+                <div>
+                  <h4>Second Citizen Petition: Gepotidacin &amp; Zoliflodacin</h4>
+                  <p>Filed December 17. Extends beyond FQAD to the prevention of drug-induced mitochondrial toxicity. <a href="#pn-cp2">Petition and DOI</a>.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="petition-callout" id="pn-cp2" style="margin-top:1.8rem; scroll-margin-top:96px;">
-              <div class="pc-label">New FDA Citizen Petition · Filed December 17, 2026</div>
-              <div class="pc-title">Gepotidacin (Blujepa) &amp; Zoliflodacin (Nuzolvence): Applying Four Decades of Fluoroquinolone Evidence to Newly Approved Antibiotics</div>
-              <div class="pc-meta">
-                This petition is broader than FQAD alone. It asks FDA to address potential mitochondrial toxicity before another drug-related disability pattern emerges. The historical connection:
-              </div>
-              <div class="reg-badges" style="margin-bottom:1.1rem;">
-                <div class="reg-badge"><div class="reg-year" style="min-width:64px;">2009</div><div><p>Fluoroquinolone REMS approved.</p></div></div>
-                <div class="reg-badge"><div class="reg-year" style="min-width:64px;">2011</div><div><p>Fluoroquinolone REMS released.</p></div></div>
-                <div class="reg-badge"><div class="reg-year" style="min-width:64px;">2015–16</div><div><p>Persistent multisystem disability recognized.</p></div></div>
-                <div class="reg-badge"><div class="reg-year" style="min-width:64px;">2017</div><div><p>Delafloxacin approved without a REMS.</p></div></div>
-                <div class="reg-badge"><div class="reg-year" style="min-width:64px;">2025</div><div><p>Two new antibiotics approved without a REMS, with fluoroquinolones invoked in safety comparisons.</p></div></div>
-                <div class="reg-badge" style="border-color:rgba(61,158,114,0.22);"><div class="reg-year" style="min-width:64px;color:var(--e1);">2026</div><div><p>A new Citizen Petition challenges the adequacy of those comparisons. FDA docket assignment pending.</p></div></div>
-              </div>
-              <div class="pc-meta">DOI: 10.5281/zenodo.25345292</div>
-              <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener">
-                <i class="fas fa-arrow-up-right-from-square"></i>
-                Read the Petition
-              </a>
-            </div>
-
-            <div style="margin-top:2rem;">
-            <p class="body-text">
-              FQAD is not a patient-invented diagnosis. The FDA itself named Fluoroquinolone-Associated Disability (FQAD) and <strong>defined it for its own pharmacovigilance case review</strong>, requiring: substantial disability or disruption of normal life functions; adverse events involving <strong>two or more body systems</strong>; and adverse effects lasting <strong>at least 30 days</strong> after fluoroquinolone discontinuation. These were FDA's own pharmacovigilance case-review criteria, not a formal clinical diagnostic definition — formal clinical classification and diagnostic criteria for FQAD have since been published by <a href="evidence.html#sec-fq" style="color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); transition:color 0.2s;">Stefan Pieper</a>.
-            </p>
-            <p class="body-text">
-              What distinguishes FQAD from other drug adverse effects is its <strong>multisystem nature, delayed onset, and persistence</strong> long after the antibiotic has cleared the body. Symptoms may emerge or worsen after the course is finished, and disabling effects can persist for months or years.
-            </p>
-            <div class="pull-quote">
-              <p>"The drug is gone. The injury may not be."</p>
-            </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2208,22 +2335,13 @@
 
             </div>
 
-            <div class="petition-callout">
-              <div class="pc-label">FDA Citizen Petition · Docket FDA-2026-P-5116</div>
-              <div class="pc-title">Requesting Enhanced Informed Consent for Systemic Fluoroquinolone Antibiotics</div>
-              <div class="pc-meta">Interim FDA response received · Decision pending · Public comments open on regulations.gov · DOI: 10.5281/zenodo.20128765</div>
-              <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">
-                <i class="fas fa-arrow-up-right-from-square"></i>
-                Read the Petition
-              </a>
-            </div>
           </div>
 
         </div>
 
-        <div class="dx-callout dx-wide">
+        <div class="dx-callout dx-wide" id="pn-dxcode">
           <div class="dx-label">The Missing Code</div>
-          <div class="dx-title">FQAD needs a diagnosis code, not just a cause code.</div>
+          <div class="dx-title">FQAD needs a diagnosis code.</div>
           <p>
             The T36.AX5- codes record that a fluoroquinolone caused an adverse effect. They do
             <strong>not name FQAD itself</strong>. Each manifestation (the neuropathy, the
@@ -2419,7 +2537,7 @@
   </script>
   <script>
   (function(){
-    var SECTIONS = [{"id": "pn-regulatory", "label": "FDA Recognition"}, {"id": "pn-human", "label": "Human Evidence"}, {"id": "pn-multisystem", "label": "Multisystem Pattern"}, {"id": "pn-mechanism", "label": "Five-Step Mechanism"}, {"id": "pn-whatweknow", "label": "What We Know vs. Proposed"}, {"id": "pn-secondhit", "label": "Second-Hit Model"}, {"id": "pn-missed", "label": "Why It Gets Missed"}, {"id": "pn-pkmismatch", "label": "PK–Clinical Mismatch"}, {"id": "pn-unknown", "label": "What Remains Unknown"}, {"id": "clinician-packet", "label": "Clinical Documentation"}, {"id": "pn-agencies", "label": "Five Regulators"}, {"id": "pn-action", "label": "Registry, Petition & Action"}];
+    var SECTIONS = [{"id": "pn-regulatory", "label": "FDA Recognition"}, {"id": "pn-human", "label": "Human Evidence"}, {"id": "pn-multisystem", "label": "Multisystem Pattern"}, {"id": "pn-mechanism", "label": "Five-Step Mechanism"}, {"id": "pn-whatweknow", "label": "What We Know vs. Proposed"}, {"id": "pn-secondhit", "label": "Second-Hit Model"}, {"id": "pn-missed", "label": "Why It Gets Missed"}, {"id": "pn-pkmismatch", "label": "PK–Clinical Mismatch"}, {"id": "pn-unknown", "label": "What Remains Unknown"}, {"id": "clinician-packet", "label": "Clinical Documentation"}, {"id": "pn-agencies", "label": "Five Regulators"}, {"id": "icd10", "label": "ICD Coding & FQAD Code"}, {"id": "pn-action", "label": "Registry, Petition & Action"}];
 
     var pageNav = document.getElementById('pageNav');
     var toggle = document.getElementById('pageNavToggle');
