@@ -789,9 +789,6 @@
     .page-hero, section { padding-left:2.5rem; padding-right:2.5rem; }
     .hero-with-logo { grid-template-columns:minmax(0,1fr) 380px; }
     .hero-fqad-logo { justify-self:end; }
-    .page-toc { max-width:none; }
-    .page-toc-links { flex-direction:row; flex-wrap:wrap; gap:4px; }
-    .page-toc .page-nav-link { padding:6px 12px; }
 
     section { padding-top:4rem; padding-bottom:4rem; }
     section.bmj-banner-wrap { padding-top:1.2rem; padding-bottom:0; }
@@ -859,6 +856,51 @@
       .milestones-section .reg-year { font-size:1.05rem; min-width:0; padding-right:8px; }
       .milestones-section .reg-badge > div:last-child { padding-left:1.1rem; }
       .history-card .reg-year { min-width:58px !important; }
+    }
+      .petition-card {
+      background:linear-gradient(135deg,rgba(20,56,38,0.50),rgba(12,36,24,0.65));
+      border:1px solid rgba(61,158,114,0.24);
+      border-radius:20px; padding:2.8rem 3rem; margin-bottom:2.5rem;
+      position:relative; overflow:hidden;
+    }
+    .petition-card::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:260px; height:260px; border-radius:50%;
+      background:radial-gradient(circle, rgba(61,158,114,0.06) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .petition-card-header { display:flex; align-items:flex-start; gap:1.5rem; margin-bottom:1.8rem; }
+    .petition-card-icon { width:60px; height:60px; flex-shrink:0; background:rgba(61,158,114,0.10); border:1px solid rgba(61,158,114,0.22); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+    .petition-card-meta .pc-status { font-size:0.70rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--e1); margin-bottom:0.4rem; display:flex; align-items:center; gap:7px; }
+    .petition-card-meta .pc-status::before { content:''; width:6px; height:6px; background:var(--e1); border-radius:50%; animation:pulse 2.5s ease infinite; }
+    .petition-card-meta h2 { font-family:'DM Serif Display',serif; font-size:1.45rem; color:var(--t1); line-height:1.3; margin-bottom:0.3rem; }
+    .petition-card-meta .pc-docket { font-size:0.86rem; color:var(--t2); font-weight:300; }
+    .petition-card-meta .pc-docket strong { color:var(--e2-text); font-weight:600; }
+    .petition-body { font-size:0.97rem; color:var(--t2); line-height:1.80; font-weight:300; margin-bottom:1.5rem; }
+    .petition-body strong { color:var(--t1); font-weight:500; }
+    .petition-actions { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+    .btn-petition-primary { background:linear-gradient(90deg,var(--e1-btn),var(--e1)); color:#081A10; padding:13px 28px; border-radius:9999px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(61,158,114,0.22); transition:all 0.3s; }
+    .btn-petition-primary:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(61,158,114,0.30); }
+    .petition-docket-pill { display:inline-flex; align-items:center; gap:7px; background:rgba(42,122,86,0.08); border:1px solid rgba(42,122,86,0.20); border-radius:9999px; padding:6px 14px; font-size:0.80rem; color:var(--t3); }
+    .petition-docket-pill strong { color:var(--e2-text); font-weight:600; }
+    .pc-progress { background:rgba(10,28,18,0.55); border:1px solid var(--e3-border); border-left:3px solid var(--e2); border-radius:12px; padding:1rem 1.3rem; margin-bottom:1.5rem; }
+    .pc-progress-label { font-size:0.70rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.4rem; }
+    .pc-progress p { font-size:0.92rem; color:var(--t2); line-height:1.7; font-weight:300; }
+    .petition-card.dx-card { margin-bottom:0; }
+    .dx-more { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; margin-top:1.3rem; }
+    .dx-more a { color:var(--e1); font-size:.9rem; font-weight:500; text-decoration:none; display:inline-flex; gap:7px; align-items:center; }
+    .dx-figure { width:65%; margin:1.6rem auto 0; }
+    @media (max-width:680px) {
+      .dx-figure { width:100%; }
+      .petition-card.dx-card { padding:1.5rem 1.2rem; }
+      .dx-card .petition-card-header { flex-direction:column; gap:1rem; }
+      .dx-card .petition-card-meta h2 { font-size:1.25rem; }
+      .dx-card .petition-actions { flex-direction:column; align-items:stretch; }
+      .dx-card .btn-petition-primary, .dx-card .petition-docket-pill { justify-content:center; }
+    }
+    @media (min-width:1700px) {
+      .page-hero { overflow:visible; }
+      .page-toc-wrap { position:absolute; top:5rem; left:calc(50% - 624px - min(300px, 50vw - 640px)); width:min(300px, 50vw - 640px); margin:0; }
     }
   </style>
 </head>
@@ -959,15 +1001,30 @@
     <!-- DIAGNOSIS CODE FEATURE -->
     <section class="bmj-banner-wrap">
       <div class="section-inner">
-        <a href="#pn-dxcode" class="bmj-banner dx-feature">
-          <div class="bmj-banner-icon"><i class="fas fa-file-circle-check" aria-hidden="true"></i></div>
-          <div class="bmj-banner-body">
-            <div class="bmj-banner-label">The Missing Code</div>
-            <div class="bmj-banner-title">FQAD needs a diagnosis code.</div>
-            <div class="bmj-banner-text"><strong>Submitted November 10, 2026:</strong> proposal to CDC/NCHS for consideration at the March 2027 ICD-10 Coordination and Maintenance Committee meeting.</div>
+        <div class="petition-card dx-card" id="pn-dxcode">
+          <div class="petition-card-header">
+            <div class="petition-card-icon" aria-hidden="true">🏷️</div>
+            <div class="petition-card-meta">
+              <div class="pc-status">The Missing Code · Under Review at CDC / NCHS</div>
+              <h2>FQAD needs a diagnosis code.</h2>
+              <div class="pc-docket">Proposal for a Dedicated ICD-10-CM Diagnosis Code for FQAD &nbsp;·&nbsp; Submitted for consideration at the March 2027 meeting</div>
+            </div>
           </div>
-          <div class="bmj-banner-go">Read more <i class="fas fa-arrow-down" aria-hidden="true"></i></div>
-        </a>
+          <p class="petition-body">The T36.AX5- codes record that a fluoroquinolone caused an adverse effect. They do <strong>not name FQAD itself</strong>. Each manifestation (the neuropathy, the tendinopathy, the dysautonomia) is still coded separately, so the multisystem syndrome stays fragmented across the medical record, just as it is fragmented across specialties.</p>
+          <p class="petition-body">A <strong>diagnosis-level code</strong> would let FQAD be recorded as one condition: counted, followed over time, and studied. The Drug-Induced Mitochondrial Dysfunction (DIMD) Initiative/FQAD has now formally requested one through ICD-10-CM in the United States and, internationally, supports a coordinated proposal to the World Health Organization for ICD-11.</p>
+          <p class="petition-body"><strong>Submitted November 10, 2026:</strong> proposal to CDC/NCHS for consideration at the March 2027 ICD-10 Coordination and Maintenance Committee meeting. It requests a new three-character ICD-10-CM category for FQAD (provisionally M3A), with a dedicated code under M35.8 as the alternative. Final code assignment rests with NCHS.</p>
+          <div class="pc-progress">
+            <div class="pc-progress-label">December 10, 2026 — NCHS Review Update</div>
+            <p>CDC's National Center for Health Statistics has assigned a Medical Classification Specialist to the proposal. A further update is expected during the first week of January 2027.</p>
+          </div>
+          <div class="petition-actions">
+            <a href="downloads/FQAD-ICD-10-CM-Proposal-NCHS-2026-11-10.pdf" target="_blank" rel="noopener" class="btn-petition-primary"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Read the Proposal</a>
+            <a href="https://doi.org/10.5281/zenodo.24121171" target="_blank" rel="noopener" class="petition-docket-pill" style="text-decoration:none"><i class="fas fa-hashtag" aria-hidden="true"></i><span>DOI <strong>10.5281/zenodo.24121171</strong></span></a>
+          </div>
+          <div class="dx-more">
+            <a href="mailto:jmihli@proton.me?subject=FQAD%20diagnosis%20code"><i class="fas fa-envelope" aria-hidden="true"></i> Clinicians and organizations: help build the case</a>
+          </div>
+        </div>
         <figure class="dx-figure">
           <a href="images/fqad-diagnosis-code-infographic.jpg" target="_blank" rel="noopener">
             <img src="images/fqad-diagnosis-code-infographic.jpg" width="1536" height="1024" alt="Why a diagnosis code for FQAD is needed. A patient with persistent multisystem FQAD and a patient with an isolated tendon rupture can receive the same adverse-effect code, T36.AX5-. Incidence and prevalence can be estimated for individual diagnoses and for documented fluoroquinolone adverse effects, but FQAD cannot be identified directly because it has no dedicated diagnosis code.">
@@ -2338,39 +2395,6 @@
           </div>
 
         </div>
-
-        <div class="dx-callout dx-wide" id="pn-dxcode">
-          <div class="dx-label">The Missing Code</div>
-          <div class="dx-title">FQAD needs a diagnosis code.</div>
-          <p>
-            The T36.AX5- codes record that a fluoroquinolone caused an adverse effect. They do
-            <strong>not name FQAD itself</strong>. Each manifestation (the neuropathy, the
-            tendinopathy, the dysautonomia) is still coded separately, so the multisystem
-            syndrome stays fragmented across the medical record, just as it is fragmented
-            across specialties.
-          </p>
-          <p>
-            A <strong>diagnosis-level code</strong> would let FQAD be recorded as one condition:
-            counted, followed over time, and studied. The Drug-Induced Mitochondrial Dysfunction
-            (DIMD) Initiative/FQAD has now formally requested one through ICD-10-CM in the United
-            States and, internationally, supports a coordinated proposal to the World Health
-            Organization for ICD-11.
-          </p>
-          <div class="dx-status">
-            <i class="fas fa-file-circle-check" aria-hidden="true"></i>
-            <p>
-              <strong>Submitted November 10, 2026:</strong> proposal to CDC/NCHS for consideration
-              at the March 2027 ICD-10 Coordination and Maintenance Committee meeting. It requests a
-              new three-character ICD-10-CM category for FQAD (provisionally M3A), with a dedicated
-              code under M35.8 as the alternative. Final code assignment rests with NCHS. <strong>Under review:</strong> on December 10, 2026, NCHS assigned a Medical Classification Specialist to the proposal; a further update is expected during the first week of January 2027.
-              DOI: <a href="https://doi.org/10.5281/zenodo.24121171" target="_blank" rel="noopener">10.5281/zenodo.24121171</a>
-            </p>
-          </div>
-          <div class="dx-links">
-            <a href="downloads/FQAD-ICD-10-CM-Proposal-NCHS-2026-11-10.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Read the submitted proposal (PDF)</a>
-            <a href="mailto:jmihli@proton.me?subject=FQAD%20diagnosis%20code"><i class="fas fa-envelope" aria-hidden="true"></i> Clinicians and organizations: help build the case</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2537,7 +2561,7 @@
   </script>
   <script>
   (function(){
-    var SECTIONS = [{"id": "pn-regulatory", "label": "FDA Recognition"}, {"id": "pn-human", "label": "Human Evidence"}, {"id": "pn-multisystem", "label": "Multisystem Pattern"}, {"id": "pn-mechanism", "label": "Five-Step Mechanism"}, {"id": "pn-whatweknow", "label": "What We Know vs. Proposed"}, {"id": "pn-secondhit", "label": "Second-Hit Model"}, {"id": "pn-missed", "label": "Why It Gets Missed"}, {"id": "pn-pkmismatch", "label": "PK–Clinical Mismatch"}, {"id": "pn-unknown", "label": "What Remains Unknown"}, {"id": "clinician-packet", "label": "Clinical Documentation"}, {"id": "pn-agencies", "label": "Five Regulators"}, {"id": "icd10", "label": "ICD Coding & FQAD Code"}, {"id": "pn-action", "label": "Registry, Petition & Action"}];
+    var SECTIONS = [{"id":"pn-dxcode","label":"FQAD Diagnosis Code"},{"id": "pn-regulatory", "label": "FDA Recognition"},{"id": "pn-human", "label": "Human Evidence"}, {"id": "pn-multisystem", "label": "Multisystem Pattern"}, {"id": "pn-mechanism", "label": "Five-Step Mechanism"}, {"id": "pn-whatweknow", "label": "What We Know vs. Proposed"}, {"id": "pn-secondhit", "label": "Second-Hit Model"}, {"id": "pn-missed", "label": "Why It Gets Missed"}, {"id": "pn-pkmismatch", "label": "PK–Clinical Mismatch"}, {"id": "pn-unknown", "label": "What Remains Unknown"}, {"id": "clinician-packet", "label": "Clinical Documentation"}, {"id": "pn-agencies", "label": "Five Regulators"}, {"id":"icd10","label":"ICD Coding"}, {"id": "pn-action", "label": "Registry, Petition & Action"}];
 
     var pageNav = document.getElementById('pageNav');
     var toggle = document.getElementById('pageNavToggle');
