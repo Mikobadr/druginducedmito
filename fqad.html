@@ -774,6 +774,14 @@
     .mobile-nav .mobile-nav-cta { color:var(--e1); font-weight:600; }
     @media (max-width:860px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } }
       @media (max-width:930px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } } /* nav collapse: room for BMJ 2026 link */
+    /* ══ NAV: logo + Home, grouped ══ */
+    .nav-brand { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .nav-divider { width:1px; height:26px; background:rgba(122,175,149,0.28); }
+    .nav-home { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--e2-text,#7AAF95); text-decoration:none; font-size:0.84rem; font-weight:500; transition:color 0.25s; }
+    .nav-home:hover { color:var(--t1,#D4E8DC); }
+    .nav-home:focus-visible { outline:2px solid var(--e1,#3D9E72); outline-offset:3px; border-radius:6px; }
+    @media (min-width:931px) and (max-width:1040px) { .nav-inner { padding-left:1rem; padding-right:1rem; } .nav-brand { gap:8px; } .nav-brand .nav-logo-img { height:46px; } }
+    @media (max-width:400px) { .nav-inner { padding-left:1rem; padding-right:1rem; } }
 </style>
   <style id="layout-refinement">
     :root { --t2:#C6DCD1; --t3:#A6C2B4; }
@@ -913,9 +921,13 @@
   <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">
-        <img src="images/dimd-logo.png" alt="DIMD — Drug-Induced Mitochondrial Dysfunction" class="nav-logo-img" width="396" height="192">
-      </a>
+      <div class="nav-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="images/dimd-logo.png" alt="DIMD — Drug-Induced Mitochondrial Dysfunction" class="nav-logo-img" width="396" height="192">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="index.html" class="nav-home"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+      </div>
       <ul class="nav-links">
         <li><a href="science.html">The Science</a></li>
         <li><a href="fqad.html" class="active">FQAD</a></li>
