@@ -975,22 +975,18 @@
         });
       }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
       sectionEls.forEach(function(el){ sectionObserver.observe(el); });
+    }
 
-      if (toc) {
-        var tocObserver = new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if (entry.isIntersecting) { pageNav.classList.remove('visible'); closeMenu(false); }
-            else { pageNav.classList.add('visible'); }
-          });
-        }, { rootMargin: '-70px 0px 0px 0px', threshold: 0 });
-        tocObserver.observe(toc);
-      }
-    } else if (toc) {
-      var tocFallbackThreshold = Math.max(toc.offsetTop + toc.offsetHeight - 40, 260);
-      window.addEventListener('scroll', function(){
-        if (window.scrollY > tocFallbackThreshold) pageNav.classList.add('visible');
-        else { pageNav.classList.remove('visible'); closeMenu(false); }
-      }, { passive:true });
+    if (toc) {
+      /* Bar appears only after the box has scrolled up out of view */
+      var onTocScroll = function(){
+        var past = toc.getBoundingClientRect().bottom <= 70;
+        pageNav.classList.toggle('visible', past);
+        if (!past) closeMenu(false);
+      };
+      window.addEventListener('scroll', onTocScroll, { passive:true });
+      window.addEventListener('resize', onTocScroll);
+      onTocScroll();
     }
   })();
   </script>

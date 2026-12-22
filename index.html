@@ -830,16 +830,12 @@
     .back-to-top:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
 
     .cta-section .section-inner > p { margin-bottom:0; }
-    #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:24px; }
-    /* Left rail: only where the margin beside the 1100px content column can hold it */
-    .page-toc-rail { display:none; }
-    @media (min-width:1400px) {
-      .page-toc-rail { display:block; position:fixed; left:12px; top:96px; z-index:900; width:min(230px, calc(50% - 578px)); max-height:calc(100vh - 120px); overflow-y:auto; opacity:0; visibility:hidden; transition:opacity 0.3s, visibility 0.3s; }
-      .page-toc-rail.visible { opacity:1; visibility:visible; }
-      .page-toc-rail .page-toc { padding:0.9rem 0.5rem; }
-      .page-toc-rail .page-toc-header { padding:0 0.6rem; }
-      .page-toc-rail .page-nav-link { padding:8px 10px; font-size:0.81rem; line-height:1.35; }
-      .page-nav, .page-nav-menu { display:none; }
+    #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; }
+    .home-top { position:relative; }
+    .page-toc-wrap { max-width:1100px; margin:0 auto; padding:2.4rem 0; position:relative; z-index:11; }
+    @media (max-width:1180px) { .page-toc-wrap { padding-left:2.5rem; padding-right:2.5rem; } }
+    @media (min-width:1700px) {
+      .page-toc-wrap { position:absolute; top:5rem; left:calc(50% - 624px - min(300px, 50vw - 640px)); width:min(300px, 50vw - 640px); margin:0; padding:0; }
     }
     @media (max-width:860px) {
       #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; }
@@ -847,6 +843,7 @@
       .page-nav-menu { left:8px; right:8px; width:auto; top:48px; }
       .page-nav-link { padding:12px 14px; font-size:0.86rem; }
       .back-to-top { bottom:18px; right:18px; width:44px; height:44px; }
+      .page-toc-wrap { position:absolute; width:1px; height:1px; padding:0; margin:0; border:0; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; }
     }
     @media (max-width:1399px) { #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; } }
     /* ══ HERO: King and Queen Mother feature ══ */
@@ -918,15 +915,6 @@
     </div>
   </nav>
 
-  <!-- FRAMING BANNER -->
-  <div class="framing-banner">
-    <div class="framing-banner-inner">
-      <p class="framing-headline">It's the <em>Mitochondria</em>, stupid!</p>
-      <p class="framing-question">What do seemingly unrelated diseases have in common?</p>
-      <p class="framing-sub">Exploring mitochondrial dysfunction as a shared mechanism of disease, including acquired, drug-induced injury.</p>
-    </div>
-  </div>
-
   <div class="page-nav" id="pageNav">
     <div class="page-nav-inner">
       <button class="page-nav-toggle" id="pageNavToggle" type="button" aria-expanded="false" aria-controls="pageNavMenu">
@@ -942,14 +930,17 @@
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <aside class="page-toc-rail" id="pageRail" aria-label="On this page">
-    <div class="page-toc">
-      <div class="page-toc-header"><i class="fas fa-list-ul" aria-hidden="true"></i> On this page</div>
-      <div class="page-toc-links" id="pageTocLinks"></div>
-    </div>
-  </aside>
-
   <main>
+    <div class="home-top">
+
+  <!-- FRAMING BANNER -->
+  <div class="framing-banner">
+    <div class="framing-banner-inner">
+      <p class="framing-headline">It's the <em>Mitochondria</em>, stupid!</p>
+      <p class="framing-question">What do seemingly unrelated diseases have in common?</p>
+      <p class="framing-sub">Exploring mitochondrial dysfunction as a shared mechanism of disease, including acquired, drug-induced injury.</p>
+    </div>
+  </div>
 
     <!-- HERO -->
     <section class="hero">
@@ -979,6 +970,13 @@
             </figure>
       </div>
     </section>
+    <div class="page-toc-wrap">
+      <div class="page-toc" id="pageToc">
+        <div class="page-toc-header"><i class="fas fa-list-ul" aria-hidden="true"></i> On this page</div>
+        <div class="page-toc-links" id="pageTocLinks"></div>
+      </div>
+    </div>
+    </div>
 
     <!-- THE PATTERN / THE REGULATORY GAP -->
     <section class="pattern-gap">
@@ -1285,7 +1283,7 @@
               <path d="M100 92 L145 115" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
             </svg>
             <h3>About the Researcher</h3>
-            <p>Johanna Ihli, BSN — Critical care nurse, patient, independent researcher. ORCID verified.</p>
+            <p>Johanna Ihli, BSN — Former critical care nurse, patient, independent researcher. ORCID verified.</p>
             <a href="about.html">Our Mission</a>
           </div>
         </div>
@@ -1449,9 +1447,12 @@
   (function(){
     var SECTIONS = [['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-science','The Science'],['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
     var pageNav=document.getElementById('pageNav'), toggle=document.getElementById('pageNavToggle'), menu=document.getElementById('pageNavMenu'),
-        current=document.getElementById('pageNavCurrent'), rail=document.getElementById('pageRail'), top=document.getElementById('backToTop'),
-        hero=document.querySelector('.hero'), clicked=null, clickedAt=0;
+        current=document.getElementById('pageNavCurrent'), toc=document.getElementById('pageToc'), top=document.getElementById('backToTop'),
+        clicked=null, clickedAt=0;
     [menu, document.getElementById('pageTocLinks')].forEach(function(box){
+      var t=document.createElement('a'); t.href='#'; t.className='page-nav-link'; t.textContent='Top of Page'; t.dataset.target='__top';
+      t.addEventListener('click', function(e){ e.preventDefault(); clicked=null; setMenu(false); window.scrollTo({top:0, behavior:'smooth'}); });
+      box.appendChild(t);
       SECTIONS.forEach(function(s){
         var a=document.createElement('a'); a.href='#'+s[0]; a.className='page-nav-link'; a.textContent=s[1]; a.dataset.target=s[0];
         a.addEventListener('click', function(){ clicked=s[0]; clickedAt=Date.now(); setMenu(false); update(); });
@@ -1465,8 +1466,8 @@
     top.addEventListener('click', function(){ clicked=null; window.scrollTo({top:0, behavior:'smooth'}); });
     ['wheel','touchstart'].forEach(function(ev){ window.addEventListener(ev, function(){ if(Date.now()-clickedAt>300) clicked=null; }, {passive:true}); });
     function update(){
-      var past = hero.getBoundingClientRect().bottom <= 80;
-      pageNav.classList.toggle('visible', past); rail.classList.toggle('visible', past); top.classList.toggle('visible', past);
+      var past = toc.getBoundingClientRect().bottom <= 70;
+      pageNav.classList.toggle('visible', past); top.classList.toggle('visible', window.scrollY > 900);
       if(!past) setMenu(false);
       var tops=SECTIONS.map(function(s){ return [s, document.getElementById(s[0]).getBoundingClientRect().top]; });
       var passed=tops.filter(function(t){ return t[1] <= 150; });
