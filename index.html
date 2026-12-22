@@ -762,6 +762,92 @@
     .mobile-nav .mobile-nav-cta { color:var(--e1); font-weight:600; }
     @media (max-width:680px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } }
       @media (max-width:930px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } } /* nav collapse: room for BMJ 2026 link */
+
+    /* ══ ON THIS PAGE + BACK TO TOP (components from fqad.html) ══ */
+    .page-nav {
+      position:fixed; top:0; left:0; right:0; width:100vw; z-index:900;
+      background:rgba(8,20,14,0.97); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--e3-border);
+      transform:translateY(-120%); opacity:0;
+      transition:transform 0.3s ease, opacity 0.3s ease;
+    }
+    .page-nav.visible { transform:translateY(0); opacity:1; }
+    .page-nav-inner { max-width:none; width:100%; margin:0; padding-left:16px; padding-right:16px; }
+    .page-nav-toggle {
+      display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+      background:none; border:none; cursor:pointer; padding:12px 0;
+      font-family:'DM Sans',sans-serif; font-size:0.86rem; color:var(--t2);
+    }
+    .page-nav-toggle:hover { color:var(--t1); }
+    .page-nav-toggle:focus-visible { outline:2px solid var(--e1); outline-offset:3px; border-radius:6px; }
+    .page-nav-label strong { color:var(--t1); font-weight:500; }
+    .page-nav-chevron { font-size:0.68rem; color:var(--e2); transition:transform 0.25s; margin-left:1px; }
+    .page-nav-toggle[aria-expanded="true"] .page-nav-chevron { transform:rotate(180deg); }
+    .page-nav-menu {
+      position:fixed; top:50px; left:16px; right:auto;
+      width:min(320px, calc(100vw - 32px)); transform:none; margin:0;
+      background:rgba(19,52,36,0.99);
+      border:1px solid rgba(61,158,114,0.32); border-radius:14px;
+      box-shadow:0 20px 44px rgba(0,0,0,0.55); padding:0.5rem;
+      display:flex; flex-direction:column; gap:2px; max-height:70vh; overflow-y:auto;
+      z-index:900;
+    }
+    .page-nav-menu[hidden] { display:none; }
+    .page-nav-link {
+      display:block; padding:10px 14px; border-radius:8px;
+      font-size:0.85rem; color:var(--t2); text-decoration:none;
+      transition:background 0.2s, color 0.2s;
+    }
+    .page-nav-link:hover { background:rgba(42,122,86,0.10); color:var(--t1); }
+    .page-nav-link:focus-visible { outline:2px solid var(--e1); outline-offset:-2px; }
+    .page-nav-link.active { background:rgba(61,158,114,0.14); color:var(--e1); font-weight:500; }
+
+    .page-toc {
+      max-width:400px;
+      background:rgba(19,52,36,0.99);
+      border:1px solid rgba(61,158,114,0.32); border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.30); padding:1.1rem 1.3rem;
+    }
+    .page-toc-header {
+      display:flex; align-items:center; gap:8px;
+      font-size:0.70rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase;
+      color:var(--e2-text); margin-bottom:0.6rem;
+    }
+    .page-toc-links { display:flex; flex-direction:column; gap:2px; }
+
+    .back-to-top {
+      position:fixed; bottom:28px; right:28px; z-index:900;
+      width:46px; height:46px; border-radius:50%;
+      background:rgba(16,46,30,0.92); border:1px solid var(--e3-border);
+      color:var(--t2); display:flex; align-items:center; justify-content:center;
+      cursor:pointer; opacity:0; pointer-events:none; transform:translateY(10px);
+      transition:opacity 0.3s, transform 0.3s, border-color 0.3s, color 0.3s;
+      backdrop-filter:blur(10px); font-size:0.95rem;
+    }
+    .back-to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+    .back-to-top:hover { border-color:var(--e3-border-lift); color:var(--t1); }
+    .back-to-top:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
+
+    .cta-section .section-inner > p { margin-bottom:0; }
+    #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:24px; }
+    /* Left rail: only where the margin beside the 1100px content column can hold it */
+    .page-toc-rail { display:none; }
+    @media (min-width:1400px) {
+      .page-toc-rail { display:block; position:fixed; left:12px; top:96px; z-index:900; width:min(230px, calc(50% - 578px)); max-height:calc(100vh - 120px); overflow-y:auto; opacity:0; visibility:hidden; transition:opacity 0.3s, visibility 0.3s; }
+      .page-toc-rail.visible { opacity:1; visibility:visible; }
+      .page-toc-rail .page-toc { padding:0.9rem 0.5rem; }
+      .page-toc-rail .page-toc-header { padding:0 0.6rem; }
+      .page-toc-rail .page-nav-link { padding:8px 10px; font-size:0.81rem; line-height:1.35; }
+      .page-nav, .page-nav-menu { display:none; }
+    }
+    @media (max-width:860px) {
+      #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; }
+      .page-nav-toggle { padding:13px 0; font-size:0.83rem; }
+      .page-nav-menu { left:8px; right:8px; width:auto; top:48px; }
+      .page-nav-link { padding:12px 14px; font-size:0.86rem; }
+      .back-to-top { bottom:18px; right:18px; width:44px; height:44px; }
+    }
+    @media (max-width:1399px) { #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; } }
 </style>
 </head>
 <body>
@@ -810,6 +896,28 @@
     </div>
   </div>
 
+  <div class="page-nav" id="pageNav">
+    <div class="page-nav-inner">
+      <button class="page-nav-toggle" id="pageNavToggle" type="button" aria-expanded="false" aria-controls="pageNavMenu">
+        <span class="page-nav-label">On this page: <strong id="pageNavCurrent"></strong></span>
+        <i class="fas fa-chevron-down page-nav-chevron" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="page-nav-menu" id="pageNavMenu" hidden></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <aside class="page-toc-rail" id="pageRail" aria-label="On this page">
+    <div class="page-toc">
+      <div class="page-toc-header"><i class="fas fa-list-ul" aria-hidden="true"></i> On this page</div>
+      <div class="page-toc-links" id="pageTocLinks"></div>
+    </div>
+  </aside>
+
   <main>
 
     <!-- HERO -->
@@ -840,7 +948,7 @@
          To add a future presentation or collaboration: duplicate a
          .bmj-announce block inside .engage-list below.
          ═══════════════════════════════════════════════════════════ -->
-    <div class="home-band home-band--engage" role="region" aria-labelledby="engage-heading">
+    <div id="toc-bmj" class="home-band home-band--engage" role="region" aria-labelledby="engage-heading">
       <div class="home-band-head">
         <h2 class="home-band-label" id="engage-heading">Clinical &amp; Scientific Engagement</h2>
       </div>
@@ -869,7 +977,7 @@
          inside .reg-grid. To update a status, edit the text inside
          .reg-status. To update a link, edit the href on the button.
          ═══════════════════════════════════════════════════════════ -->
-    <div class="home-band home-band--reg" role="region" aria-labelledby="reg-heading">
+    <div id="toc-petitions" class="home-band home-band--reg" role="region" aria-labelledby="reg-heading">
       <div class="home-band-head">
         <h2 class="home-band-label" id="reg-heading">Regulatory Advocacy</h2>
         <h3 class="home-band-title">FDA Citizen Petitions</h3>
@@ -913,7 +1021,7 @@
 
 
     <!-- WHAT IS DIMD -->
-    <section class="what-is-dimd">
+    <section class="what-is-dimd" id="toc-science">
       <div class="section-inner">
         <div class="what-grid">
           <div class="what-text">
@@ -929,12 +1037,12 @@
             </figure>
           </div>
           <div class="science-follow">
-            <div class="what-text">
+            <div class="what-text" id="toc-pattern">
               <h3 class="follow-heading">The Pattern</h3>
               <p>Again and again, in seemingly unrelated chronic diseases, we find common biological mechanisms: mitochondrial dysfunction, oxidative stress, altered gene expression, impaired cellular metabolism and disrupted immune signaling. Mitochondrial dysfunction has been implicated in neurodegeneration, cardiovascular disease, diabetes, cancer, autoimmune disorders and aging. Recent research by <a href="https://doi.org/10.1038/s41467-026-71295-1" class="study-link" target="_blank" rel="noopener">Mori et al. (2026)</a> demonstrated in experimental models how COVID-19 mRNA vaccination can unmask pre-existing mitochondrial dysfunction, resulting in cardiac inflammation and impaired cardiac function. Mitochondrial dysfunction does not explain every case, and it is not always clear which came first.</p>
               <p class="follow-key">But a pattern this persistent can no longer be ignored.</p>
             </div>
-            <div class="what-text">
+            <div class="what-text" id="toc-regulatory-gap">
               <h3 class="follow-heading">The Regulatory Gap</h3>
               <p>Pharmaceutical safety frameworks routinely require genotoxicity testing, with no comparable standardized framework for mitochondrial safety assessment. Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
               <p class="follow-key">If mitochondrial dysfunction is a recurring feature of chronic disease, why are we not routinely evaluating whether medications can initiate or exacerbate these mechanisms — before they reach patients, rather than decades later?</p>
@@ -996,7 +1104,7 @@
     </section>
 
     <!-- NOT RARE -->
-    <section class="not-rare">
+    <section class="not-rare" id="toc-public-health">
       <div class="section-inner">
         <div class="not-rare-grid">
           <div>
@@ -1028,7 +1136,7 @@
             <p class="body-text" style="margin-top:1.8rem;">This gap can be closed. The science and tools now exist. What is missing is implementation — the routine integration of mitochondrial biology into drug safety, clinical practice, and pharmacovigilance.</p>
 
             <!-- SYSTEM GAP PANEL -->
-            <div class="system-gap-panel">
+            <div class="system-gap-panel" id="toc-system-gap">
               <div class="system-gap-eyebrow">The System Gap</div>
               <h3 class="system-gap-heading">Biochemistry Has Caught Up.</h3>
               <div class="system-gap-subheading">Why Haven't Regulation and Pharmacovigilance?</div>
@@ -1053,7 +1161,7 @@
     </section>
 
     <!-- CARDS -->
-    <section class="navigate">
+    <section class="navigate" id="toc-navigate">
       <div class="section-inner">
         <div class="section-label">Explore</div>
         <h2 class="section-title">Navigate the Evidence</h2>
@@ -1148,14 +1256,10 @@
     </section>
 
     <!-- CTA -->
-    <section class="cta-section">
+    <section class="cta-section" id="toc-join">
       <div class="section-inner">
         <h2>Join the Effort to Recognize and Prevent DIMD</h2>
         <p>Whether you are a patient, clinician, researcher, or policymaker — your participation matters. Help close the evidence gap and support pharmacovigilance modernization.</p>
-        <div class="cta-btns">
-          <a href="registry.html" class="btn-primary"><i class="fas fa-users"></i> Participate in the Registry</a>
-          <a href="https://www.regulations.gov/document/FDA-2026-P-5116-0001" target="_blank" rel="noopener" class="btn-outline">View FDA Petition FDA-2026-P-5116</a>
-        </div>
       </div>
     </section>
 
@@ -1303,6 +1407,51 @@
       });
     });
   });
+  </script>
+  <script>
+  (function(){
+    var SECTIONS = [['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-science','The Science'],['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
+    var pageNav=document.getElementById('pageNav'), toggle=document.getElementById('pageNavToggle'), menu=document.getElementById('pageNavMenu'),
+        current=document.getElementById('pageNavCurrent'), rail=document.getElementById('pageRail'), top=document.getElementById('backToTop'),
+        hero=document.querySelector('.hero'), clicked=null, clickedAt=0;
+    [menu, document.getElementById('pageTocLinks')].forEach(function(box){
+      SECTIONS.forEach(function(s){
+        var a=document.createElement('a'); a.href='#'+s[0]; a.className='page-nav-link'; a.textContent=s[1]; a.dataset.target=s[0];
+        a.addEventListener('click', function(){ clicked=s[0]; clickedAt=Date.now(); setMenu(false); update(); });
+        box.appendChild(a);
+      });
+    });
+    function setMenu(open){ menu.hidden=!open; toggle.setAttribute('aria-expanded', String(open)); }
+    toggle.addEventListener('click', function(){ setMenu(menu.hidden); });
+    document.addEventListener('click', function(e){ if(!pageNav.contains(e.target) && !menu.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ setMenu(false); toggle.focus(); } });
+    top.addEventListener('click', function(){ clicked=null; window.scrollTo({top:0, behavior:'smooth'}); });
+    ['wheel','touchstart'].forEach(function(ev){ window.addEventListener(ev, function(){ if(Date.now()-clickedAt>300) clicked=null; }, {passive:true}); });
+    function update(){
+      var past = hero.getBoundingClientRect().bottom <= 80;
+      pageNav.classList.toggle('visible', past); rail.classList.toggle('visible', past); top.classList.toggle('visible', past);
+      if(!past) setMenu(false);
+      var tops=SECTIONS.map(function(s){ return [s, document.getElementById(s[0]).getBoundingClientRect().top]; });
+      var passed=tops.filter(function(t){ return t[1] <= 150; });
+      var best=passed.length ? Math.max.apply(null, passed.map(function(t){ return t[1]; })) : tops[0][1];
+      var on=tops.filter(function(t){ return Math.abs(t[1]-best) < 4; }).map(function(t){ return t[0]; });
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if(atEnd) on=[SECTIONS[SECTIONS.length-1]];
+      var pick=on.filter(function(s){ return s[0]===clicked; });
+      /* A clicked link stays highlighted while its section is on screen but cannot reach the top */
+      if(!pick.length && clicked){ pick=SECTIONS.filter(function(s){ var t=document.getElementById(s[0]).getBoundingClientRect().top; return s[0]===clicked && (atEnd && t>0 && t<window.innerHeight); }); }
+      if(pick.length) on=pick;
+      current.textContent=on[0][1];
+      document.querySelectorAll('.page-nav-link').forEach(function(l){
+        var hit=on.some(function(s){ return s[0]===l.dataset.target; });
+        l.classList.toggle('active', hit);
+        if(hit) l.setAttribute('aria-current','location'); else l.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
   </script>
 <script defer src="/_vercel/insights/script.js"></script>
 
