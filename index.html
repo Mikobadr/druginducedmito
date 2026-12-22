@@ -472,6 +472,27 @@
     .stat-desc { font-size:0.89rem; color:var(--t2); line-height:1.58; padding-top:3px; font-weight:300; }
     .stat-desc strong { color:var(--t1); font-weight:500; }
 
+    /* King and Queen Mother illustration */
+    .royal-figure { margin:0.4rem 0 1.6rem; }
+    .royal-figure a { display:block; border:1px solid var(--e3-border-lift); border-radius:14px; overflow:hidden; cursor:zoom-in; }
+    .royal-figure a:focus-visible { outline:2px solid var(--e1); outline-offset:-2px; }
+    .royal-figure img { display:block; width:100%; height:auto; }
+    .royal-figure figcaption { font-size:0.82rem; color:var(--t3); text-align:center; margin-top:0.5rem; }
+
+    .safety-question { margin:0 0 1.6rem; }
+    .what-text .safety-question p.safety-q { font-family:'DM Serif Display',serif; font-size:1.35rem; line-height:1.45; font-weight:400; color:var(--t1); word-break:normal; }
+    .what-text .safety-question p:last-child { color:var(--e1); margin-bottom:0; }
+    @media (max-width:680px) { .what-text .safety-question p.safety-q { font-size:1.15rem; } }
+
+    .science-follow { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .science-follow .safety-question, .science-follow .what-text > p:last-child { margin-bottom:0; }
+    @media (min-width:1025px) {
+      .what-grid { row-gap:2rem; }
+      .what-grid > .what-visual { grid-column:2; grid-row:1; }
+      .what-grid > .science-follow { grid-column:1 / -1; grid-row:2; }
+    }
+    @media (max-width:1024px) { .science-follow { grid-template-columns:1fr; gap:1.6rem; } }
+
     /* ══ NOT RARE ══ */
     .not-rare {
       background:
@@ -898,11 +919,27 @@
             <div class="section-label">The Science</div>
             <h2 class="section-title">Mitochondria Are Not Isolated Structures</h2>
             <div class="section-divider"></div>
-            <p>In the 1960s, mitochondria were still often understood primarily as supporting players in the cell — structures that helped nuclear DNA carry out the work of life. Since then, mitochondrial biology has advanced dramatically. We now understand mitochondria as semi-autonomous organelles with their own DNA, their own stress responses, and direct communication with the nucleus.</p>
-            <p>Mitochondria are <strong>signaling hubs</strong> that communicate directly with nuclear DNA, coordinating cellular energy production with gene expression. When this communication is disrupted, the effects extend beyond energy failure — altering cellular behavior at the genomic level and driving multisystem disease.</p>
-            <p>When medication-related injury disrupts the body's energy system, the effects can be <strong>widespread and often misunderstood.</strong> Millions develop persistent, multisystem symptoms following medication exposure: pain, neurologic dysfunction, tendon injury, and autonomic instability. Too often, they are told these symptoms are <em>unrelated, idiopathic, or functional.</em></p>
+            <p>Mitochondria do far more than produce energy — they are integral to cellular regulation, communication and survival. Through continuous communication with the nucleus and other cellular components, they influence gene expression, protein interactions, cellular metabolism, immune responses, calcium homeostasis and oxidative stress signaling. Disruption of these fundamental processes extends far beyond energy failure, altering cellular function with potentially widespread and persistent consequences across multiple organ systems.</p>
+            <figure class="royal-figure">
+              <a href="images/king-queen-mitochondria.png" target="_blank" rel="noopener" aria-label="Open the King and Queen Mother illustration full size">
+                <img src="images/king-queen-mitochondria.png" width="1536" height="1025" loading="lazy" alt="Illustration of Nuclear DNA as the King and Mitochondria as the Queen Mother. The King holds the genetic instructions for building and maintaining life. The Queen Mother produces cellular energy (ATP), regulates cell survival and death, communicates with the nucleus, influences gene expression, and supports the function of nearly every organ system. Caption: So why do pharmaceutical safety frameworks routinely evaluate damage to nuclear DNA, but not equivalent mitochondrial injury and dysfunction?">
+              </a>
+              <figcaption>Tap or click the illustration to enlarge.</figcaption>
+            </figure>
+          </div>
+          <div class="science-follow">
+            <div class="what-text">
+            <div class="safety-question">
+              <p class="safety-q">If mitochondrial function is so fundamental to human health, and many of these biological processes can be measured using established laboratory methods, why are standardized mitochondrial safety endpoints not routinely required in drug development and regulatory approval?</p>
+              <p>Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
+              <p class="safety-q">Why are we not routinely using them to evaluate the safety of new medications before they reach patients?</p>
+            </div>
+            </div>
+            <div class="what-text">
+            <p>When medication-related injury disrupts these fundamental cellular processes, the consequences can be <strong>widespread, persistent and often misunderstood.</strong> Millions develop persistent, multisystem symptoms following medication exposure: pain, neurologic dysfunction, tendon injury, and autonomic instability. Too often, they are told these symptoms are <em>unrelated, idiopathic, or functional.</em></p>
             <p>While mitochondrial biology has advanced dramatically over the past several decades, <strong>drug safety frameworks have not fully integrated this knowledge.</strong></p>
             <p style="margin-top:1.3rem;">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
+            </div>
           </div>
           <div class="what-visual">
             <div class="stat-card">
