@@ -318,6 +318,10 @@
     .video-card figcaption span { color:var(--t3); }
     @media (max-width:680px) { .video-grid { grid-template-columns:1fr; } }
     .guest-video { margin:0.4rem 0 1.4rem; }
+    .guest-watch { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1.1rem; margin:0.5rem 0 1.3rem; }
+    .guest-watch span { font-size:0.88rem; color:var(--t3); }
+    .video-card figcaption strong { color:var(--t1); font-weight:500; }
+    @media (max-width:680px) { .guest-watch .btn-primary { width:100%; } }
     .video-card figcaption em { font-style:italic; }
     @media (max-width:1024px) {
       .poster-grid { grid-template-columns:1fr; gap:2.4rem; }
@@ -444,10 +448,7 @@
           <a href="#clinic" class="btn-outline"><i class="fas fa-video"></i> Problem Clinic recap</a>
         </div>
         <div class="hero-badges">
-          <div class="hero-badge"><i class="fas fa-circle-check"></i><span>Problem statement <strong>accepted</strong></span></div>
-          <div class="hero-badge"><i class="fas fa-location-dot"></i><span>ePoster &amp; video · <strong>29–30 October 2026</strong>, London</span></div>
-          <div class="hero-badge"><i class="fas fa-video"></i><span>Virtual Problem Clinic · held <strong>November 17, 2026</strong></span></div>
-          <div class="hero-badge"><i class="fas fa-book-open"></i><span>Abstract scheduled for publication in <strong>BMJ Innovations</strong>, 25 November 2026</span></div>
+          <div class="hero-badge"><i class="fas fa-book-open"></i><span>Abstract publication in <strong>BMJ Innovations</strong> expected before the end of December 2026</span></div>
         </div>
       </div>
       <div class="page-toc-wrap">
@@ -517,18 +518,22 @@
 
         <h3 class="recap-subhead" id="helene">Featured: Hélène Mastrodicasa</h3>
         <div class="info-card guest-card">
-          <div class="ic-label"><i class="fas fa-film"></i> Documentary in support</div>
+          <div class="ic-label"><i class="fas fa-film"></i> Featured Documentary</div>
           <h3><em>It Was the Quinolones</em></h3>
-          <p>Hélène Mastrodicasa shared her story at the Problem Clinic. Her documentary shows how a single antibiotic prescription can upend a person's work, family and plans, and is meant to help others avoid the harm she lived through. It is funded by donations.</p>
+          <p>Hélène Mastrodicasa shared her story at the Problem Clinic. Her documentary shows how a single antibiotic prescription can upend a person's work, family and plans, and is meant to help others avoid the harm she lived through. It is funded by donations. The completed documentary is now available to watch in full, with English subtitles.</p>
+          <div class="guest-watch">
+            <a href="https://www.youtube.com/watch?v=7dOgfC28IoQ" class="btn-primary" target="_blank" rel="noopener"><i class="fas fa-play"></i> Watch the Full Documentary</a>
+            <span>Duration 48:39</span>
+          </div>
           <figure class="video-card guest-video">
             <video controls preload="metadata" playsinline poster="images/bmj-2026-helene-documentary.jpg">
               <source src="downloads/Mastrodicasa_How-Big-Is-the-Problem_V2.mp4" type="video/mp4">
               Your browser cannot play this video. <a href="downloads/Mastrodicasa_How-Big-Is-the-Problem_V2.mp4">Download the video</a>.
             </video>
-            <figcaption><div>How big is the problem? A preview from <em>It Was the Quinolones</em>, English subtitles</div> <span>4:16</span></figcaption>
+            <figcaption><div><strong>Preview from the BMJ Problem Clinic:</strong> How big is the problem? From <em>It Was the Quinolones</em>, English subtitles</div> <span>4:16</span></figcaption>
           </figure>
           <div class="guest-actions">
-            <a href="https://whydonate.com/fundraising/documentary-it-was-the-quinolones" class="btn-primary" target="_blank" rel="noopener"><i class="fas fa-hand-holding-heart"></i> Support the documentary</a>
+            <a href="https://whydonate.com/fundraising/documentary-it-was-the-quinolones" class="btn-outline" target="_blank" rel="noopener"><i class="fas fa-hand-holding-heart"></i> Support the documentary</a>
             <a href="https://www.facebook.com/profile.php?id=61593918764703" class="btn-outline" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> Follow on Facebook</a>
             <a href="downloads/Mastrodicasa_FQ-Problem-Clinic-Slides_BMJ-2026-11-17.pdf" class="btn-outline" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Hélène's slides (PDF)</a>
           </div>
@@ -544,10 +549,10 @@
           <div class="info-card">
             <div class="ic-label"><i class="fas fa-book-open"></i> Abstract</div>
             <h3>BMJ Innovations</h3>
-            <!-- ABSTRACT, BEFORE 25 NOV: shown now. On 25 Nov, delete these two lines and switch on the block below. -->
-            <p>Abstract scheduled for publication in <em>BMJ Innovations</em> on 25 November 2026, including the proposed care pathway and references. A link will be added here once it is available online.</p>
+            <!-- ABSTRACT, BEFORE PUBLICATION: shown now. Once published, delete these two lines and switch on the block below. -->
+            <p>Abstract publication in <em>BMJ Innovations</em> is expected before the end of December 2026, including the proposed care pathway and references. A link will be added here once it is available online.</p>
             <p class="ic-meta">Publication pending.</p>
-            <!-- ABSTRACT, ON 25 NOV: paste the BMJ Innovations article link over BMJ_INNOVATIONS_URL, then remove this comment's opening and closing lines.
+            <!-- ABSTRACT, ONCE PUBLISHED: paste the BMJ Innovations article link over BMJ_INNOVATIONS_URL, then remove this comment's opening and closing lines.
             <p>The abstract, including the proposed care pathway and references, is now published in <em>BMJ Innovations</em>.</p>
             <a href="BMJ_INNOVATIONS_URL" class="btn-primary" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Read the abstract in BMJ Innovations</a>
             -->
@@ -602,7 +607,7 @@
             </p>
             <ul class="facts-list">
               <li><i class="fas fa-image"></i><span><strong>ePoster and video presentation</strong> at BMJ Future Health Europe, 29–30 October 2026, The Brewery, London.</span></li>
-              <li><i class="fas fa-book-open"></i><span><strong>Abstract</strong> scheduled for publication in <em>BMJ Innovations</em>, 25 November 2026. <span class="status-pill">Pending</span></span></li>
+              <li><i class="fas fa-book-open"></i><span><strong>Abstract</strong> publication in <em>BMJ Innovations</em> expected before the end of December 2026. <span class="status-pill">Pending</span></span></li>
               <li><i class="fas fa-video"></i><span><strong>Virtual Problem Clinic</strong>, a facilitated, discussion-based BMJ Problem Clinic, held Tuesday, November 17, 2026. <a href="#clinic" class="inline-link">See the recap</a>.</span></li>
             </ul>
             <div class="poster-actions">
