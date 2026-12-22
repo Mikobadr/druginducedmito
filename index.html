@@ -849,6 +849,24 @@
       .back-to-top { bottom:18px; right:18px; width:44px; height:44px; }
     }
     @media (max-width:1399px) { #toc-bmj, #toc-petitions, #toc-science, #toc-pattern, #toc-regulatory-gap, #toc-public-health, #toc-system-gap, #toc-navigate, #toc-join { scroll-margin-top:60px; } }
+    /* ══ HERO: King and Queen Mother feature ══ */
+    .hero { min-height:0; padding:3rem 2.5rem 3.5rem; }
+    .hero-grid { position:relative; z-index:2; width:100%; max-width:1100px; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:2.8rem; align-items:center; }
+    .hero-copy { text-align:left; }
+    .hero .hero-eyebrow { margin-bottom:1.2rem; font-size:0.66rem; letter-spacing:0.06em; padding:6px 14px; white-space:nowrap; }
+    .hero .hero-title { font-size:clamp(2.3rem,3.6vw,3.2rem); margin-bottom:1.1rem; }
+    .hero .hero-sub { font-size:1.02rem; margin:0 0 1.6rem; }
+    .hero .hero-actions { justify-content:flex-start; }
+    .hero .royal-figure { margin:0; animation:fadeUp 0.8s 0.2s ease both; }
+    .what-is-dimd { padding-top:3.5rem; }
+    @media (max-width:1024px) {
+      .hero { padding:2.4rem 1.2rem 2.6rem; }
+      .hero-grid { grid-template-columns:minmax(0,1fr); gap:1.8rem; max-width:720px; }
+      .hero-copy { text-align:center; }
+      .hero .hero-actions { justify-content:center; }
+      .hero .royal-figure { order:-1; }
+      .hero .hero-eyebrow { white-space:normal; }
+    }
 </style>
 </head>
 <body>
@@ -923,6 +941,8 @@
 
     <!-- HERO -->
     <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
       <div class="hero-eyebrow">
         <span class="dot"></span>
         Patient-led · Evidence-focused · Science-driven
@@ -938,9 +958,90 @@
       <div class="hero-actions">
         <a href="science.html" class="btn-primary"><i class="fas fa-dna"></i> Understand DIMD</a>
       </div>
-      <div class="scroll-hint">
-        <span>Scroll</span>
-        <i class="fas fa-chevron-down"></i>
+        </div>
+            <figure class="royal-figure">
+              <a href="images/king-queen-mitochondria.png" target="_blank" rel="noopener" aria-label="Open the King and Queen Mother illustration full size">
+                <img src="images/king-queen-mitochondria.png" width="1536" height="1025" fetchpriority="high" alt="Illustration of Nuclear DNA as the King and Mitochondria as the Queen Mother. The King holds the genetic instructions for building and maintaining life. The Queen Mother produces cellular energy (ATP), regulates cell survival and death, communicates with the nucleus, influences gene expression, and supports the function of nearly every organ system. Caption: So why do pharmaceutical safety frameworks routinely evaluate damage to nuclear DNA, but not equivalent mitochondrial injury and dysfunction?">
+              </a>
+              <figcaption>Tap or click the illustration to enlarge.</figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <!-- WHAT IS DIMD -->
+    <section class="what-is-dimd" id="toc-science">
+      <div class="section-inner">
+        <div class="what-grid">
+          <div class="what-text">
+            <div class="section-label">The Science</div>
+            <h2 class="section-title">Mitochondria Are Not Isolated Structures</h2>
+            <div class="section-divider"></div>
+            <p>Mitochondria do far more than produce energy — they are integral to cellular regulation, communication and survival. Through continuous communication with the nucleus and other cellular components, they influence gene expression, protein interactions, cellular metabolism, immune responses, calcium homeostasis and oxidative stress signaling. Disruption of these fundamental processes extends far beyond energy failure, altering cellular function with potentially widespread and persistent consequences across multiple organ systems.</p>
+          </div>
+          <div class="science-follow">
+            <div class="what-text" id="toc-pattern">
+              <h3 class="follow-heading">The Pattern</h3>
+              <p>Again and again, in seemingly unrelated chronic diseases, we find common biological mechanisms: mitochondrial dysfunction, oxidative stress, altered gene expression, impaired cellular metabolism and disrupted immune signaling. Mitochondrial dysfunction has been implicated in neurodegeneration, cardiovascular disease, diabetes, cancer, autoimmune disorders and aging. Recent research by <a href="https://doi.org/10.1038/s41467-026-71295-1" class="study-link" target="_blank" rel="noopener">Mori et al. (2026)</a> demonstrated in experimental models how COVID-19 mRNA vaccination can unmask pre-existing mitochondrial dysfunction, resulting in cardiac inflammation and impaired cardiac function. Mitochondrial dysfunction does not explain every case, and it is not always clear which came first.</p>
+              <p class="follow-key">But a pattern this persistent can no longer be ignored.</p>
+            </div>
+            <div class="what-text" id="toc-regulatory-gap">
+              <h3 class="follow-heading">The Regulatory Gap</h3>
+              <p>Pharmaceutical safety frameworks routinely require genotoxicity testing, with no comparable standardized framework for mitochondrial safety assessment. Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
+              <p class="follow-key">If mitochondrial dysfunction is a recurring feature of chronic disease, and interference with mitochondrial function is associated with <a href="https://doi.org/10.1124/pharmrev.122.000568" class="study-link" target="_blank" rel="noopener">nearly half of all FDA boxed warnings</a>, why are we not routinely evaluating whether new medications can initiate or exacerbate these mechanisms — before they reach patients, rather than decades later?</p>
+            </div>
+            <p class="follow-close">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
+          </div>
+          <div class="what-visual">
+            <div class="stat-card">
+              <div class="stat-num">400+</div>
+              <div class="stat-desc"><strong>Medications carry FDA boxed warnings</strong> — nearly half involve mechanisms known to impair mitochondrial function.</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">~50%</div>
+              <div class="stat-desc"><strong>Of boxed-warning drugs</strong> are associated with mitochondrial mechanisms — yet mitochondrial injury is rarely named explicitly in labeling.</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">&gt;40%</div>
+              <div class="stat-desc"><strong>Of ambulatory care patients</strong> received at least one boxed-warning medication over a 30-month period. These exposures are common, not exceptional.</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">Zero</div>
+              <div class="stat-desc"><strong>National systems</strong> currently track delayed, cumulative mitochondrial injury following drug exposure.</div>
+            </div>
+
+            <!-- EXPANDABLE MEDICATION CLASSES -->
+            <div class="med-expand-wrap">
+              <button class="med-expand-btn" onclick="toggleMedClasses(this)" aria-expanded="false">
+                <span>View medication classes documented to affect mitochondria</span>
+                <i class="fas fa-plus"></i>
+              </button>
+              <div class="med-expand-body" id="medClassesBody">
+                <p class="med-expand-intro">A 2008 review in <em>Molecular Nutrition &amp; Food Research</em> summarized multiple medication classes that have been documented to affect mitochondrial function or induce mitochondrial damage. These included pain relievers and anti-inflammatory drugs, anesthetics, antiarrhythmics, antibiotics, antidepressants, antipsychotics, cholesterol-lowering medications and statins, chemotherapy agents, diabetes medications, HIV/AIDS medications, seizure medications, mood stabilizers, and Parkinson's disease medications.</p>
+                <p class="med-expand-disclaimer">This list is provided for educational and research-context purposes only. It is not a recommendation to stop, avoid, or change any medication. The purpose is to show that mitochondrial toxicity has been documented across multiple medication classes and may be relevant to broader drug-safety evaluation. Patients should speak with a qualified clinician before making any medication decisions.</p>
+                <div class="med-table-wrap">
+                  <table class="med-table">
+                    <thead><tr><th>Medication Class</th><th>Examples</th><th>Mitochondrial Concern</th></tr></thead>
+                    <tbody>
+                      <tr><td>Analgesics / Anti-inflammatory</td><td>Aspirin, acetaminophen, NSAIDs</td><td>ROS generation, glutathione depletion, membrane disruption</td></tr>
+                      <tr><td>Antibiotics</td><td>Fluoroquinolones, tetracyclines, aminoglycosides</td><td>mtDNA damage, ETC inhibition, oxidative stress</td></tr>
+                      <tr><td>Antidepressants</td><td>Amitriptyline, fluoxetine, citalopram</td><td>ETC complex inhibition, mitochondrial membrane effects</td></tr>
+                      <tr><td>Antipsychotics</td><td>Haloperidol, risperidone, clozapine, olanzapine</td><td>Complex I inhibition, increased ROS production</td></tr>
+                      <tr><td>Statins / Cholesterol-lowering</td><td>Atorvastatin, simvastatin, lovastatin</td><td>CoQ10 depletion, calcium-mediated mitochondrial permeability</td></tr>
+                      <tr><td>Chemotherapy agents</td><td>Doxorubicin, mitomycin C</td><td>mtDNA damage, ETC disruption, oxidative injury</td></tr>
+                      <tr><td>Diabetes medications</td><td>Metformin, troglitazone</td><td>Complex I inhibition, mitochondrial respiration impairment</td></tr>
+                      <tr><td>HIV/AIDS medications (NRTIs)</td><td>Zidovudine (AZT), stavudine, didanosine</td><td>DNA polymerase-γ inhibition, mtDNA depletion</td></tr>
+                      <tr><td>Seizure / Epilepsy medications</td><td>Valproic acid</td><td>Carnitine depletion, β-oxidation impairment</td></tr>
+                      <tr><td>Anesthetics</td><td>Bupivacaine, propofol, lidocaine</td><td>Mitochondrial membrane disruption</td></tr>
+                      <tr><td>Antiarrhythmics / Angina</td><td>Amiodarone, perhexiline</td><td>β-oxidation inhibition, OXPHOS uncoupling</td></tr>
+                      <tr><td>Mood stabilizers</td><td>Lithium</td><td>Mitochondrial function alteration</td></tr>
+                      <tr><td>Parkinson's disease medications</td><td>Tolcapone, entacapone</td><td>Mitochondrial toxicity, hepatocellular effects</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="med-expand-source">Source: Neustadt J, Pieczenik SR. Medication-induced mitochondrial damage and disease. <em>Mol Nutr Food Res.</em> 2008;52:780–788.</p>
+              </div>
+            </div>
+        </div>
       </div>
     </section>
 
@@ -1020,89 +1121,6 @@
       </div>
     </div>
 
-
-    <!-- WHAT IS DIMD -->
-    <section class="what-is-dimd" id="toc-science">
-      <div class="section-inner">
-        <div class="what-grid">
-          <div class="what-text">
-            <div class="section-label">The Science</div>
-            <h2 class="section-title">Mitochondria Are Not Isolated Structures</h2>
-            <div class="section-divider"></div>
-            <p>Mitochondria do far more than produce energy — they are integral to cellular regulation, communication and survival. Through continuous communication with the nucleus and other cellular components, they influence gene expression, protein interactions, cellular metabolism, immune responses, calcium homeostasis and oxidative stress signaling. Disruption of these fundamental processes extends far beyond energy failure, altering cellular function with potentially widespread and persistent consequences across multiple organ systems.</p>
-            <figure class="royal-figure">
-              <a href="images/king-queen-mitochondria.png" target="_blank" rel="noopener" aria-label="Open the King and Queen Mother illustration full size">
-                <img src="images/king-queen-mitochondria.png" width="1536" height="1025" loading="lazy" alt="Illustration of Nuclear DNA as the King and Mitochondria as the Queen Mother. The King holds the genetic instructions for building and maintaining life. The Queen Mother produces cellular energy (ATP), regulates cell survival and death, communicates with the nucleus, influences gene expression, and supports the function of nearly every organ system. Caption: So why do pharmaceutical safety frameworks routinely evaluate damage to nuclear DNA, but not equivalent mitochondrial injury and dysfunction?">
-              </a>
-              <figcaption>Tap or click the illustration to enlarge.</figcaption>
-            </figure>
-          </div>
-          <div class="science-follow">
-            <div class="what-text" id="toc-pattern">
-              <h3 class="follow-heading">The Pattern</h3>
-              <p>Again and again, in seemingly unrelated chronic diseases, we find common biological mechanisms: mitochondrial dysfunction, oxidative stress, altered gene expression, impaired cellular metabolism and disrupted immune signaling. Mitochondrial dysfunction has been implicated in neurodegeneration, cardiovascular disease, diabetes, cancer, autoimmune disorders and aging. Recent research by <a href="https://doi.org/10.1038/s41467-026-71295-1" class="study-link" target="_blank" rel="noopener">Mori et al. (2026)</a> demonstrated in experimental models how COVID-19 mRNA vaccination can unmask pre-existing mitochondrial dysfunction, resulting in cardiac inflammation and impaired cardiac function. Mitochondrial dysfunction does not explain every case, and it is not always clear which came first.</p>
-              <p class="follow-key">But a pattern this persistent can no longer be ignored.</p>
-            </div>
-            <div class="what-text" id="toc-regulatory-gap">
-              <h3 class="follow-heading">The Regulatory Gap</h3>
-              <p>Pharmaceutical safety frameworks routinely require genotoxicity testing, with no comparable standardized framework for mitochondrial safety assessment. Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
-              <p class="follow-key">If mitochondrial dysfunction is a recurring feature of chronic disease, and interference with mitochondrial function is associated with <a href="https://doi.org/10.1124/pharmrev.122.000568" class="study-link" target="_blank" rel="noopener">nearly half of all FDA boxed warnings</a>, why are we not routinely evaluating whether new medications can initiate or exacerbate these mechanisms — before they reach patients, rather than decades later?</p>
-            </div>
-            <p class="follow-close">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
-          </div>
-          <div class="what-visual">
-            <div class="stat-card">
-              <div class="stat-num">400+</div>
-              <div class="stat-desc"><strong>Medications carry FDA boxed warnings</strong> — nearly half involve mechanisms known to impair mitochondrial function.</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num">~50%</div>
-              <div class="stat-desc"><strong>Of boxed-warning drugs</strong> are associated with mitochondrial mechanisms — yet mitochondrial injury is rarely named explicitly in labeling.</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num">&gt;40%</div>
-              <div class="stat-desc"><strong>Of ambulatory care patients</strong> received at least one boxed-warning medication over a 30-month period. These exposures are common, not exceptional.</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-num">Zero</div>
-              <div class="stat-desc"><strong>National systems</strong> currently track delayed, cumulative mitochondrial injury following drug exposure.</div>
-            </div>
-
-            <!-- EXPANDABLE MEDICATION CLASSES -->
-            <div class="med-expand-wrap">
-              <button class="med-expand-btn" onclick="toggleMedClasses(this)" aria-expanded="false">
-                <span>View medication classes documented to affect mitochondria</span>
-                <i class="fas fa-plus"></i>
-              </button>
-              <div class="med-expand-body" id="medClassesBody">
-                <p class="med-expand-intro">A 2008 review in <em>Molecular Nutrition &amp; Food Research</em> summarized multiple medication classes that have been documented to affect mitochondrial function or induce mitochondrial damage. These included pain relievers and anti-inflammatory drugs, anesthetics, antiarrhythmics, antibiotics, antidepressants, antipsychotics, cholesterol-lowering medications and statins, chemotherapy agents, diabetes medications, HIV/AIDS medications, seizure medications, mood stabilizers, and Parkinson's disease medications.</p>
-                <p class="med-expand-disclaimer">This list is provided for educational and research-context purposes only. It is not a recommendation to stop, avoid, or change any medication. The purpose is to show that mitochondrial toxicity has been documented across multiple medication classes and may be relevant to broader drug-safety evaluation. Patients should speak with a qualified clinician before making any medication decisions.</p>
-                <div class="med-table-wrap">
-                  <table class="med-table">
-                    <thead><tr><th>Medication Class</th><th>Examples</th><th>Mitochondrial Concern</th></tr></thead>
-                    <tbody>
-                      <tr><td>Analgesics / Anti-inflammatory</td><td>Aspirin, acetaminophen, NSAIDs</td><td>ROS generation, glutathione depletion, membrane disruption</td></tr>
-                      <tr><td>Antibiotics</td><td>Fluoroquinolones, tetracyclines, aminoglycosides</td><td>mtDNA damage, ETC inhibition, oxidative stress</td></tr>
-                      <tr><td>Antidepressants</td><td>Amitriptyline, fluoxetine, citalopram</td><td>ETC complex inhibition, mitochondrial membrane effects</td></tr>
-                      <tr><td>Antipsychotics</td><td>Haloperidol, risperidone, clozapine, olanzapine</td><td>Complex I inhibition, increased ROS production</td></tr>
-                      <tr><td>Statins / Cholesterol-lowering</td><td>Atorvastatin, simvastatin, lovastatin</td><td>CoQ10 depletion, calcium-mediated mitochondrial permeability</td></tr>
-                      <tr><td>Chemotherapy agents</td><td>Doxorubicin, mitomycin C</td><td>mtDNA damage, ETC disruption, oxidative injury</td></tr>
-                      <tr><td>Diabetes medications</td><td>Metformin, troglitazone</td><td>Complex I inhibition, mitochondrial respiration impairment</td></tr>
-                      <tr><td>HIV/AIDS medications (NRTIs)</td><td>Zidovudine (AZT), stavudine, didanosine</td><td>DNA polymerase-γ inhibition, mtDNA depletion</td></tr>
-                      <tr><td>Seizure / Epilepsy medications</td><td>Valproic acid</td><td>Carnitine depletion, β-oxidation impairment</td></tr>
-                      <tr><td>Anesthetics</td><td>Bupivacaine, propofol, lidocaine</td><td>Mitochondrial membrane disruption</td></tr>
-                      <tr><td>Antiarrhythmics / Angina</td><td>Amiodarone, perhexiline</td><td>β-oxidation inhibition, OXPHOS uncoupling</td></tr>
-                      <tr><td>Mood stabilizers</td><td>Lithium</td><td>Mitochondrial function alteration</td></tr>
-                      <tr><td>Parkinson's disease medications</td><td>Tolcapone, entacapone</td><td>Mitochondrial toxicity, hepatocellular effects</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="med-expand-source">Source: Neustadt J, Pieczenik SR. Medication-induced mitochondrial damage and disease. <em>Mol Nutr Food Res.</em> 2008;52:780–788.</p>
-              </div>
-            </div>
-        </div>
-      </div>
-    </section>
 
     <!-- NOT RARE -->
     <section class="not-rare" id="toc-public-health">
@@ -1411,7 +1429,7 @@
   </script>
   <script>
   (function(){
-    var SECTIONS = [['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-science','The Science'],['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
+    var SECTIONS = [['toc-science','The Science'],['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
     var pageNav=document.getElementById('pageNav'), toggle=document.getElementById('pageNavToggle'), menu=document.getElementById('pageNavMenu'),
         current=document.getElementById('pageNavCurrent'), rail=document.getElementById('pageRail'), top=document.getElementById('backToTop'),
         hero=document.querySelector('.hero'), clicked=null, clickedAt=0;
