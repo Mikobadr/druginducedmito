@@ -156,6 +156,7 @@
     .pub-card-reg:hover { border-color:var(--e3-border-lift); }
     .reg-doc { border-right:1px solid rgba(42,122,86,0.12); padding-right:1.5rem; }
     .reg-doc:last-child { border-right:none; padding-right:0; }
+    .reg-doc:nth-child(3n) { border-right:none; padding-right:0; }
     .reg-doc .rd-label { font-size:0.66rem; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; color:var(--e2); margin-bottom:0.4rem; }
     .reg-doc h4 { font-size:0.90rem; font-weight:600; color:var(--t1); margin-bottom:0.28rem; line-height:1.35; }
     .reg-doc p { font-size:0.82rem; color:var(--t2); line-height:1.55; font-weight:300; margin-bottom:0.6rem; }
@@ -222,6 +223,9 @@
     .ref-tag.new { background:rgba(42,122,86,0.12); border:1px solid rgba(42,122,86,0.26); color:var(--e2-text); }
     .ref-tag.own { background:rgba(26,92,62,0.18); border:1px solid rgba(42,122,86,0.30); color:var(--t2); }
     .ref-title { font-size:0.90rem; color:var(--t2); line-height:1.55; font-weight:300; margin-bottom:0.3rem; font-style:italic; }
+    .ref-entry[id], .reg-doc[id], .lit2026-card[id] { scroll-margin-top:96px; }
+    @media (max-width:860px) { .ref-entry[id], .reg-doc[id], .lit2026-card[id] { scroll-margin-top:84px; } }
+    .ref-entry:target { border-color:rgba(61,158,114,0.45); }
     .ref-title a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(122,175,149,0.35); }
     .ref-title a:hover, .ref-title a:focus-visible { color:var(--t1); border-bottom-color:var(--e2); }
     .ref-journal { font-size:0.80rem; color:var(--t3); font-weight:300; line-height:1.45; overflow-wrap:anywhere; }
@@ -585,7 +589,7 @@
           </div>
           <div class="hero-badge">
             <i class="fas fa-book-open"></i>
-            <span><strong>39 references</strong> spanning foundational biology to 2026 literature</span>
+            <span><strong>76 references</strong> spanning foundational biology to 2026 literature</span>
           </div>
           <div class="hero-badge">
             <i class="fas fa-file-contract"></i>
@@ -608,7 +612,7 @@
         <div class="section-label">Published Work — DIMD Initiative</div>
         <h2 class="section-title">Open-Access Publications &amp; Regulatory Filings</h2>
         <div class="section-divider"></div>
-        <p class="body-text" style="margin-bottom:1.8rem;max-width:760px;">These five items are not equivalent publication types — two are DIMD preprints, one is a revised presentation of the first, one is a federal regulatory filing, and one is a researcher identity record rather than a publication. Each is labeled accordingly below.</p>
+        <p class="body-text" style="margin-bottom:1.8rem;max-width:760px;">These six items are not equivalent publication types — two are DIMD preprints, one is a revised presentation of the first, two are citizen petitions, and one is a researcher identity record rather than a publication. Each is labeled accordingly below.</p>
 
         <div class="pub-featured-grid">
 
@@ -657,6 +661,12 @@
               <p>All published work is associated with a verified ORCID identifier. ORCID provides a persistent digital identifier that distinguishes researchers and connects them to their contributions.</p>
               <a href="https://orcid.org/0009-0008-1486-7242" target="_blank" rel="noopener noreferrer">ORCID: 0009-0008-1486-7242 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
             </div>
+            <div class="reg-doc" id="ref-ihli2026gepotidacin">
+              <div class="rd-label">Citizen Petition · Zenodo <span class="pcf-num">Ref #49</span></div>
+              <h4>Citizen Petition — Gepotidacin and Zoliflodacin</h4>
+              <p>Johanna Ihli, BSN &nbsp;·&nbsp; December 17, 2026</p>
+              <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener noreferrer">Read Petition · DOI: 10.5281/zenodo.25345292 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
+            </div>
           </div>
 
         </div>
@@ -672,7 +682,7 @@
 
         <div class="org-note">
           <i class="fas fa-circle-info"></i>
-          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–39).</p>
+          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–76).</p>
         </div>
 
         <!-- Filter / search -->
@@ -803,6 +813,314 @@
               </div>
             </div>
 
+            <div class="ref-entry" id="ref-harrington2023" data-evtype="review" data-search="harrington ryter plataki price choi mitochondria health disease aging physiological reviews metabolism bioenergetics dynamics immune calcium cell death">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Harrington JS, Ryter SW, Plataki M, Price DR, Choi AMK.</div>
+                <div class="ref-tags"><span class="ev-badge review">Comprehensive Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondria in health, disease, and aging.</div>
+              <div class="ref-journal"><em>Physiological Reviews.</em> 2023;103(4):2349–2422. doi:10.1152/physrev.00058.2021. PMID: 37021870 <span class="ref-num">· Ref #40</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Comprehensive review of mitochondrial metabolism, bioenergetics, dynamics, immune signaling, calcium regulation, cell death and disease.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10393386/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-spinelli2018" data-evtype="review" data-search="spinelli haigis multifaceted contributions mitochondria cellular metabolism nature cell biology biosynthesis redox">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Spinelli JB, Haigis MC.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Metabolism Review</span></div>
+              </div>
+              <div class="ref-title">The multifaceted contributions of mitochondria to cellular metabolism.</div>
+              <div class="ref-journal"><em>Nature Cell Biology.</em> 2018;20(7):745–754. doi:10.1038/s41556-018-0124-1. PMID: 29950572 <span class="ref-num">· Ref #41</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Metabolic functions beyond ATP production, biosynthetic precursors, nutrient utilization, redox homeostasis and cellular regulation.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6541229/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-rossmann2021" data-evtype="review" data-search="rossmann dubois agarwal zon mitochondrial function development disease models mechanisms genetics quality control immunity">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Rossmann MP, Dubois SM, Agarwal S, Zon LI.</div>
+                <div class="ref-tags"><span class="ev-badge review">Development &amp; Disease Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial function in development and disease.</div>
+              <div class="ref-journal"><em>Disease Models &amp; Mechanisms.</em> 2021;14(6):dmm048912. doi:10.1242/dmm.048912. PMID: 34114603 <span class="ref-num">· Ref #42</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial genetics, dynamics, quality control, inter-organelle communication, innate immunity, development and cellular fate.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8214736/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-brand2011" data-evtype="review" data-search="brand nicholls assessing mitochondrial dysfunction cells biochemical journal respiration membrane potential coupling bioenergetic capacity">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Brand MD, Nicholls DG.</div>
+                <div class="ref-tags"><span class="ev-badge review">Bioenergetics Methods Review</span></div>
+              </div>
+              <div class="ref-title">Assessing mitochondrial dysfunction in cells.</div>
+              <div class="ref-journal"><em>Biochemical Journal.</em> 2011;435(2):297–312. doi:10.1042/BJ20110162. PMID: 21726199 <span class="ref-num">· Ref #43</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial functional assessment, respiration, membrane potential, respiratory coupling and bioenergetic capacity.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1042/BJ20110162" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-rizzuto2012" data-evtype="review" data-search="rizzuto de stefani raffaello mammucari mitochondria sensors regulators calcium signalling endoplasmic reticulum">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Rizzuto R, De Stefani D, Raffaello A, Mammucari C.</div>
+                <div class="ref-tags"><span class="ev-badge review">Calcium Signaling Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondria as sensors and regulators of calcium signalling.</div>
+              <div class="ref-journal"><em>Nature Reviews Molecular Cell Biology.</em> 2012;13(9):566–578. doi:10.1038/nrm3412. PMID: 22850819 <span class="ref-num">· Ref #44</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial calcium transport, cellular signaling, metabolic regulation and communication with the endoplasmic reticulum.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/nrm3412" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-murphy2009" data-evtype="review" data-search="murphy how mitochondria produce reactive oxygen species ros biochemical journal respiratory chain oxidative stress redox">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Murphy MP.</div>
+                <div class="ref-tags"><span class="ev-badge review">Redox Biology Review</span></div>
+              </div>
+              <div class="ref-title">How mitochondria produce reactive oxygen species.</div>
+              <div class="ref-journal"><em>Biochemical Journal.</em> 2009;417(1):1–13. doi:10.1042/BJ20081386. PMID: 19061483 <span class="ref-num">· Ref #45</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial ROS production, respiratory chain mechanisms and oxidative stress.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1042/BJ20081386" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-youle2012" data-evtype="review" data-search="youle van der bliek mitochondrial fission fusion stress science dynamics quality control mitophagy">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Youle RJ, van der Bliek AM.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Dynamics Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial fission, fusion, and stress.</div>
+              <div class="ref-journal"><em>Science.</em> 2012;337(6098):1062–1065. doi:10.1126/science.1219855. PMID: 22936770 <span class="ref-num">· Ref #46</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial fusion, fission, quality control, maintenance and adaptation to cellular stress.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4762028/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-miller2011" data-evtype="review" data-search="miller auchus molecular biology biochemistry physiology human steroidogenesis disorders endocrine reviews steroid hormone">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Miller WL, Auchus RJ.</div>
+                <div class="ref-tags"><span class="ev-badge review">Endocrinology Review</span></div>
+              </div>
+              <div class="ref-title">The molecular biology, biochemistry, and physiology of human steroidogenesis and its disorders.</div>
+              <div class="ref-journal"><em>Endocrine Reviews.</em> 2011;32(1):81–151. doi:10.1210/er.2010-0013. PMID: 21051590 <span class="ref-num">· Ref #47</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mitochondrial involvement in steroid hormone biosynthesis, cholesterol metabolism and endocrine physiology. Published correction: <a href="https://doi.org/10.1210/edrv.32.4.zef579" target="_blank" rel="noopener noreferrer">doi:10.1210/edrv.32.4.zef579</a>.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1210/er.2010-0013" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-tait2010" data-evtype="review" data-search="tait green mitochondria cell death outer membrane permeabilization apoptosis cytochrome c">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Tait SWG, Green DR.</div>
+                <div class="ref-tags"><span class="ev-badge review">Cell Death Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondria and cell death: outer membrane permeabilization and beyond.</div>
+              <div class="ref-journal"><em>Nature Reviews Molecular Cell Biology.</em> 2010;11(9):621–632. doi:10.1038/nrm2952. PMID: 20683470 <span class="ref-num">· Ref #48</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Intrinsic apoptosis, mitochondrial outer membrane permeabilization, cytochrome c release and regulation of cell survival and death.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/nrm2952" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-fdamitochip" data-evtype="regulatory" data-search="fda food and drug administration national center for toxicological research nctr mitochip mitochondrial research tool mitochondria generate energy 90% eukaryotic cells">
+              <div class="ref-entry-top">
+                <div class="ref-authors">U.S. Food and Drug Administration, National Center for Toxicological Research (NCTR).</div>
+                <div class="ref-tags"><span class="ev-badge regulatory">Regulatory Agency Resource</span></div>
+              </div>
+              <div class="ref-title">MitoChip: An NCTR-Developed Mitochondrial Research Tool.</div>
+              <div class="ref-journal"><em>FDA.gov.</em> Page content current as of 01/30/2023. fda.gov/about-fda/nctr-research-offices-and-divisions/mitochip-nctr-developed-mitochondrial-research-tool <span class="ref-num">· Ref #50</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> FDA research-division statement that mitochondria generate most of the energy (&gt;90%) for all essential processes in eukaryotic cells.</div>
+              <div class="ref-actions">
+                <a href="https://www.fda.gov/about-fda/nctr-research-offices-and-divisions/mitochip-nctr-developed-mitochondrial-research-tool" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW PAGE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-suomalainen2024" data-evtype="review" data-search="suomalainen nunnari cell 2024 mitochondria crossroads health disease catabolic anabolic metabolism stress signaling">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Suomalainen A, Nunnari J.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondria at the crossroads of health and disease.</div>
+              <div class="ref-journal"><em>Cell.</em> 2024;187(11):2601–2627. doi:10.1016/j.cell.2024.04.037. PMID: 38788685. <span class="ref-num">· Ref #51</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of mitochondria as the crossroads of catabolic and anabolic metabolism, and of how mitochondrial stress responses alter cell and organismal function through metabolic signaling to distal cells and tissues.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1016/j.cell.2024.04.037" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-granathpanelo2024" data-evtype="review" data-search="granath-panelo kajimura nature cell biology 2024 mitochondrial heterogeneity adaptation cell fate tissue energy demand">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Granath-Panelo M, Kajimura S.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial heterogeneity and adaptations to cellular needs.</div>
+              <div class="ref-journal"><em>Nature Cell Biology.</em> 2024;26(5):674–686. doi:10.1038/s41556-024-01410-1. <span class="ref-num">· Ref #52</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of mitochondrial heterogeneity through development and in tissues with specific energy demands, and of how mitochondrial malleability contributes to cell-fate determination and tissue remodelling.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/s41556-024-01410-1" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-liu2025" data-evtype="review" data-search="liu sulc auwerx nature cell biology 2025 mitochondrial genetics signalling stress responses mtdna heteroplasmy nuclear">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Liu YJ, Sulc J, Auwerx J.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial genetics, signalling and stress responses.</div>
+              <div class="ref-journal"><em>Nature Cell Biology.</em> 2025;27:393–407. doi:10.1038/s41556-025-01625-w. PMID: 40065146. <span class="ref-num">· Ref #53</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of the mitochondrial genome (small, matrilineally inherited, non-recombining, present in multiple possibly different copies) and of bidirectional mitochondria–nucleus signalling and stress responses.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/s41556-025-01625-w" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-tabara2025" data-evtype="review" data-search="tabara segawa prudent nature reviews molecular cell biology 2025 mitochondrial dynamics fission fusion drp1 mitofusin opa1">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Tábara LC, Segawa M, Prudent J.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Molecular mechanisms of mitochondrial dynamics.</div>
+              <div class="ref-journal"><em>Nature Reviews Molecular Cell Biology.</em> 2025;26(2):123–146. doi:10.1038/s41580-024-00785-1. PMID: 39420231. <span class="ref-num">· Ref #54</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of the molecular machinery of mitochondrial fission and fusion (including DRP1, the mitofusins and OPA1); notes that defects in mitochondrial morphology have been associated with numerous diseases.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/s41580-024-00785-1" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-moura2025" data-evtype="review" data-search="moura oliveira urbano bba molecular basis of disease 2025 mitochondrial classic metabolism underappreciated iron-sulfur cluster biosynthesis">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Moura JP, Oliveira PJ, Urbano AM.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial classic metabolism and its often-underappreciated facets.</div>
+              <div class="ref-journal"><em>Biochimica et Biophysica Acta — Molecular Basis of Disease.</em> 2025;1871(6):167839. doi:10.1016/j.bbadis.2025.167839. PMID: 40220877. <span class="ref-num">· Ref #55</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of classical mitochondrial metabolism and of frequently overlooked mitochondrial functions, including iron–sulfur cluster biosynthesis.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1016/j.bbadis.2025.167839" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-endo2025" data-evtype="review" data-search="endo wiedemann nature reviews molecular cell biology 2025 mitochondrial protein import transport TOM TIM proteostasis">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Endo T, Wiedemann N.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Molecular machineries and pathways of mitochondrial protein transport.</div>
+              <div class="ref-journal"><em>Nature Reviews Molecular Cell Biology.</em> 2025;26(11):848–867. doi:10.1038/s41580-025-00865-w. PMID: 40610778. Author Correction: <a href="https://doi.org/10.1038/s41580-025-00885-6" target="_blank" rel="noopener noreferrer">doi:10.1038/s41580-025-00885-6</a>. <span class="ref-num">· Ref #56</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of the machineries that import and sort the roughly 1,000–1,500 different proteins found in mitochondria.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/s41580-025-00865-w" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-meichsner2026" data-evtype="review" data-search="meichsner bader winklhofer molecular cell 2026 mitochondria sources targets cellular signaling innate immunity ros mtdna">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Meichsner A, Bader V, Winklhofer KF.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondria as sources and targets of cellular signaling.</div>
+              <div class="ref-journal"><em>Molecular Cell.</em> 2026;86(3):503–521. doi:10.1016/j.molcel.2026.01.008. PMID: 41610856. <span class="ref-num">· Ref #57</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of mitochondria as both targets and sources of cellular signals, including release of reactive oxygen species, metabolites and nucleic acids, and their role in innate immune signaling.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1016/j.molcel.2026.01.008" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-creus2026" data-evtype="review" data-search="creus mohapatra ortega sebastian signal transduction targeted therapy 2026 mitochondrial quality control proteostasis biogenesis dynamics mitophagy disease">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Creus A, Mohapatra S, Ortega L, et al.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial quality control in health and disease: mechanisms and therapeutic targets.</div>
+              <div class="ref-journal"><em>Signal Transduction and Targeted Therapy.</em> 2026;11(1):295. doi:10.1038/s41392-026-02813-2. PMID: 42521674. <span class="ref-num">· Ref #58</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review of mitochondrial quality control (proteostasis, biogenesis, dynamics and mitophagy) and its alteration in metabolic, cardiovascular, neurodegenerative and autoimmune disease and cancer.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13415885/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-desmaison2026" data-evtype="review" data-search="desmaison bertolin communications biology 2026 mitochondrial heterogeneity ecosystem network physiology disease">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Desmaison PJ, Bertolin G.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Biology Review</span></div>
+              </div>
+              <div class="ref-title">How mitochondrial heterogeneity fuels a dynamic organelle ecosystem.</div>
+              <div class="ref-journal"><em>Communications Biology.</em> 2026;9(1):1248. doi:10.1038/s42003-026-11029-7. PMID: 42786287. <span class="ref-num">· Ref #59</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review proposing a shift from a network-based view toward a dynamic mitochondrial ecosystem, with implications for physiology and disease.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13612395" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-ryu2024" data-evtype="primary" data-search="ryu fung baker thompson nature 2024 atp demand metabolically distinct subpopulations mitochondria p5cs proline ornithine oxphos fission fusion heterogeneity">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Ryu KW, Fung TS, Baker DC, Saoi M, Park J, Febres-Aldana CA, et al.</div>
+                <div class="ref-tags"><span class="ev-badge primary">Primary Experimental Study</span></div>
+              </div>
+              <div class="ref-title">Cellular ATP demand creates metabolically distinct subpopulations of mitochondria.</div>
+              <div class="ref-journal"><em>Nature.</em> 2024;635(8039):746–754. doi:10.1038/s41586-024-08146-w. PMID: 39506109. <span class="ref-num">· Ref #60</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Shows that mitochondria within a single cell can divide into subpopulations with different metabolic roles as demand for ATP changes, linking mitochondrial dynamics, oxidative phosphorylation and biosynthesis.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11869630/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-morciano2026" data-evtype="review" data-search="morciano pellielo agyapong journal translational medicine 2026 mitochondria calcium signaling inflammation danger signals damps innate immunity ros">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Morciano G, Pellielo G, Agyapong ED, et al.</div>
+                <div class="ref-tags"><span class="ev-badge review">Mitochondrial Calcium Signaling Review</span></div>
+              </div>
+              <div class="ref-title">The importance of mitochondria and mitochondrial calcium signaling in health and disease: an updated outlook on inflammation.</div>
+              <div class="ref-journal"><em>Journal of Translational Medicine.</em> 2026;24:348. doi:10.1186/s12967-026-07783-1. PMID: 41654866. <span class="ref-num">· Ref #61</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Review connecting mitochondrial calcium signaling, ROS generation, membrane permeabilization and cell death, and the release of mitochondrial danger signals, to innate immune activation and inflammation.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12977683/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-nagy2004" data-evtype="human" data-search="nagy barcza gonchoroff phillips perl journal of immunology 2004 nitric oxide mitochondrial biogenesis calcium lupus t cells sle autoimmune">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Nagy G, Barcza M, Gonchoroff N, Phillips PE, Perl A.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study</span></div>
+              </div>
+              <div class="ref-title">Nitric oxide-dependent mitochondrial biogenesis generates Ca²⁺ signaling profile of lupus T cells.</div>
+              <div class="ref-journal"><em>Journal of Immunology.</em> 2004;173(6):3676–3683. doi:10.4049/jimmunol.173.6.3676. PMID: 15356113. <span class="ref-num">· Ref #62</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Primary human-cell study of mitochondrial abnormalities and altered calcium handling in T cells from 19 patients with systemic lupus erythematosus and 11 control donors; links mitochondrial function, calcium signaling and autoimmune disease.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4034140/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -884,7 +1202,7 @@
           <div class="ref-entries">
 
             <div class="ref-entry highlight" data-evtype="primary" data-search="lawrence claire weissig rowe delayed cytotoxicity cleavage mitochondrial dna ciprofloxacin mammalian cells foundational">
-              <div class="ref-entry-top">
+              <div id="ref-lawrence1996" class="ref-entry-top">
                 <div class="ref-authors">Lawrence JW, Claire DC, Weissig V, Rowe TC.</div>
                 <div class="ref-tags"><span class="ev-badge primary">Primary Experimental Study</span><span class="ref-tag key">★ Foundational</span></div>
               </div>
@@ -911,7 +1229,7 @@
             </div>
 
             <div class="ref-entry highlight" data-evtype="primary" data-search="kalghatgi spina costello liesa morones-ramirez slomovic molina shirihai collins bactericidal antibiotics mitochondrial dysfunction oxidative damage mammalian cells key">
-              <div class="ref-entry-top">
+              <div id="ref-kalghatgi2013" class="ref-entry-top">
                 <div class="ref-authors">Kalghatgi S, Spina CS, Costello JC, Liesa M, Morones-Ramirez JR, Slomovic S, Molina A, Shirihai OS, Collins JJ.</div>
                 <div class="ref-tags"><span class="ev-badge primary">Primary Experimental Study</span><span class="ref-tag key">★ Key</span></div>
               </div>
@@ -925,7 +1243,7 @@
             </div>
 
             <div class="ref-entry highlight" data-evtype="primary" data-search="hangas aasumets kekalainen paloheina pohjoismaki gerhold goffart ciprofloxacin impairs mitochondrial dna replication initiation topoisomerase 2 key">
-              <div class="ref-entry-top">
+              <div id="ref-hangas2018" class="ref-entry-top">
                 <div class="ref-authors">Hangas A, Aasumets K, Kekäläinen NJ, Paloheinä M, Pohjoismäki JLO, Gerhold JM, Goffart S.</div>
                 <div class="ref-tags"><span class="ev-badge primary">Primary Mechanistic Study</span><span class="ref-tag key">★ Key</span></div>
               </div>
@@ -938,7 +1256,7 @@
               </div>
             </div>
 
-            <div class="ref-entry highlight" data-evtype="primary" data-search="reinhardt el harraoui rothemann jauch muller-deubert kollen risch jacobs muller traube docheva zahler riemer bach sieber chemical proteomics human off-targets fluoroquinolone induced mitochondrial toxicity AIFM1 IDH2 key 2025">
+            <div id="ref-reinhardt2025" class="ref-entry highlight" data-evtype="primary" data-search="reinhardt el harraoui rothemann jauch muller-deubert kollen risch jacobs muller traube docheva zahler riemer bach sieber chemical proteomics human off-targets fluoroquinolone induced mitochondrial toxicity AIFM1 IDH2 key 2025">
               <div class="ref-entry-top">
                 <div class="ref-authors">Reinhardt T, El Harraoui Y, Rothemann A, Jauch AT, Müller-Deubert S, Köllen MF, Risch T, Jacobs LJHC, Müller R, Traube FR, Docheva D, Zahler S, Riemer J, Bach NC, Sieber SA.</div>
                 <div class="ref-tags"><span class="ev-badge primary">Human Chemical-Proteomics Study</span><span class="ref-tag key">★ Key · 2025</span></div>
@@ -963,6 +1281,202 @@
               <div class="ref-actions">
                 <a href="https://doi.org/10.1007/978-3-662-72123-0" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ BOOK <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <span class="access-badge"><i class="fas fa-book"></i> Book</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lawrence1993" data-evtype="experimental" data-search="lawrence darkin-rattray xie neims rowe 4-quinolones selective loss mitochondrial dna mouse l1210 leukemia ciprofloxacin nalidixic acid washout recovery 1993">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lawrence JW, Darkin-Rattray S, Xie F, Neims AH, Rowe TC.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Mouse Leukemia Cells</span></div>
+              </div>
+              <div class="ref-title">4-Quinolones cause a selective loss of mitochondrial DNA from mouse L1210 leukemia cells.</div>
+              <div class="ref-journal"><em>Journal of Cellular Biochemistry.</em> 1993;51(2):165–174. doi:10.1002/jcb.240510208. PMID: 8440750. <span class="ref-num">· Ref #63</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Earliest direct experimental report in this set that ciprofloxacin and nalidixic acid deplete mitochondrial DNA in mammalian cells, with reduced mitochondrial respiration and increased lactate preceding inhibition of proliferation. Includes a drug-washout experiment in this mouse leukemia cell line: proliferation recovered after washout following a 2–4 day lag, preceded by increases in mtDNA content and respiration (as described in the abstract).</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/8440750/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-segev1988" data-evtype="experimental" data-search="segev rehavi rubinstein quinolones theophylline diclofenac gaba receptor muscimol ciprofloxacin cns excitation 1988">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Segev S, Rehavi M, Rubinstein E.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Receptor-Binding Study</span></div>
+              </div>
+              <div class="ref-title">Quinolones, theophylline, and diclofenac interactions with the gamma-aminobutyric acid receptor.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1988;32(11):1624–1626. doi:10.1128/aac.32.11.1624. PMID: 2855295. <span class="ref-num">· Ref #64</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Receptor-binding study: ciprofloxacin displaced the GABA-like ligand muscimol from the GABA receptor at concentrations above 10⁻⁴ M; the combination with theophylline was additive, while diclofenac combined with ciprofloxacin had no effect. The authors state the concentrations used were much higher than serum and cerebrospinal-fluid levels in clinical use.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC175940" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-boya2003" data-evtype="experimental" data-search="boya andreau poncet zamzami perfettini metivier ojcius jaattela kroemer lysosomal membrane permeabilization mitochondrion ciprofloxacin norfloxacin bax bak cell death 2003">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Boya P, Andreau K, Poncet D, Zamzami N, Perfettini JL, Metivier D, Ojcius DM, Jäättelä M, Kroemer G.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Cell Lines</span></div>
+              </div>
+              <div class="ref-title">Lysosomal membrane permeabilization induces cell death in a mitochondrion-dependent fashion.</div>
+              <div class="ref-journal"><em>Journal of Experimental Medicine.</em> 2003;197(10):1323–1334. doi:10.1084/jem.20021952. PMID: 12756268. <span class="ref-num">· Ref #65</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Used ciprofloxacin to trigger lysosomal membrane permeabilization in cultured cell lines. Permeabilization was followed by Bax/Bak-dependent mitochondrial membrane permeabilization and caspase-independent cell death; the authors conclude mitochondria are indispensable for cell death initiated by lysosomal destabilization. Cell-death concentrations were high (standard dose 350 µg/mL).</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2193790" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-pouzaud2004" data-evtype="experimental" data-search="pouzaud bernard-beaubois thevenin warnet hayem rat fluoroquinolones tendon cells oxidative stress rabbit ciprofloxacin pefloxacin 2004">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Pouzaud F, Bernard-Beaubois K, Thevenin M, Warnet JM, Hayem G, Rat P.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Rabbit Tendon Cells</span></div>
+              </div>
+              <div class="ref-title">In vitro discrimination of fluoroquinolones toxicity on tendon cells: involvement of oxidative stress.</div>
+              <div class="ref-journal"><em>Journal of Pharmacology and Experimental Therapeutics.</em> 2004;308(1):394–402. Published online 2003. PMID: 14569066. <span class="ref-num">· Ref #66</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Compared several fluoroquinolones in a rabbit tendon-cell line. Toxicity was greater with ciprofloxacin and pefloxacin than with ofloxacin and levofloxacin (redox-status decrease 62% for ciprofloxacin at 1 mM for 72 h), supporting a role for early oxidative stress and showing that tendon-cell toxicity differs between fluoroquinolones.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/14569066/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-sendzik2005" data-evtype="human" data-search="sendzik shakibaei schafer-korting stahlmann fluoroquinolones extracellular matrix signalling proteins metalloproteinases caspase-3 human tendon cells tenocytes apoptosis ciprofloxacin levofloxacin 2005">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Sendzik J, Shakibaei M, Schäfer-Korting M, Stahlmann R.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Tenocytes</span></div>
+              </div>
+              <div class="ref-title">Fluoroquinolones cause changes in extracellular matrix, signalling proteins, metalloproteinases and caspase-3 in cultured human tendon cells.</div>
+              <div class="ref-journal"><em>Toxicology.</em> 2005;212(1):24–36. PMID: 15890441. <span class="ref-num">· Ref #67</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Human tenocytes exposed to ciprofloxacin or levofloxacin (3–100 mg/L for up to 4 days) showed ultrastructural changes, altered receptor and signalling proteins, time- and concentration-dependent increases in matrix metalloproteinases and activated caspase-3. The authors conclude apoptosis should be considered a final event in fluoroquinolone-induced tendon disorders.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/15890441/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lowes2009" data-evtype="human" data-search="lowes wallace murphy webster galley mitoq mitochondria targeted antioxidant fluoroquinolone oxidative stress mitochondrial membrane human achilles tendon cells ciprofloxacin moxifloxacin 2009">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lowes DA, Wallace C, Murphy MP, Webster NR, Galley HF.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Achilles Tendon Cells</span></div>
+              </div>
+              <div class="ref-title">The mitochondria targeted antioxidant MitoQ protects against fluoroquinolone-induced oxidative stress and mitochondrial membrane damage in human Achilles tendon cells.</div>
+              <div class="ref-journal"><em>Free Radical Research.</em> 2009;43(4):323–328. doi:10.1080/10715760902736275. PMID: 19235604. <span class="ref-num">· Ref #68</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Normal human Achilles tendon cells exposed to 0–0.3 mM ciprofloxacin or moxifloxacin for 24 h and 7 days showed up to 3-fold increased oxidation of a general oxidative-stress probe and loss of mitochondrial membrane integrity. The mitochondria-targeted antioxidant MitoQ, given together with the antibiotic, reduced the oxidative stress and maintained membrane potential. This is concurrent protection, not recovery after established injury.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1080/10715760902736275" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-chang2011" data-evtype="experimental" data-search="chang hsu wong tsai chen lin pang ciprofloxacin tendon cells matrix metalloproteinase-2 mmp-2 type i collagen degradation rat 2011">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Chang HN, Hsu CC, Wong AMK, Tsai WC, Chen CPC, Lin MS, Pang JHS.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Rat Tendon Cells</span></div>
+              </div>
+              <div class="ref-title">Ciprofloxacin up-regulates tendon cells to express matrix metalloproteinase-2 with degradation of type I collagen.</div>
+              <div class="ref-journal"><em>Journal of Orthopaedic Research.</em> 2011;29(1):67–73. doi:10.1002/jor.21196. PMID: 20602464. <span class="ref-num">· Ref #69</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> In tendon cells from rat Achilles tendon, ciprofloxacin up-regulated MMP-2 at the mRNA and protein level; conditioned medium degraded type I collagen. Species and findings differ from the human-tenocyte studies listed alongside it (see Menon 2013), so the result is recorded as a rat-cell finding.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/20602464/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-corps2005" data-evtype="human" data-search="corps harrall curry hazleman riley fluoroquinolone collagenases matrix metalloproteinase mmp-1 mmp-13 human tendon-derived cells ciprofloxacin 2005">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Corps AN, Harrall RL, Curry VA, Hazleman BL, Riley GP.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Tendon-Derived Cells</span></div>
+              </div>
+              <div class="ref-title">Contrasting effects of fluoroquinolone antibiotics on the expression of the collagenases, matrix metalloproteinases (MMP)-1 and -13, in human tendon-derived cells.</div>
+              <div class="ref-journal"><em>Rheumatology (Oxford).</em> 2005;44(12):1514–1517. doi:10.1093/rheumatology/kei087. PMID: 16148020. <span class="ref-num">· Ref #70</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Human tendon-derived cells incubated for two 48-hour periods: ciprofloxacin, norfloxacin and ofloxacin reduced basal and stimulated MMP-13 expression, while ciprofloxacin and norfloxacin increased basal and IL-1β-stimulated MMP-1 expression. Included as a contrasting result: matrix-protease effects are gene- and condition-specific, not uniformly increased.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/16148020/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-menon2013" data-evtype="human" data-search="menon pettinari martinelli colombo portinaro dalle-donne d'agostino gagliano ciprofloxacin human tenocytes extracellular matrix collagen turnover lysyl hydroxylase timp-1 2013">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Menon A, Pettinari L, Martinelli C, Colombo G, Portinaro N, Dalle-Donne I, d'Agostino MC, Gagliano N.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Tenocytes</span></div>
+              </div>
+              <div class="ref-title">New insights in extracellular matrix remodeling and collagen turnover related pathways in cultured human tenocytes after ciprofloxacin administration.</div>
+              <div class="ref-journal"><em>Muscles, Ligaments and Tendons Journal.</em> 2013;3(3):122–131. doi:10.11138/mltj/2013.3.3.122. PMID: 24367771. <span class="ref-num">· Ref #71</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Human tenocytes from six donors exposed to 10, 20 and 50 µg/mL ciprofloxacin for 48 h: collagen I and III were unaffected, lysyl hydroxylase 2b, TIMP-1 and N-cadherin expression decreased, and MMP-2 activity was unchanged. Several effects were seen in only a subset of donors. The authors interpret the pattern as reduced capacity to maintain tissue homeostasis.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3838320" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-badal2015" data-evtype="experimental" data-search="badal her maher nonantibiotic effects fluoroquinolones mammalian cells iron chelation dioxygenase epigenetic collagen prolyl hydroxylase hif-1 ciprofloxacin 2015">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Badal S, Her YF, Maher LJ.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — HEK293 Cells</span></div>
+              </div>
+              <div class="ref-title">Nonantibiotic effects of fluoroquinolones in mammalian cells.</div>
+              <div class="ref-journal"><em>Journal of Biological Chemistry.</em> 2015;290(36):22287–22297. doi:10.1074/jbc.M115.671222. PMID: 26205818. <span class="ref-num">· Ref #72</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Reported that norfloxacin, ciprofloxacin and enrofloxacin chelate iron (ciprofloxacin IC50 52 ± 20 µM versus 360 ± 25 µM for deferoxamine) and, in HEK293 cells, inhibit iron- and α-ketoglutarate-dependent dioxygenases: histone and DNA hypermethylation, reduced collagen prolyl hydroxylation and reduced HIF-1α accumulation. Co-administered ferric citrate reversed the epigenetic changes. A different mechanism from the mitochondrial findings, and recorded as such.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4571980" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-salimiaghdam2022" data-evtype="experimental" data-search="salimiaghdam singh schneider chwa atilano nalbandian limb kenney fluoroquinolones tetracyclines mitochondria human retinal mio-m1 muller cells ciprofloxacin 2022">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Salimiaghdam N, Singh L, Schneider K, Chwa M, Atilano SR, Nalbandian A, Limb GA, Kenney MC.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Human Retinal Müller Cells</span></div>
+              </div>
+              <div class="ref-title">Effects of fluoroquinolones and tetracyclines on mitochondria of human retinal MIO-M1 cells.</div>
+              <div class="ref-journal"><em>Experimental Eye Research.</em> 2022;214:108857. doi:10.1016/j.exer.2021.108857. <span class="ref-num">· Ref #73</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Human retinal Müller (MIO-M1) cells exposed to ciprofloxacin (30–120 µg/mL for 24–72 h) showed reduced metabolic activity and mitochondrial membrane potential, reduced mtDNA copy number, increased caspase-3 and caspase-9 expression and increased basal oxygen consumption. Reactive-oxygen-species readouts were unchanged at 24–48 h and lower at 72 h; recovery after withdrawal was not described.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9949354" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-sendzik2010" data-evtype="human" data-search="sendzik dexamethasone quinolones synergistic human tendon cells tenocytes ciprofloxacin levofloxacin collagen type i beta1-integrin mmp-1 mmp-13 caspase-3 2010">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Sendzik J, et al.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Tenocytes</span></div>
+              </div>
+              <div class="ref-title">Dexamethasone combined with ciprofloxacin or levofloxacin in cultured human tenocytes (full title at DOI).</div>
+              <div class="ref-journal"><em>International Journal of Antimicrobial Agents.</em> 2010;35(4):366–374. doi:10.1016/j.ijantimicag.2009.10.009. PMID: 20034766. <span class="ref-num">· Ref #74</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Human tenocytes were exposed to dexamethasone alone or with ciprofloxacin or levofloxacin at 3 and 10 mg/L, which the authors describe as corresponding to peak plasma and tissue levels during therapy. Ciprofloxacin at these concentrations decreased collagen type I and β1-integrin, whereas levofloxacin at 3 mg/L did not; both quinolones increased MMP-1 and MMP-13, and caspase-3 was activated (ciprofloxacin 3 mg/L, levofloxacin 10 mg/L). Dexamethasone alone also altered collagen I, integrin and vinculin and raised MMP levels and caspase-3, and combined exposure was more pronounced than either drug alone for most endpoints. The MMP-13 result differs from Corps 2005.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/20034766/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-kondratenko2026" data-evtype="human" data-search="kondratenko chelombitko zinovkina dashkevich prikhodko kuptsova ziubina lyamzaev zinovkin ciprofloxacin oxidative stress senescence-like phenotype human fibroblasts withdrawal recovery 2026">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Kondratenko ND, Chelombitko MA, Zinovkina LA, Dashkevich AA, Prikhodko AS, Kuptsova RY, Ziubina EP, Lyamzaev KG, Zinovkin RA.</div>
+                <div class="ref-tags"><span class="ev-badge human">Primary Human-Cell Study — Skin Fibroblasts</span></div>
+              </div>
+              <div class="ref-title">Ciprofloxacin-induced oxidative stress promotes a senescence-like phenotype in human fibroblasts in vitro.</div>
+              <div class="ref-journal"><em>International Journal of Molecular Sciences.</em> 2026;27(19):8696. doi:10.3390/ijms27198696. PMID: 42883941. <span class="ref-num">· Ref #75</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Primary human skin fibroblasts exposed to 200 µM ciprofloxacin for 7 days developed a non-canonical senescence-like phenotype with a DNA-damage response and oxidative-stress signals; 200 µM moxifloxacin and 500 µM levofloxacin did not. Trolox and the mitochondria-targeted antioxidant SkQ3, given together with the drug, attenuated the phenotype. In a withdrawal experiment, cell viability and density returned toward control after drug removal; senescence and oxidative-stress markers were not re-measured after withdrawal. The authors note the concentrations exceed peak plasma levels.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13664843" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-riesbeck1990" data-evtype="experimental" data-search="riesbeck bredberg forsgren ciprofloxacin does not inhibit mitochondrial functions tetracyclines chloramphenicol mtdna replication oxidative phosphorylation protein synthesis 1990">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Riesbeck K, Bredberg A, Forsgren A.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Mitochondrial Function</span></div>
+              </div>
+              <div class="ref-title">Ciprofloxacin does not inhibit mitochondrial functions but other antibiotics do.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1990;34(1):167–169. doi:10.1128/AAC.34.1.167. PMID: 2327755. <span class="ref-num">· Ref #76</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> An early study that found no inhibition of mitochondrial DNA replication, oxidative phosphorylation, protein synthesis or mitochondrial transmembrane potential by ciprofloxacin at clinical concentrations, and no difference in supercoiled DNA forms; tetracyclines and chloramphenicol did inhibit mitochondrial protein synthesis at clinically achievable concentrations. Included as contrasting evidence: it conflicts with later findings at higher concentrations and longer exposures, and the abstract does not give the models or concentrations used.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC171543" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
               </div>
             </div>
 
@@ -1241,7 +1755,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="liu jiang bu sun zhao he ciprofloxacin exposure impairs neurogenesis E/I balance human cortical organoids">
+          <div id="ref-liu2026" class="lit2026-card" data-evtype="experimental" data-search="liu jiang bu sun zhao he ciprofloxacin exposure impairs neurogenesis E/I balance human cortical organoids">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Human Cortical-Organoid Model</span><span class="l26-num">Ref #30</span></div>
               <span class="l26-year">2026</span>
@@ -1264,7 +1778,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="anand sakai dickens tsuzuki minamiguchi asai kazaili akhtar pirmohamed effects fluoroquinolone antibiotics extracellular matrix tendon cells">
+          <div id="ref-anand2026" class="lit2026-card" data-evtype="experimental" data-search="anand sakai dickens tsuzuki minamiguchi asai kazaili akhtar pirmohamed effects fluoroquinolone antibiotics extracellular matrix tendon cells">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">In Vitro Mouse Tendon-Cell Study</span><span class="l26-num">Ref #31</span></div>
               <span class="l26-year">2026</span>
@@ -1303,7 +1817,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="yang rogers guerra chao pagliarini theusch krauss targeting TOMM40 TOMM22 rescue statin impaired mitochondrial function dynamics mitophagy skeletal myotubes">
+          <div id="ref-yang2025" class="lit2026-card" data-evtype="experimental" data-search="yang rogers guerra chao pagliarini theusch krauss targeting TOMM40 TOMM22 rescue statin impaired mitochondrial function dynamics mitophagy skeletal myotubes">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Skeletal Myotube Model — Statins</span><span class="l26-num">Ref #35</span></div>
               <span class="l26-year">2025</span>
@@ -1326,7 +1840,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="wojcicki galganski budzinska figura jarmuszkiewicz statin induced coenzyme q deficiency metabolic reprogramming astrocytes">
+          <div id="ref-wojcicki2026" class="lit2026-card" data-evtype="experimental" data-search="wojcicki galganski budzinska figura jarmuszkiewicz statin induced coenzyme q deficiency metabolic reprogramming astrocytes">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Astrocyte Model — Statins</span><span class="l26-num">Ref #36</span></div>
               <span class="l26-year">2026</span>
@@ -1349,7 +1863,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="sailer schmitt zischka gnaiger direct effects clinically relevant antibiotics mitochondrial respiration gentamicin ciprofloxacin amoxicillin">
+          <div id="ref-sailer2025" class="lit2026-card" data-evtype="experimental" data-search="sailer schmitt zischka gnaiger direct effects clinically relevant antibiotics mitochondrial respiration gentamicin ciprofloxacin amoxicillin">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Human Cell Model — Antibiotic Comparison</span><span class="l26-num">Ref #37</span></div>
               <span class="l26-year">2025</span>
@@ -1372,7 +1886,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="mori yamamoto ishikawa tamashiro suzuki mizuno nakada kawaguchi mitochondrial vulnerability myocarditis covid-19 mrna vaccine polg second hit susceptibility necroptosis oxidative stress other drug class">
+          <div id="ref-mori2026" class="lit2026-card" data-evtype="experimental" data-search="mori yamamoto ishikawa tamashiro suzuki mizuno nakada kawaguchi mitochondrial vulnerability myocarditis covid-19 mrna vaccine polg second hit susceptibility necroptosis oxidative stress other drug class">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Polg Mouse Second-Hit Model + Human Biopsy</span><span class="l26-num">Ref #23</span></div>
               <span class="l26-year">2026</span>
@@ -1406,7 +1920,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card" data-evtype="experimental" data-search="chung singh sheshadri valdebenito chacko costa besada liang kabir pitceathly szabadkai duchen PI3K AKT MTORC1 mitophagy m.3243A>G mtDNA mutation heteroplasmy">
+          <div id="ref-chung2025" class="lit2026-card" data-evtype="experimental" data-search="chung singh sheshadri valdebenito chacko costa besada liang kabir pitceathly szabadkai duchen PI3K AKT MTORC1 mitophagy m.3243A>G mtDNA mutation heteroplasmy">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge experimental">Patient Fibroblasts &amp; Cybrids</span><span class="l26-num">Ref #38</span></div>
               <span class="l26-year">2025</span>
@@ -1440,7 +1954,7 @@
             </div>
           </div>
 
-          <div class="lit2026-card boundary" data-evtype="computational" data-search="friedman fluoroquinolones complexes metal ions density functional theory computational">
+          <div id="ref-friedman2026" class="lit2026-card boundary" data-evtype="computational" data-search="friedman fluoroquinolones complexes metal ions density functional theory computational">
             <div class="l26-top">
               <div class="l26-top-left"><span class="ev-badge computational">Computational Mechanistic Analysis</span><span class="l26-num">Ref #32</span></div>
               <span class="l26-year">2026</span>
@@ -1853,6 +2367,23 @@
     });
   })();
   </script>
+<script>
+  /* Deep links to a reference: if the search/filter has hidden the target, clear the filter first */
+  (function(){
+    function reveal(){
+      var id = decodeURIComponent((location.hash||'').slice(1));
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (el && el.closest('[data-filtered-hidden="true"]')) {
+        var c = document.getElementById('refFilterClear');
+        if (c) c.click();
+        setTimeout(function(){ var e = document.getElementById(id); if (e) e.scrollIntoView(); }, 50);
+      }
+    }
+    window.addEventListener('hashchange', reveal);
+    window.addEventListener('load', reveal);
+  })();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>

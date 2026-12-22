@@ -206,6 +206,75 @@
     .hub-card h4 { font-size:0.92rem; font-weight:600; color:var(--t1); margin-bottom:0.28rem; }
     .hub-card p { font-size:0.87rem; color:var(--t2); line-height:1.58; font-weight:300; }
 
+
+
+    /* ══ SCROLL REVEAL — subtle, once per section; only active when JS adds .js-reveal ══ */
+    .js-reveal .rv { opacity:0; transform:translateY(var(--rv-y,20px)); transition:opacity 0.65s ease 0.1s, transform 0.65s ease 0.1s; will-change:opacity,transform; }
+    .js-reveal .rv.rv-in { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) { .js-reveal .rv { opacity:1 !important; transform:none !important; transition:none !important; } }
+    /* ══ INLINE REFERENCE LINKS (to evidence.html#ref-…) — same treatment as .hero-badge a ══ */
+    .ref-cite { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); transition:color 0.2s; }
+    .ref-cite:hover, .ref-cite:focus-visible { color:var(--e1); }
+    /* ══ BEYOND THE POWERHOUSE — expandable biology parts ══ */
+    .signaling-grid.bp-single { grid-template-columns:1fr; gap:0; }
+    .signaling-grid.bp-single > div { max-width:780px; }
+    .bp-wrap { margin-top:3.4rem; padding-top:2.6rem; border-top:1px solid rgba(42,122,86,0.14); }
+    .bp-head { max-width:820px; margin-bottom:1.2rem; }
+    .bp-controls { max-width:900px; margin-bottom:0.9rem; }
+    .bp-list { max-width:900px; }
+    .bp-lead-q { font-family:'DM Serif Display',serif; font-size:1.4rem !important; line-height:1.45 !important; font-weight:400 !important; color:var(--t1) !important; border-left:3px solid var(--e2); padding-left:1.1rem; margin:1.6rem 0 0.9rem !important; }
+    .bp-lead-after { font-style:italic; color:var(--t1) !important; }
+    .bp-h { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.9rem; color:var(--t1); margin-bottom:0.7rem; }
+    .bp-head p { font-size:1rem; color:var(--t2); line-height:1.7; font-weight:300; margin-bottom:0.7rem; }
+    .bp-toggle-all { font:inherit; font-size:0.78rem; letter-spacing:0.04em; color:var(--e2-text); background:none; border:none; border-bottom:1px solid rgba(42,122,86,0.30); padding:2px 0; cursor:pointer; margin-top:0.3rem; }
+    .bp-toggle-all:hover { color:var(--e1); }
+    .bp-list { display:flex; flex-direction:column; gap:0.7rem; }
+    .bp-item { background:linear-gradient(135deg,rgba(16,40,28,0.90),rgba(12,30,20,0.95)); border:1px solid var(--e3-border); border-radius:13px; transition:border-color 0.3s; scroll-margin-top:96px; }
+    .bp-item:hover, .bp-item[open] { border-color:var(--e3-border-lift); }
+    .bp-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.9rem; padding:0.95rem 1.2rem; min-height:48px; }
+    .bp-item summary::-webkit-details-marker { display:none; }
+    .bp-item summary:focus-visible { outline:2px solid var(--e1); outline-offset:-2px; border-radius:13px; }
+    .bp-num { width:28px; height:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:8px; background:rgba(42,122,86,0.10); border:1px solid rgba(42,122,86,0.18); color:var(--e2-text); font-size:0.8rem; font-weight:600; }
+    .bp-title { flex:1; font-size:0.95rem; font-weight:600; color:var(--t1); line-height:1.35; }
+    .bp-chev { color:var(--e2); font-size:0.75rem; transition:transform 0.25s; }
+    .bp-item[open] .bp-chev { transform:rotate(180deg); }
+    .bp-body { padding:0.1rem 1.3rem 1.2rem 1.2rem; border-top:1px solid rgba(42,122,86,0.10); margin:0 0.2rem; padding-top:1rem; }
+    .bp-body p { font-size:0.88rem; color:var(--t2); line-height:1.65; font-weight:300; margin-bottom:0.75rem; }
+    .bp-body ul { margin:0 0 0.9rem 1.1rem; padding:0; }
+    .bp-body li { font-size:0.88rem; color:var(--t2); line-height:1.6; font-weight:300; margin-bottom:0.3rem; }
+    .bp-body li strong { color:var(--t1); font-weight:600; }
+    .bp-question { font-style:italic; color:var(--t1) !important; }
+    .bp-dimd { margin:1rem 0 0.9rem; padding:0.8rem 1rem; border-left:2px solid rgba(42,122,86,0.40); background:rgba(42,122,86,0.05); border-radius:0 9px 9px 0; }
+    .bp-dimd-label { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.35rem; font-weight:600; }
+    .bp-dimd p { margin-bottom:0 !important; }
+    .bp-body .bp-refs { font-size:0.8rem; color:var(--t3); margin:0.9rem 0 0; line-height:1.7; }
+    .bp-refs-label { font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--t3); margin-right:0.5rem; }
+    .bp-implications { margin-top:3rem; max-width:820px; padding-top:1.8rem; border-top:1px solid rgba(42,122,86,0.14); }
+    .bp-implications h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.35rem; color:var(--t1); margin-bottom:0.9rem; }
+    .bp-implications p { font-size:0.95rem; color:var(--t2); line-height:1.7; font-weight:300; margin-bottom:0.75rem; }
+    .bp-implications p:last-child { margin-bottom:0; color:var(--t1); }
+    .bp-head p.bp-conv-q { font-size:1.02rem; font-weight:600; color:var(--t1); margin-top:1.3rem; }
+    .bp-recovery { margin:1.1rem 0 0.9rem; padding-top:0.9rem; border-top:1px solid rgba(42,122,86,0.12); }
+    .bp-sublabel { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.55rem; font-weight:600; }
+    .bp-body .bp-bold-q { color:var(--t1) !important; margin-bottom:0 !important; }
+    .bp-body .bp-bold-q strong { font-weight:600; }
+    .hub-card .hub-more { font-size:0.74rem; color:var(--t3); margin-top:0.5rem; line-height:1.6; }
+    .hub-card .hub-more a { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); }
+    .hub-card .hub-more a:hover { color:var(--e1); }
+    .vv-sub { max-width:900px; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--e2-text); font-weight:600; margin:2.1rem 0 0.8rem; }
+    .vv-list { max-width:900px; }
+    .vv-questions { max-width:760px; margin:0 0 1.7rem; padding:1rem 1.2rem 0.5rem; border-left:2px dashed rgba(42,122,86,0.45); background:rgba(42,122,86,0.04); border-radius:0 10px 10px 0; }
+    .vv-questions ul { margin:0 0 0.5rem 1.1rem; padding:0; }
+    .vv-questions li { font-size:0.95rem; color:var(--t1); line-height:1.65; font-weight:300; margin-bottom:0.5rem; }
+    @media (max-width:860px) {
+      .bp-item { scroll-margin-top:84px; }
+      .bp-item summary { padding:0.85rem 1rem; }
+      .bp-body { padding:0.9rem 1rem 1.1rem; }
+      .bp-implications { margin-top:2.2rem; }
+      .bp-lead-q { font-size:1.2rem !important; padding-left:0.9rem; }
+      .bp-h { font-size:1.6rem; }
+    }
+
     /* ══ ALT BACKGROUND 1 (reused across several rebuilt sections) ══ */
     .alt-bg-1 {
       background:
@@ -661,7 +730,7 @@
     <!-- MITOCHONDRIA AS SIGNALING HUB -->
     <section class="signaling-section" id="pn-signaling">
       <div class="section-inner">
-        <div class="signaling-grid">
+        <div class="signaling-grid bp-single">
           <div>
             <div class="section-label">Biology</div>
             <h2 class="section-title">Mitochondria Are Not Isolated Energy Factories</h2>
@@ -676,38 +745,56 @@
               This is why drug-induced mitochondrial injury does not produce a single, localized symptom. It produces <strong>a pattern</strong> — one that crosses organ systems, waxes and wanes with energy expenditure, and resists explanations framed around individual specialties.
             </p>
           </div>
-          <div>
-            <div class="hub-cards">
-              <div class="hub-card">
-                <div class="hub-card-icon"><i class="fas fa-bolt"></i></div>
-                <div>
-                  <h4>ATP Production &amp; Bioenergetic Reserve</h4>
-                  <p>Mitochondria generate 90%+ of cellular ATP via oxidative phosphorylation. When OXPHOS complexes are impaired, cells fall below their bioenergetic threshold — particularly under stress.</p>
-                </div>
-              </div>
-              <div class="hub-card">
-                <div class="hub-card-icon"><i class="fas fa-dna"></i></div>
-                <div>
-                  <h4>Nuclear-Mitochondrial Communication</h4>
-                  <p>Mitochondria carry their own DNA (mtDNA), separate from nuclear DNA. Drug-induced mtDNA damage disrupts the retrograde signaling that coordinates energy production with gene expression.</p>
-                </div>
-              </div>
-              <div class="hub-card">
-                <div class="hub-card-icon"><i class="fas fa-triangle-exclamation"></i></div>
-                <div>
-                  <h4>Reactive Oxygen Species (ROS) &amp; Redox Signaling</h4>
-                  <p>Damaged mitochondria generate excess ROS, triggering oxidative stress that amplifies cellular injury, impairs antioxidant capacity, and can create self-sustaining damage loops.</p>
-                </div>
-              </div>
-              <div class="hub-card">
-                <div class="hub-card-icon"><i class="fas fa-recycle"></i></div>
-                <div>
-                  <h4>Mitochondrial Quality Control (MQC)</h4>
-                  <p>Cells continuously clear damaged mitochondria via mitophagy and replace them through biogenesis. When drug-induced injury exceeds MQC capacity, damaged mitochondria accumulate and perpetuate dysfunction. In patient-derived cells carrying the m.3243A&gt;G mtDNA mutation, restoring mitophagy capacity progressively reduced the mutant mtDNA burden — mechanistic evidence, independent of any drug exposure, that quality-control activity can itself shift mitochondrial population dynamics over time (Chung et al. 2025).</p>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="bp-wrap">
+          <div class="bp-head">
+            <h3 class="bp-h">Beyond the Powerhouse</h3>
+            <p>To understand the potential consequences of drug-induced mitochondrial dysfunction, we must first understand the extent to which mitochondria are involved in normal cellular function.</p><p><a class="ref-cite" href="evidence.html#ref-fdamitochip">Mitochondria generate 90%+ of cellular ATP through oxidative phosphorylation.</a> Yet describing mitochondria primarily as energy producers overlooks much of their biological significance.</p><p>They participate in the metabolism of carbohydrates, fats and amino acids, regulate calcium and iron homeostasis, contribute to hormone synthesis, influence immune and inflammatory responses, and help determine how cells respond to stress, adapt, survive or die. (<a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a>)</p><p>Through the Krebs cycle and interconnected metabolic pathways, mitochondria also provide materials necessary for the production of cellular proteins, lipids and genetic material. (<a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a>)</p><p>Perhaps one of the most important aspects of mitochondrial biology is the relationship between the mitochondrial and nuclear genomes. Human mitochondrial DNA encodes 13 proteins essential to oxidative phosphorylation, along with 22 transfer RNAs and two ribosomal RNAs. Most of the proteins required for mitochondrial function are encoded by nuclear DNA. (<a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a>)</p><p>These two genomes are not operating independently. They communicate continuously, coordinating cellular metabolism, gene expression and responses to changing biological conditions.</p><p>Consider the implications of this interconnectedness. Calcium regulation influences muscle contraction, neurotransmission and cardiac function. Mitochondrial metabolism contributes to hormone production and immune-cell activity. Mitochondrial quality control influences the ability of cells to maintain function and recover from injury. (<a class="ref-cite" href="evidence.html#ref-rizzuto2012">Rizzuto et al. 2012</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a>)</p><p>These are not isolated processes. They are part of an interconnected biological network.</p><p>It is within this network that we begin to see points of convergence between seemingly unrelated diseases. Mitochondrial dysfunction, oxidative stress, impaired calcium regulation, disrupted cellular signaling and altered immune responses are implicated in neurodegenerative, autoimmune, inflammatory, cardiovascular and metabolic diseases. (<a class="ref-cite" href="evidence.html#ref-suomalainen2024">Suomalainen &amp; Nunnari 2024</a> · <a class="ref-cite" href="evidence.html#ref-creus2026">Creus et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-meichsner2026">Meichsner et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-morciano2026">Morciano et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-nagy2004">Nagy et al. 2004</a>)</p><p>Although these conditions may differ considerably in their clinical presentation, they can share underlying mechanisms of cellular dysfunction.</p>
+            <p class="bp-conv-q"><strong>If these biological connections are recognized in the study of human disease, why are they not more extensively investigated in the study of pharmaceutical injury?</strong></p>
+            <p class="bp-lead-q">If mitochondria participate in so many fundamental processes throughout the human body, why would we expect pharmaceutical interference with their function to produce only isolated, organ-specific consequences?</p>
+            <p class="bp-lead-after">Perhaps it is time to reconsider how we investigate, interpret and classify drug-induced injury.</p>
           </div>
+          <div class="bp-controls"><button type="button" class="bp-toggle-all" id="bpToggleAll" aria-pressed="false">Expand all</button></div>
+          <div class="bp-list">
+              <details class="bp-item" id="bp-bioenergetics">
+                <summary><span class="bp-num">1</span><span class="bp-title">Cellular Bioenergetics</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria convert energy derived from nutrients into ATP through oxidative phosphorylation (OXPHOS).</p><p>The respiratory chain consists of four electron transport complexes (I–IV), which support the generation of an electrochemical proton gradient across the inner mitochondrial membrane. Complex V, ATP synthase, utilizes this gradient to produce ATP.</p><p>Mitochondrial function also depends on membrane potential, respiratory coupling, proton transport and the capacity to increase energy production in response to changing cellular demands.</p><p>Spare respiratory capacity represents the difference between basal and maximal respiration under defined measurement conditions. This capacity becomes particularly important when cells encounter increased energy demands or biological stress.</p><p>Bioenergetic capacity is not a single fixed property. Cells tailor their mitochondrial composition and function to their particular needs, and the demands placed on mitochondria differ between tissues such as brain, muscle, adipose tissue and the immune system.</p><div class="bp-dimd"><span class="bp-dimd-label">ATP Production &amp; Bioenergetic Reserve</span><p><a class="ref-cite" href="evidence.html#ref-fdamitochip">Mitochondria generate 90%+ of cellular ATP via oxidative phosphorylation.</a> When OXPHOS complexes are impaired, cells fall below their bioenergetic threshold — particularly under stress.</p></div><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-brand2011">Brand &amp; Nicholls 2011</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-granathpanelo2024">Granath-Panelo &amp; Kajimura 2024</a> · <a class="ref-cite" href="evidence.html#ref-desmaison2026">Desmaison &amp; Bertolin 2026</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-metabolism">
+                <summary><span class="bp-num">2</span><span class="bp-title">Metabolism — Far More Than ATP</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria occupy a central position in cellular metabolism, integrating multiple biochemical pathways:</p><ul><li>Krebs cycle (tricarboxylic acid or TCA cycle)</li><li>Pyruvate metabolism</li><li>Fatty acid β-oxidation</li><li>Amino acid metabolism</li><li>Ketone body metabolism</li><li>NAD⁺/NADH and FAD/FADH₂ regulation</li><li>One-carbon metabolism</li></ul><p>These pathways provide not only energy but also metabolic intermediates required for cellular growth, maintenance, biosynthesis and regulation.</p><p>Mitochondria sit at the crossroads of catabolic and anabolic metabolism, and their metabolic state is relayed to the rest of the cell and, through metabolic signaling, to distant cells and tissues. Some mitochondrial functions fall outside the classical energy-metabolism picture and are frequently overlooked; iron–sulfur cluster biosynthesis (Part 7) is one of them.</p><p>Even within a single cell, mitochondria can specialize in different metabolic tasks. Ryu and colleagues demonstrated experimentally that increasing cellular energy demands can drive the formation of distinct mitochondrial populations, separating ATP production from pathways involved in proline and ornithine synthesis. This illustrates how mitochondrial organization can adapt to accommodate competing metabolic requirements.</p><p>Disruption of mitochondrial metabolism can therefore alter cellular function independently of measurable reductions in ATP.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-suomalainen2024">Suomalainen &amp; Nunnari 2024</a> · <a class="ref-cite" href="evidence.html#ref-moura2025">Moura et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-ryu2024">Ryu et al. 2024</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-genomes">
+                <summary><span class="bp-num">3</span><span class="bp-title">Mitochondrial DNA and Nuclear–Mitochondrial Communication</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria possess their own genetic material, mitochondrial DNA (mtDNA). The human mitochondrial genome contains 37 genes, including 13 that encode components of the oxidative phosphorylation machinery.</p><p>The majority of mitochondrial proteins, however, are encoded by nuclear DNA, synthesized outside mitochondria and subsequently imported. Mitochondria contain on the order of 1,000–1,500 different proteins, and their import and sorting depend on dedicated transport machineries.</p><p>Mitochondrial function therefore requires coordination between two genomes.</p><p>This involves mtDNA replication, maintenance and repair; mitochondrial transcription and translation; nuclear gene expression; protein import; and bidirectional signaling.</p><p>Anterograde signaling allows the nucleus to regulate mitochondrial activity. Retrograde signaling allows mitochondria to influence nuclear responses to metabolic changes, cellular stress and mitochondrial injury.</p><p>This communication also involves metabolites that influence epigenetic regulation and gene expression.</p><p>The mitochondrial genome is small, maternally inherited and not subject to recombination, and it is present in multiple copies per cell that may not be identical. Studying mitochondrial biology therefore means studying a system in which the two genomes, and the signals passing between them, are continuously adjusting to cellular stress.</p><div class="bp-dimd"><span class="bp-dimd-label">Nuclear-Mitochondrial Communication</span><p>Mitochondria carry their own DNA (mtDNA), separate from nuclear DNA. Drug-induced mtDNA damage disrupts the retrograde signaling that coordinates energy production with gene expression.</p></div><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a> · <a class="ref-cite" href="evidence.html#ref-liu2025">Liu et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-endo2025">Endo &amp; Wiedemann 2025</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-calcium">
+                <summary><span class="bp-num">4</span><span class="bp-title">Calcium Regulation and Cellular Communication</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria participate in the regulation of intracellular calcium, a signaling molecule essential to muscle contraction, neurotransmission, hormone secretion and numerous other cellular functions.</p><p>Through interactions with the endoplasmic reticulum and specialized calcium transport mechanisms, mitochondria help coordinate cellular signaling with metabolic activity.</p><p>Mitochondria also interact with other cellular structures through physical contact sites and the exchange of metabolites, lipids and signaling molecules.</p><p>These interactions illustrate why mitochondrial dysfunction cannot be understood in isolation from the rest of the cell.</p><p>Mitochondrial calcium signaling supports energy production and metabolic adaptation, but when dysregulated it promotes reactive oxygen species generation, membrane permeabilization and cell death. Altered mitochondrial mass and calcium handling have also been reported in T cells from patients with systemic lupus erythematosus.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-rizzuto2012">Rizzuto et al. 2012</a> · <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-morciano2026">Morciano et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-nagy2004">Nagy et al. 2004</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-redox-immunity">
+                <summary><span class="bp-num">5</span><span class="bp-title">Redox Regulation, Immunity and Inflammation</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Reactive oxygen species (ROS) are not exclusively harmful by-products. Under physiological conditions, they participate in cellular signaling and adaptation.</p><p>When oxidant production exceeds cellular antioxidant capacity, oxidative stress can damage proteins, lipids, DNA and other cellular components.</p><p>Mitochondria also participate directly in innate immune signaling. Mitochondrial DNA released into the cytoplasm can activate immune pathways such as cGAS–STING. Mitochondrial stress can also influence inflammasome activity and inflammatory responses.</p><p>The relationship between mitochondrial function and immune activity extends beyond inflammation: mitochondrial metabolism helps regulate how immune cells develop, respond and function.</p><p>Mitochondria are both targets and sources of cellular signals. They release reactive oxygen species, metabolites and nucleic acids, and because of their bacterial evolutionary origin, some of these components can be recognized by the cell as danger signals when released; mitochondrial DNA, reactive oxygen species, cardiolipin and ATP are among the molecules implicated in amplifying inflammation. Metabolic changes, disrupted protein quality control and damage to mitochondrial DNA each trigger stress responses that reach the nucleus.</p><div class="bp-dimd"><span class="bp-dimd-label">Reactive Oxygen Species (ROS) &amp; Redox Signaling</span><p>Damaged mitochondria generate excess ROS, triggering oxidative stress that amplifies cellular injury, impairs antioxidant capacity, and can create self-sustaining damage loops.</p></div><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-murphy2009">Murphy 2009</a> · <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-meichsner2026">Meichsner et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-liu2025">Liu et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-morciano2026">Morciano et al. 2026</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-quality-control">
+                <summary><span class="bp-num">6</span><span class="bp-title">Maintenance, Repair and Mitochondrial Quality Control</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria are dynamic structures. Their populations are continuously regulated through interconnected maintenance processes:</p><ul><li><strong>Fusion</strong> — joining mitochondrial structures and sharing components.</li><li><strong>Fission</strong> — division of mitochondrial structures.</li><li><strong>Mitophagy</strong> — selective removal of mitochondria through autophagy.</li><li><strong>Biogenesis</strong> — production of new mitochondrial components and expansion of mitochondrial populations.</li><li><strong>Protein quality control</strong> — regulation of protein import, folding, repair and degradation.</li><li><strong>Mitochondrial stress responses</strong> — cellular adaptations to disturbances in mitochondrial function.</li></ul><p>These systems are closely interconnected. Fusion and fission depend on dedicated protein machinery, including DRP1 for division and the mitofusins and OPA1 for fusion, and defects in mitochondrial morphology have been associated with numerous diseases. Fission and fusion also allow a cell to partition its mitochondria into functionally distinct pools as demand changes.</p><p>The balance between injury, maintenance and replacement is central to the DIMD framework.</p><div class="bp-recovery"><span class="bp-sublabel">Injury, recovery and persistence</span><p>Understanding how a medication interferes with mitochondrial function is only part of the investigation.</p><p>We must also consider what happens afterward.</p><p>Can affected cells restore normal function? Can damaged mitochondrial components be repaired or replaced? Does mitochondrial quality control remain functional? What happens when the capacity to compensate for injury is exceeded?</p><p>The disappearance of a medication from the body does not, by itself, establish that the biological consequences of exposure have resolved.</p><p class="bp-bold-q"><strong>If we investigate the initial injury but fail to investigate recovery, how can we determine whether that injury was temporary?</strong></p></div><div class="bp-dimd"><span class="bp-dimd-label">Mitochondrial Quality Control (MQC)</span><p>Cells continuously clear damaged mitochondria via mitophagy and replace them through biogenesis. When drug-induced injury exceeds MQC capacity, damaged mitochondria accumulate and perpetuate dysfunction. In patient-derived cells carrying the m.3243A&gt;G mtDNA mutation, restoring mitophagy capacity progressively reduced the mutant mtDNA burden — mechanistic evidence, independent of any drug exposure, that quality-control activity can itself shift mitochondrial population dynamics over time (<a class="ref-cite" href="evidence.html#ref-chung2025">Chung et al. 2025</a>).</p></div><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-youle2012">Youle &amp; van der Bliek 2012</a> · <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-creus2026">Creus et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-tabara2025">Tábara et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-ryu2024">Ryu et al. 2024</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-biosynthesis">
+                <summary><span class="bp-num">7</span><span class="bp-title">Biosynthesis — Building the Materials of Life</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria participate in the production of essential biological compounds, including:</p><ul><li>Iron–sulfur clusters required by numerous cellular enzymes.</li><li>Heme, essential to hemoglobin and respiratory chain proteins.</li><li>Metabolic precursors required for nucleotide synthesis.</li><li>Amino-acid precursors, including proline and ornithine, produced by reductive synthesis within mitochondria.</li><li>Lipids and specialized mitochondrial membrane components.</li><li>Steroid hormones, whose synthesis begins within mitochondria in steroid-producing cells.</li></ul><p>These functions connect mitochondrial biology to oxygen transport, enzyme activity, genetic material production, endocrine function and cellular maintenance.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-miller2011">Miller &amp; Auchus 2011</a> · <a class="ref-cite" href="evidence.html#ref-moura2025">Moura et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-ryu2024">Ryu et al. 2024</a></p></div>
+              </details>
+              <details class="bp-item" id="bp-fate">
+                <summary><span class="bp-num">8</span><span class="bp-title">Cellular Adaptation, Survival and Death</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Mitochondria help determine how cells respond to stress and whether they adapt, survive or initiate regulated cell death.</p><p>The release of mitochondrial cytochrome c is a central event in the intrinsic apoptotic pathway.</p><p>Mitochondrial metabolism and signaling also participate in cellular differentiation, development, tissue maintenance, aging and responses to environmental stress.</p><p>Mitochondrial composition and metabolism change as cells differentiate, and this malleability contributes to cell-fate determination and tissue remodelling.</p><p>Mitochondria are therefore involved not only in sustaining cellular life but also in regulating cellular fate.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-tait2010">Tait &amp; Green 2010</a> · <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a> · <a class="ref-cite" href="evidence.html#ref-granathpanelo2024">Granath-Panelo &amp; Kajimura 2024</a></p></div>
+              </details>
+          </div>
+        </div>
+        <div class="bp-implications">
+          <h3>Consider the implications.</h3>
+          <p class="bp-q-lead">When a pharmaceutical agent interferes with mitochondrial function, which of these processes are being affected?</p>
+          
+          <p>Which are being evaluated during pharmaceutical development?</p><p>And which consequences might remain undetected when safety assessments focus primarily on individual organs, isolated endpoints or short observation periods?</p><p>Perhaps the question is not simply whether a medication damages mitochondria, but how interference with these interconnected biological processes may affect the human body over time.</p>
         </div>
       </div>
     </section>
@@ -740,7 +827,7 @@
           </div>
         </div>
         <p class="body-text" style="margin-top:1.6rem; font-style:italic; color:var(--t3); max-width:760px;">Different drug, different target, same organelle. This is the pattern DIMD exists to track.</p>
-        <p class="body-text" style="margin-top:0.8rem; font-style:italic; color:var(--t3); max-width:760px;">No cell can live or function without its mitochondria. If we already know medications can injure them, why are new drugs still approved without any requirement to test for it?</p>
+        <p class="body-text" style="margin-top:0.8rem; font-style:italic; color:var(--t3); max-width:760px;">Mitochondria are fundamental to the function and survival of most human cells. If we already know medications can injure them, why is comprehensive mitochondrial safety testing still not a standard requirement across pharmaceutical classes?</p>
       </div>
     </section>
 
@@ -765,8 +852,9 @@
               <li>IDH2 — antioxidant capacity</li>
               <li>ROS surge / oxidative stress</li>
             </ul>
-            <p class="drug-note">Confirmed in human-cell systems (Reinhardt et al. 2025). A 2025 comparison of clinically relevant antibiotics found gentamicin and ciprofloxacin altered mitochondrial respiration while amoxicillin did not in the same experimental system — reinforcing that this is a drug-specific effect, not a blanket antibiotic-class property (Sailer et al. 2025). This is the best-characterized DIMD example — and has its own dedicated deep dive.</p>
+            <p class="drug-note">Confirmed in human-cell systems (<a class="ref-cite" href="evidence.html#ref-reinhardt2025">Reinhardt et al. 2025</a>). A 2025 comparison of clinically relevant antibiotics found gentamicin and ciprofloxacin altered mitochondrial respiration while amoxicillin did not in the same experimental system — reinforcing that this is a drug-specific effect, not a blanket antibiotic-class property (<a class="ref-cite" href="evidence.html#ref-sailer2025">Sailer et al. 2025</a>). This is the best-characterized DIMD example — and has its own dedicated deep dive.</p>
             <a href="fqad.html#pn-mechanism" class="drug-link"><i class="fas fa-arrow-right"></i> Explore FQAD &amp; the five-step mechanism</a>
+            <a href="ciprofloxacin.html" class="drug-link" style="margin-left:1.2rem;"><i class="fas fa-arrow-right"></i> Ciprofloxacin scientific profile</a>
           </div>
 
           <div class="drug-card">
@@ -779,7 +867,7 @@
               <li>TOMM40 / TOMM22 downregulation — impaired mitochondrial protein import</li>
               <li>Altered mitochondrial dynamics, increased mitophagy &amp; superoxide production</li>
             </ul>
-            <p class="drug-note">Confirmed in skeletal myotubes (Yang et al. 2025) — effects partially reversed by restoring TOMM40/TOMM22, evidence the import pathway is directly involved. A related 2026 astrocyte study found statin-induced CoQ loss drives active mitochondrial remodeling, not just energy failure (Wojcicki et al. 2026). This does <strong>not</strong> mean every statin user develops mitochondrial dysfunction — most tolerate treatment without issue.</p>
+            <p class="drug-note">Confirmed in skeletal myotubes (<a class="ref-cite" href="evidence.html#ref-yang2025">Yang et al. 2025</a>) — effects partially reversed by restoring TOMM40/TOMM22, evidence the import pathway is directly involved. A related 2026 astrocyte study found statin-induced CoQ loss drives active mitochondrial remodeling, not just energy failure (<a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a>). This does <strong>not</strong> mean every statin user develops mitochondrial dysfunction — most tolerate treatment without issue.</p>
           </div>
 
           <div class="drug-card">
@@ -807,38 +895,41 @@
         <p class="body-text" style="max-width:760px; margin-bottom:2rem;">
           Whatever the entry point, mitochondrial injury tends to converge on a shared set of systems. Damage to any one of these can ripple into the others — part of why drug-induced mitochondrial injury rarely stays contained to a single symptom or organ.
         </p>
+        <p class="body-text" style="max-width:760px; margin-bottom:2rem;">
+          These are the same systems described in <em>Beyond the Powerhouse</em>, and they recur in the biology of human disease: reviews of mitochondrial metabolism, signaling and quality control connect alterations in them to metabolic, cardiovascular, neurodegenerative, autoimmune and inflammatory conditions. Drugs can reach these systems through different entry points and by different mechanisms. The point is not that every disease or every medication acts identically, but that a limited set of interdependent systems gives very different exposures common ground on which to produce overlapping consequences. (<a class="ref-cite" href="evidence.html#ref-suomalainen2024">Suomalainen &amp; Nunnari 2024</a> · <a class="ref-cite" href="evidence.html#ref-creus2026">Creus et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-meichsner2026">Meichsner et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-morciano2026">Morciano et al. 2026</a>)
+        </p>
         <div class="systems-grid">
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-bolt"></i></div>
-            <div><h4>ETC / Oxidative Phosphorylation</h4><p>Complexes I–V generate ATP. Impairment here reduces bioenergetic capacity directly.</p></div>
+            <div><h4>ETC / Oxidative Phosphorylation</h4><p>Complexes I–V generate ATP. Impairment here reduces bioenergetic capacity directly.</p><p class="hub-more"><a class="hub-part" href="#bp-bioenergetics">Part 1 · Bioenergetics</a> · <a class="ref-cite" href="evidence.html#ref-brand2011">Brand &amp; Nicholls 2011</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-dna"></i></div>
-            <div><h4>mtDNA Maintenance</h4><p>Replication, repair, and copy-number regulation of the mitochondrial genome — vulnerable because mtDNA has limited repair capacity.</p></div>
+            <div><h4>mtDNA Maintenance</h4><p>Replication, repair, and copy-number regulation of the mitochondrial genome — vulnerable because mtDNA has limited repair capacity.</p><p class="hub-more"><a class="hub-part" href="#bp-genomes">Part 3 · Two genomes</a> · <a class="ref-cite" href="evidence.html#ref-liu2025">Liu et al. 2025</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-door-open"></i></div>
-            <div><h4>Protein Import &amp; Proteostasis</h4><p>Nuclear-encoded proteins must be imported and folded correctly; import failure compounds injury from other pathways.</p></div>
+            <div><h4>Protein Import &amp; Proteostasis</h4><p>Nuclear-encoded proteins must be imported and folded correctly; import failure compounds injury from other pathways.</p><p class="hub-more"><a class="hub-part" href="#bp-genomes">Part 3 · Two genomes</a> · <a class="ref-cite" href="evidence.html#ref-endo2025">Endo &amp; Wiedemann 2025</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-triangle-exclamation"></i></div>
-            <div><h4>Redox Balance</h4><p>The antioxidant system that keeps reactive oxygen species in check; when overwhelmed, ROS becomes self-amplifying.</p></div>
+            <div><h4>Redox Balance</h4><p>The antioxidant system that keeps reactive oxygen species in check; when overwhelmed, ROS becomes self-amplifying.</p><p class="hub-more"><a class="hub-part" href="#bp-redox-immunity">Part 5 · Redox &amp; immunity</a> · <a class="ref-cite" href="evidence.html#ref-murphy2009">Murphy 2009</a> · <a class="ref-cite" href="evidence.html#ref-meichsner2026">Meichsner et al. 2026</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-wave-square"></i></div>
-            <div><h4>Calcium Handling</h4><p>Mitochondria buffer intracellular calcium; disrupted handling affects neuronal signaling, muscle contraction, and cell survival.</p></div>
+            <div><h4>Calcium Handling</h4><p>Mitochondria buffer intracellular calcium; disrupted handling affects neuronal signaling, muscle contraction, and cell survival.</p><p class="hub-more"><a class="hub-part" href="#bp-calcium">Part 4 · Calcium</a> · <a class="ref-cite" href="evidence.html#ref-rizzuto2012">Rizzuto et al. 2012</a> · <a class="ref-cite" href="evidence.html#ref-morciano2026">Morciano et al. 2026</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-share-nodes"></i></div>
-            <div><h4>Fusion &amp; Fission</h4><p>Network-shaping machinery (MFN1/2, OPA1, DRP1) that isolates damaged mitochondria from healthy ones.</p></div>
+            <div><h4>Fusion &amp; Fission</h4><p>Network-shaping machinery (MFN1/2, OPA1, DRP1) that isolates damaged mitochondria from healthy ones.</p><p class="hub-more"><a class="hub-part" href="#bp-quality-control">Part 6 · Quality control</a> · <a class="ref-cite" href="evidence.html#ref-tabara2025">Tábara et al. 2025</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-recycle"></i></div>
-            <div><h4>Mitophagy / Quality Control</h4><p>The clearance system (PINK1/Parkin) that removes damaged mitochondria before they accumulate.</p></div>
+            <div><h4>Mitophagy / Quality Control</h4><p>The clearance system (PINK1/Parkin) that removes damaged mitochondria before they accumulate.</p><p class="hub-more"><a class="hub-part" href="#bp-quality-control">Part 6 · Quality control</a> · <a class="ref-cite" href="evidence.html#ref-youle2012">Youle &amp; van der Bliek 2012</a> · <a class="ref-cite" href="evidence.html#ref-creus2026">Creus et al. 2026</a></p></div>
           </div>
           <div class="hub-card">
             <div class="hub-card-icon"><i class="fas fa-flask"></i></div>
-            <div><h4>Metabolism</h4><p>Mitochondria contribute to fatty-acid oxidation, the TCA cycle, and amino-acid metabolism beyond ATP alone.</p></div>
+            <div><h4>Metabolism</h4><p>Mitochondria contribute to fatty-acid oxidation, the TCA cycle, and amino-acid metabolism beyond ATP alone.</p><p class="hub-more"><a class="hub-part" href="#bp-metabolism">Part 2 · Metabolism</a> · <a class="ref-cite" href="evidence.html#ref-spinelli2018">Spinelli &amp; Haigis 2018</a> · <a class="ref-cite" href="evidence.html#ref-moura2025">Moura et al. 2025</a></p></div>
           </div>
         </div>
       </div>
@@ -847,7 +938,7 @@
     <!-- WHY SOME PEOPLE MAY RESPOND DIFFERENTLY -->
     <section class="gap-section" id="pn-vulnerability">
       <div class="section-inner">
-        <div class="evd-badge hypothesis"><i class="fas fa-circle-question"></i> Concept — Not Yet Measurable</div>
+        <div class="evd-badge hypothesis"><i class="fas fa-circle-question"></i> Mitochondrial Vulnerability</div>
         <div class="section-label">Individual Variation</div>
         <h2 class="section-title">Why Some People May Respond Differently</h2>
         <div class="section-divider"></div>
@@ -860,6 +951,39 @@
         <p class="body-text" style="max-width:760px;">
           This is sometimes described as <strong>mitochondrial vulnerability</strong> or <strong>reduced reserve</strong> — the idea that some mitochondrial systems are already working harder to stay compensated, with less room to absorb an additional hit.
         </p>
+
+        <p class="body-text" style="max-width:760px;">
+          What the literature establishes is that mitochondria vary — by cell type, tissue, genetic background, adaptive state and maintenance capacity. Although specific examples of mitochondrial variation influencing pharmaceutical susceptibility are already documented, such as the aminoglycoside example in the established-evidence section above, the broader relationship between mitochondrial vulnerability, cumulative exposure, individual susceptibility and recovery has not been comprehensively characterized across pharmaceutical classes.
+        </p>
+        <div class="vv-sub">Established mitochondrial biology</div>
+        <div class="bp-list vv-list">
+          <details class="bp-item" id="vv-heterogeneity">
+            <summary><span class="bp-num">1</span><span class="bp-title">Heterogeneity — between individuals, tissues and within cells</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Mitochondria are not a uniform population. Their composition and function differ between cell types and tissues, change through development, and can differ even between mitochondria within a single cell, where subpopulations take on different metabolic roles as energy demand changes. Recent reviews describe a move away from viewing mitochondria as a homogeneous network toward a dynamic, heterogeneous organelle ecosystem. Differences between individuals build on this variation through the genetic, physiological and environmental factors described below.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-desmaison2026">Desmaison &amp; Bertolin 2026</a> · <a class="ref-cite" href="evidence.html#ref-granathpanelo2024">Granath-Panelo &amp; Kajimura 2024</a> · <a class="ref-cite" href="evidence.html#ref-ryu2024">Ryu et al. 2024</a></p></div>
+          </details>
+          <details class="bp-item" id="vv-specialization">
+            <summary><span class="bp-num">2</span><span class="bp-title">Specialization and adaptation</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Each cell type tunes its mitochondria to its own needs: neurons, immune cells, brown fat and progenitor cells differ in the proteins their mitochondria carry and in the fuels they use. Mitochondria also adapt to experience — exercise-adapted and sedentary mitochondria differ, for example. Specialization and adaptation are strengths, but they mean that a given exposure may meet a different mitochondrial starting point in each tissue and each person.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-granathpanelo2024">Granath-Panelo &amp; Kajimura 2024</a></p></div>
+          </details>
+          <details class="bp-item" id="vv-genetics">
+            <summary><span class="bp-num">3</span><span class="bp-title">Genetic variation</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Mitochondrial function depends on two genomes. The mitochondrial genome is small, maternally inherited, does not recombine and is present in many copies that may not be identical, while most of the more than a thousand mitochondrial proteins are encoded in the nucleus and imported. Variation in either genome, or in the machinery that coordinates them, can alter mitochondrial function, and pathogenic variants in either cause primary mitochondrial disease.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-liu2025">Liu et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-endo2025">Endo &amp; Wiedemann 2025</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-rossmann2021">Rossmann et al. 2021</a></p></div>
+          </details>
+          <details class="bp-item" id="vv-reserve">
+            <summary><span class="bp-num">4</span><span class="bp-title">Bioenergetic reserve</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Spare respiratory capacity is the difference between basal and maximal respiration under defined conditions, and it is what allows cells to meet a sudden rise in demand. It varies with cell type and physiological state. A cell working close to its maximum has less room to absorb an additional insult than one with ample reserve. Reserve is a laboratory measurement, not a routine clinical one.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-brand2011">Brand &amp; Nicholls 2011</a> · <a class="ref-cite" href="evidence.html#ref-granathpanelo2024">Granath-Panelo &amp; Kajimura 2024</a></p></div>
+          </details>
+          <details class="bp-item" id="vv-stress">
+            <summary><span class="bp-num">5</span><span class="bp-title">Cumulative biological stress</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Mitochondria respond to intrinsic and extrinsic stresses, and those responses change how cells and tissues behave. Illness, ageing, metabolic strain and oxidative stress converge on the same mitochondrial systems, so the state of a person's mitochondria when a drug is introduced may reflect their accumulated history. How low-level stresses accumulate, and when they become consequential, remains an open question.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-suomalainen2024">Suomalainen &amp; Nunnari 2024</a> · <a class="ref-cite" href="evidence.html#ref-harrington2023">Harrington et al. 2023</a> · <a class="ref-cite" href="evidence.html#ref-murphy2009">Murphy 2009</a></p></div>
+          </details>
+          <details class="bp-item" id="vv-maintenance">
+            <summary><span class="bp-num">6</span><span class="bp-title">Maintenance and quality-control capacity</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+            <div class="bp-body"><p>Mitochondrial injury is met by proteostasis, biogenesis, dynamics and mitophagy — interconnected systems that together determine whether damage is repaired, replaced or removed. Their capacity is expected to vary between tissues and with age, and defects in them are linked to disease across several organ systems. How much that capacity varies between otherwise similar people, and how it shapes recovery from drug exposure, has not been established.</p><p class="bp-refs"><span class="bp-refs-label">References</span> <a class="ref-cite" href="evidence.html#ref-creus2026">Creus et al. 2026</a> · <a class="ref-cite" href="evidence.html#ref-tabara2025">Tábara et al. 2025</a> · <a class="ref-cite" href="evidence.html#ref-youle2012">Youle &amp; van der Bliek 2012</a></p></div>
+          </details>
+        </div>
+        <div class="vv-sub">DIMD research questions — proposed, not established</div>
+        <div class="vv-questions"><ul><li>Do identical exposures produce different degrees of mitochondrial injury in people with different bioenergetic reserve?</li><li>Does prior or cumulative mitochondrial stress lower the threshold at which a drug exposure becomes injurious?</li><li>Do differences in maintenance and quality-control capacity determine whether injury resolves or persists?</li><li>Can variation in mitochondrial or nuclear genes help identify who is at greater risk?</li></ul></div>
         <div class="hypothesis-note" style="max-width:760px;">
           <i class="fas fa-circle-info"></i>
           <p>We cannot currently identify every person who is vulnerable before they are exposed. This is a plausible, biologically grounded explanation for variable responses to the same drug — not a validated predictive test, and not a claim about how common vulnerability is in the general population.</p>
@@ -903,7 +1027,7 @@
         <div class="citation-card" style="margin-top:1.2rem; max-width:800px;">
           <div class="cit-label">Mitochondrial Biology · Nature Communications · 2026</div>
           <div class="cit-title">Mitochondrial vulnerability underlies myocarditis from COVID-19 mRNA vaccine</div>
-          <div class="cit-meta">Mori et al. · <em>Nature Communications</em> · 2026 · DOI: 10.1038/s41467-026-71295-1</div>
+          <div class="cit-meta"><a class="ref-cite" href="evidence.html#ref-mori2026">Mori et al.</a> · <em>Nature Communications</em> · 2026 · DOI: 10.1038/s41467-026-71295-1</div>
           <div class="cit-finding">Using mice carrying a pre-existing mitochondrial DNA polymerase defect (<em>Polg</em> mutant), researchers found that subclinical mitochondrial vulnerability — compensated and clinically silent at baseline — could be unmasked by mRNA/LNP exposure, triggering cardiac injury through mitochondrial ROS and necroptosis. A small human case-control comparison (six myocarditis patients) also showed abnormal mitochondrial morphology.</div>
           <div class="cit-why">This is evidence that pre-existing mitochondrial vulnerability can change how an individual responds to a specific mRNA/LNP exposure in an experimental model — not evidence that mRNA vaccination broadly causes chronic mitochondrial injury in the general population.</div>
         </div>
@@ -1238,6 +1362,60 @@
     }
   })();
   </script>
+<script>
+  /* Beyond the Powerhouse: expand/collapse all; open a part when a link or hash points into it */
+  (function(){
+    var items = Array.prototype.slice.call(document.querySelectorAll('.bp-wrap .bp-item'));
+    var btn = document.getElementById('bpToggleAll');
+    function sync(){ if(!btn) return; var all = items.every(function(d){return d.open;}); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', String(all)); }
+    if (btn) btn.addEventListener('click', function(){ var all = items.every(function(d){return d.open;}); items.forEach(function(d){ d.open = !all; }); sync(); });
+    items.forEach(function(d){ d.addEventListener('toggle', sync); });
+    function openHash(){
+      var id = decodeURIComponent((location.hash||'').slice(1)); if(!id) return;
+      var el = document.getElementById(id); var d = el && el.closest && el.closest('details.bp-item');
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openHash); window.addEventListener('load', openHash);
+    sync();
+  })();
+</script>
+<script>
+  /* Science page: gentle scroll reveal. Each element reveals once; content stays visible without JS,
+     with reduced-motion, or if anything below fails. */
+  (function(){
+    try {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var SEL = 'main section[id] .section-label, main section[id] .section-title, main section[id] .section-divider, ' +
+                'main section[id] .evd-badge, main section[id] .body-text, main section[id] .pull-quote, main section[id] .hypothesis-note, ' +
+                'main section[id] .stat-card, main section[id] .citation-card, main section[id] .drug-card, ' +
+                'main section[id] .hub-card, main section[id] .mission-statement, main section[id] .gap-list li, ' +
+                'main section[id] .bp-head > *, main section[id] .bp-item, main section[id] .bp-implications > *, ' +
+                'main section[id] .vv-sub, main section[id] .vv-questions';
+      var els = [].slice.call(document.querySelectorAll(SEL));
+      if (!els.length) return;
+      var done = function(el){ el.classList.add('rv-in'); setTimeout(function(){ el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-y'); }, 1000); };
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var above = en.boundingClientRect.bottom < 0;
+          if (!en.isIntersecting && !above) return;
+          io.unobserve(en.target);
+          if (above) { en.target.classList.add('rv-in'); en.target.classList.remove('rv'); return; }
+          done(en.target);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -2% 0px' });   /* fires as the top edge enters the viewport */
+      var heights = els.map(function(el){ return el.getBoundingClientRect().height; });
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function(el, i){
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.98) return;            /* already on screen (or above) at load: never hidden */
+        el.style.setProperty('--rv-y', Math.min(28, Math.max(6, heights[i] * 0.2)) + 'px');   /* 20% of own height, capped */
+        el.classList.add('rv'); io.observe(el);
+      });
+      document.documentElement.classList.add('js-reveal');   /* last step: only hide once everything is wired */
+    } catch (e) { document.documentElement.classList.remove('js-reveal'); }
+  })();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>
