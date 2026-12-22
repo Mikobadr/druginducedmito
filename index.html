@@ -858,7 +858,7 @@
     .hero .hero-sub { font-size:1.02rem; margin:0 0 1.6rem; }
     .hero .hero-actions { justify-content:flex-start; }
     .hero .royal-figure { margin:0; animation:fadeUp 0.8s 0.2s ease both; }
-    .what-is-dimd { padding-top:3.5rem; }
+    @media (min-width:1025px) { .pattern-gap { padding-top:3.5rem; } }
     @media (max-width:1024px) {
       .hero { padding:2.4rem 1.2rem 2.6rem; }
       .hero-grid { grid-template-columns:minmax(0,1fr); gap:1.8rem; max-width:720px; }
@@ -980,16 +980,9 @@
       </div>
     </section>
 
-    <!-- WHAT IS DIMD -->
-    <section class="what-is-dimd" id="toc-science">
+    <!-- THE PATTERN / THE REGULATORY GAP -->
+    <section class="pattern-gap">
       <div class="section-inner">
-        <div class="what-grid">
-          <div class="what-text">
-            <div class="section-label">The Science</div>
-            <h2 class="section-title">Mitochondria Are Not Isolated Structures</h2>
-            <div class="section-divider"></div>
-            <p>Mitochondria do far more than produce energy — they are integral to cellular regulation, communication and survival. Through continuous communication with the nucleus and other cellular components, they influence gene expression, protein interactions, cellular metabolism, immune responses, calcium homeostasis and oxidative stress signaling. Disruption of these fundamental processes extends far beyond energy failure, altering cellular function with potentially widespread and persistent consequences across multiple organ systems.</p>
-          </div>
           <div class="science-follow">
             <div class="what-text" id="toc-pattern">
               <h3 class="follow-heading">The Pattern</h3>
@@ -1002,6 +995,19 @@
               <p class="follow-key">If mitochondrial dysfunction is a recurring feature of chronic disease, and interference with mitochondrial function is associated with <a href="https://doi.org/10.1124/pharmrev.122.000568" class="study-link" target="_blank" rel="noopener">nearly half of all FDA boxed warnings</a>, why are we not routinely evaluating whether new medications can initiate or exacerbate these mechanisms — before they reach patients, rather than decades later?</p>
             </div>
             <p class="follow-close">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
+          </div>
+      </div>
+    </section>
+
+    <!-- WHAT IS DIMD -->
+    <section class="what-is-dimd" id="toc-science">
+      <div class="section-inner">
+        <div class="what-grid">
+          <div class="what-text">
+            <div class="section-label">The Science</div>
+            <h2 class="section-title">Mitochondria Are Not Isolated Structures</h2>
+            <div class="section-divider"></div>
+            <p>Mitochondria do far more than produce energy — they are integral to cellular regulation, communication and survival. Through continuous communication with the nucleus and other cellular components, they influence gene expression, protein interactions, cellular metabolism, immune responses, calcium homeostasis and oxidative stress signaling. Disruption of these fundamental processes extends far beyond energy failure, altering cellular function with potentially widespread and persistent consequences across multiple organ systems.</p>
           </div>
           <div class="what-visual">
             <div class="stat-card">
@@ -1441,7 +1447,7 @@
   </script>
   <script>
   (function(){
-    var SECTIONS = [['toc-science','The Science'],['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
+    var SECTIONS = [['toc-pattern','The Pattern'],['toc-regulatory-gap','The Regulatory Gap'],['toc-science','The Science'],['toc-bmj','BMJ Future Health'],['toc-petitions','FDA Citizen Petitions'],['toc-public-health','Public Health'],['toc-system-gap','The System Gap'],['toc-navigate','Navigate the Evidence'],['toc-join','Join the Effort']];
     var pageNav=document.getElementById('pageNav'), toggle=document.getElementById('pageNavToggle'), menu=document.getElementById('pageNavMenu'),
         current=document.getElementById('pageNavCurrent'), rail=document.getElementById('pageRail'), top=document.getElementById('backToTop'),
         hero=document.querySelector('.hero'), clicked=null, clickedAt=0;
