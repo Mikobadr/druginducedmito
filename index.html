@@ -479,13 +479,12 @@
     .royal-figure img { display:block; width:100%; height:auto; }
     .royal-figure figcaption { font-size:0.82rem; color:var(--t3); text-align:center; margin-top:0.5rem; }
 
-    .safety-question { margin:0 0 1.6rem; }
-    .what-text .safety-question p.safety-q { font-family:'DM Serif Display',serif; font-size:1.35rem; line-height:1.45; font-weight:400; color:var(--t1); word-break:normal; }
-    .what-text .safety-question p:last-child { color:var(--e1); margin-bottom:0; }
-    @media (max-width:680px) { .what-text .safety-question p.safety-q { font-size:1.15rem; } }
+    .follow-heading { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.55rem; line-height:1.2; color:var(--t1); margin-bottom:0.9rem; }
+    .what-text p.follow-key { color:var(--e1); font-weight:600; font-size:1.1rem; line-height:1.65; margin-bottom:0; word-break:normal; }
 
+    .science-follow .follow-close { grid-column:1 / -1; justify-self:center; text-align:center; max-width:40rem; margin:0; font-family:'DM Serif Display',serif; font-size:1.35rem; line-height:1.5; color:var(--t1); }
+    .follow-close strong { font-weight:400; color:var(--e1); }
     .science-follow { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
-    .science-follow .safety-question, .science-follow .what-text > p:last-child { margin-bottom:0; }
     @media (min-width:1025px) {
       .what-grid { row-gap:2rem; }
       .what-grid > .what-visual { grid-column:2; grid-row:1; }
@@ -929,17 +928,16 @@
           </div>
           <div class="science-follow">
             <div class="what-text">
-            <div class="safety-question">
-              <p class="safety-q">If mitochondrial function is so fundamental to human health, and many of these biological processes can be measured using established laboratory methods, why are standardized mitochondrial safety endpoints not routinely required in drug development and regulatory approval?</p>
-              <p>Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
-              <p class="safety-q">Why are we not routinely using them to evaluate the safety of new medications before they reach patients?</p>
-            </div>
+              <h3 class="follow-heading">The Pattern</h3>
+              <p>Again and again, in seemingly unrelated chronic diseases, we find common biological mechanisms: mitochondrial dysfunction, oxidative stress, altered gene expression, impaired cellular metabolism and disrupted immune signaling. Mitochondrial dysfunction has been implicated in neurodegeneration, cardiovascular disease, diabetes, cancer, autoimmune disorders and aging. It does not explain every case, and it is not always clear which came first.</p>
+              <p class="follow-key">But a pattern this persistent can no longer be ignored.</p>
             </div>
             <div class="what-text">
-            <p>When medication-related injury disrupts these fundamental cellular processes, the consequences can be <strong>widespread, persistent and often misunderstood.</strong> Millions develop persistent, multisystem symptoms following medication exposure: pain, neurologic dysfunction, tendon injury, and autonomic instability. Too often, they are told these symptoms are <em>unrelated, idiopathic, or functional.</em></p>
-            <p>While mitochondrial biology has advanced dramatically over the past several decades, <strong>drug safety frameworks have not fully integrated this knowledge.</strong></p>
-            <p style="margin-top:1.3rem;">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
+              <h3 class="follow-heading">The Regulatory Gap</h3>
+              <p>Pharmaceutical safety frameworks routinely require genotoxicity testing, with no comparable standardized framework for mitochondrial safety assessment. Mitochondrial respiration, ATP production, oxidative stress, mitochondrial DNA integrity, respiratory chain activity and cellular metabolic function are all measurable. The scientific tools exist.</p>
+              <p class="follow-key">If mitochondrial dysfunction is a recurring feature of chronic disease, why are we not routinely evaluating whether medications can initiate or exacerbate these mechanisms — before they reach patients, rather than decades later?</p>
             </div>
+            <p class="follow-close">This site explores the science, the clinical implications, and the need for <strong>evolution — not blame.</strong></p>
           </div>
           <div class="what-visual">
             <div class="stat-card">
