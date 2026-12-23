@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add("acc-js");</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RR7LJXTMPM"></script>
   <script>
@@ -544,7 +545,34 @@
     @media (min-width:931px) and (max-width:1040px) { .nav-inner { padding-left:1rem; padding-right:1rem; } .nav-brand { gap:8px; } .nav-brand .nav-logo-img { height:46px; } }
     @media (max-width:400px) { .nav-inner { padding-left:1rem; padding-right:1rem; } }
 .ref-note a.ref-inline-link{color:#3d9e72;text-decoration:underline;text-decoration-color:rgba(61,158,114,.4);text-underline-offset:2px}.ref-note a.ref-inline-link:hover{color:#7aaf95}
-</style>
+
+    /* Inline reference links inside featured-publication cards: muted green, underlined (matches .ref-inline-link) */
+    .pub-card-featured .pcf-desc a:not(.pcf-link), .pub-card-featured .sf-meta a, .pub-card-featured .pcf-meta a { color:#3d9e72; text-decoration:underline; text-decoration-color:rgba(61,158,114,.4); text-underline-offset:2px; border-bottom:none; transition:color 0.2s; }
+    .pub-card-featured .pcf-desc a:not(.pcf-link):visited, .pub-card-featured .sf-meta a:visited, .pub-card-featured .pcf-meta a:visited { color:#3d9e72; }
+    .pub-card-featured .pcf-desc a:not(.pcf-link):hover, .pub-card-featured .sf-meta a:hover, .pub-card-featured .pcf-meta a:hover { color:#7aaf95; text-decoration-color:rgba(122,175,149,.6); }
+    .pub-card-featured .pcf-desc a:not(.pcf-link):focus-visible, .pub-card-featured .sf-meta a:focus-visible, .pub-card-featured .pcf-meta a:focus-visible { color:#7aaf95; outline:2px solid var(--e1); outline-offset:2px; border-radius:2px; }
+    /* ---- Literature accordion ---- */
+    .acc-js .ref-section { margin-bottom:0.9rem; }
+    .acc-js .ref-section-header { cursor:pointer; margin-bottom:0; padding:0.95rem 1.1rem; border:1px solid var(--e3-border); border-radius:12px; background:linear-gradient(135deg,rgba(14,36,24,0.70),rgba(10,26,18,0.80)); transition:border-color 0.25s, background 0.25s; user-select:none; -webkit-tap-highlight-color:transparent; }
+    .acc-js .ref-section-header:hover { border-color:var(--e3-border-lift); background:linear-gradient(135deg,rgba(16,42,28,0.85),rgba(12,30,20,0.92)); }
+    .acc-js .ref-section-header:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
+    .acc-js .ref-section-header > div:not(.ref-section-icon) { flex:1; min-width:0; }
+    .acc-js .ref-section.open > .ref-section-header { border-color:rgba(61,158,114,0.34); border-bottom-left-radius:0; border-bottom-right-radius:0; }
+    .acc-count { flex-shrink:0; font-size:0.72rem; font-weight:600; letter-spacing:0.04em; color:var(--e2-text); background:rgba(42,122,86,0.12); border:1px solid rgba(42,122,86,0.26); border-radius:9999px; padding:3px 11px; white-space:nowrap; }
+    .acc-chev { flex-shrink:0; color:var(--e2-text); font-size:0.8rem; transition:transform 0.25s; }
+    .acc-js .ref-section.open > .ref-section-header .acc-chev { transform:rotate(180deg); }
+    .acc-js .acc-body { display:none; }
+    .acc-js .ref-section.open > .acc-body { display:block; padding-top:1.1rem; }
+    .acc-controls { display:inline-flex; gap:0.5rem; margin-left:auto; }
+    .acc-controls + .ref-filter-count { margin-left:0; }
+    .acc-btn { font-family:inherit; font-size:0.78rem; color:var(--e2-text); background:rgba(42,122,86,0.10); border:1px solid rgba(42,122,86,0.26); border-radius:9999px; padding:5px 14px; cursor:pointer; transition:border-color 0.2s, background 0.2s; }
+    .acc-btn:hover { border-color:var(--e3-border-lift); background:rgba(42,122,86,0.20); }
+    @keyframes accFlash { 0%{box-shadow:0 0 0 2px rgba(61,158,114,0.7);} 100%{box-shadow:0 0 0 2px rgba(61,158,114,0);} }
+    .acc-flash { animation:accFlash 1.6s ease-out 1; }
+    .acc-btn:focus-visible { outline:2px solid var(--e1); outline-offset:2px; }
+    @media (max-width:640px){ .acc-js .ref-section-header { padding:0.8rem 0.85rem; gap:9px; } .acc-js .ref-section-header p { display:none; } .acc-controls { margin-left:0; width:100%; } .acc-count { padding:2px 9px; } }
+    @media print { .acc-js .acc-body { display:block !important; } }
+  </style>
 </head>
 <body>
 
@@ -627,7 +655,7 @@
           </div>
           <div class="hero-badge">
             <i class="fas fa-book-open"></i>
-            <span><strong>142 references</strong> spanning foundational biology to 2026 literature</span>
+            <span><strong>174 references</strong> spanning foundational biology to 2026 literature</span>
           </div>
         </div>
       </div>
@@ -689,6 +717,7 @@
           <option value="profile">Researcher Profile</option>
         </select>
         <button type="button" id="refFilterClear" class="ref-filter-clear">Clear filters</button>
+        <span class="acc-controls"><button type="button" class="acc-btn" id="accExpandAll">Expand all</button><button type="button" class="acc-btn" id="accCollapseAll">Collapse all</button></span>
         <span class="ref-filter-count" id="refFilterCount"></span>
       </div>
         <p class="ref-empty-msg" id="refEmptyMsg">No references match your search. Try a different term or evidence type.</p>
@@ -827,20 +856,22 @@
 
         <div class="org-note">
           <i class="fas fa-circle-info"></i>
-          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–142).</p>
+          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–174).</p>
         </div>
 
 
 
         <!-- SECTION I -->
         <div class="ref-section" id="sec-foundations">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-foundations">
             <div class="ref-section-icon"><i class="fas fa-dna"></i></div>
             <div>
               <h3>Section I — Foundational Mitochondrial Biology &amp; Drug Toxicology</h3>
               <p>Core literature establishing mitochondria as pharmacological targets and the theoretical basis for drug-induced mitochondrial injury</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-foundations">
           <div class="ref-entries">
 
             <div class="ref-entry highlight" data-evtype="review" data-search="wallace starkov mitochondrial targets of drug toxicity foundational">
@@ -1233,17 +1264,21 @@
             </div>
 
           </div>
+        
+          </div>
         </div>
 
         <!-- SECTION II -->
         <div class="ref-section" id="sec-mtdna">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-mtdna">
             <div class="ref-section-icon"><i class="fas fa-bolt"></i></div>
             <div>
               <h3>Section II — Mechanisms: mtDNA Injury, Oxidative Stress &amp; Energy Failure</h3>
               <p>Literature on the specific intracellular mechanisms by which drugs impair mitochondrial DNA, electron transport, and cellular energy production</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-mtdna">
           <div class="ref-entries">
 
             <div class="ref-entry" data-evtype="review" data-search="meyer leung rooney sendoel hengartner kisby bess mitochondria target environmental toxicants">
@@ -1299,17 +1334,21 @@
             </div>
 
           </div>
+        
+          </div>
         </div>
 
         <!-- SECTION III -->
         <div class="ref-section" id="sec-fq">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-fq">
             <div class="ref-section-icon"><i class="fas fa-capsules"></i></div>
             <div>
               <h3>Section III — Fluoroquinolone-Specific Mechanisms</h3>
               <p>A deliberate historical/mechanistic progression: early mtDNA injury signal → core FQ pharmacology → mitochondrial dysfunction and oxidative damage → TOP2/mtDNA replication mechanism → modern validated human off-target proteomics → clinical synthesis and diagnostic resource</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-fq">
           <div class="ref-entries">
 
             <div class="ref-entry highlight" data-evtype="primary" data-search="lawrence claire weissig rowe delayed cytotoxicity cleavage mitochondrial dna ciprofloxacin mammalian cells foundational">
@@ -2291,16 +2330,17 @@
               </div>
             </div>
 
-            <div class="ref-entry" id="ref-fdadsc2012" data-evtype="regulatory" data-search="fda drug safety communication statin label changes 2012 blood sugar hba1c cognitive liver enzyme monitoring lipitor">
+            <div class="ref-entry" id="ref-fdadsc2012" data-evtype="regulatory" data-search="fda lipitor label february 2012 statin safety label changes announcement blood sugar hba1c cognitive liver enzyme monitoring lipitor">
               <div class="ref-entry-top">
                 <div class="ref-authors">U.S. Food and Drug Administration.</div>
-                <div class="ref-tags"><span class="ev-badge regulatory">Regulatory — FDA Drug Safety Communication</span></div>
+                <div class="ref-tags"><span class="ev-badge regulatory">Regulatory — FDA-Approved Lipitor Labeling (Feb 2012)</span></div>
               </div>
-              <div class="ref-title">FDA Drug Safety Communication: Important safety label changes to cholesterol-lowering statin drugs.</div>
-              <div class="ref-journal"><em>FDA.</em> February 28, 2012. <span class="ref-num">· Ref #138</span></div>
-              <div class="ref-note"><strong>Relevance:</strong> Class-wide label changes covering Lipitor and the other statins: information on generally non-serious and reversible cognitive effects and on increases in blood sugar and HbA1c was added, and the recommendation for routine periodic liver-enzyme monitoring was removed. Not specific to atorvastatin and not a mitochondrial finding; records when the glucose signal entered the label.</div>
+              <div class="ref-title">LIPITOR (atorvastatin calcium) tablets: prescribing information, revised February 2012 (NDA 020702, supplement 060).</div>
+              <div class="ref-journal"><em>FDA-approved labeling, Drugs@FDA.</em> Revised 02/2012; issued with FDA's 28 February 2012 statin safety-label announcement. <span class="ref-num">· Ref #138</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> The Lipitor label as revised in February 2012, when FDA announced class-wide statin label changes. It reports rises in HbA1c and fasting glucose (section 5.3), rare reports of memory loss and confusion that were generally non-serious and reversible (6.2), and liver-enzyme tests before starting and as clinically indicated (5.2). Its Recent Major Changes box lists only Drug Interactions (7). This replaces the FDA Drug Safety Communication web-page link, which no longer opened; an archived copy of FDA's 28 February 2012 press announcement is linked as a second source. Not specific to atorvastatin and not a mitochondrial finding.</div>
               <div class="ref-actions">
-                <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-important-safety-label-changes-cholesterol-lowering-statin-drugs" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FDA COMMUNICATION <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/020702s060lbl.pdf" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ LABEL (FDA, FEB 2012) <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://webarchive.library.unt.edu/web/20121007032759/http://www.fda.gov/NewsEvents/Newsroom/PressAnnouncements/ucm293623.htm" target="_blank" rel="noopener noreferrer" class="ref-action-link">ARCHIVED FDA ANNOUNCEMENT <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <span class="access-badge"><i class="fas fa-file-lines"></i> Regulatory document</span>
               </div>
             </div>
@@ -2361,19 +2401,471 @@
               </div>
             </div>
 
+            <div class="ref-entry" id="ref-dalakas1990" data-evtype="human" data-search="dalakas illa pezeshkpour laukaitis cohen griffin mitochondrial myopathy long-term zidovudine ragged-red fibers hiv myopathy 1990 nejm">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Dalakas MC, Illa I, Pezeshkpour GH, Laukaitis JP, Cohen B, Griffin JL.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — Zidovudine Myopathy</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial myopathy caused by long-term zidovudine therapy.</div>
+              <div class="ref-journal"><em>New England Journal of Medicine.</em> 1990;322(16):1098–1105. doi:10.1056/NEJM199004193221602. PMID: 2320079. <span class="ref-num">· Ref #143</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Foundational human report. Muscle biopsies from 20 HIV-positive patients with myopathy, either before zidovudine or during long-term zidovudine, were compared by morphology and immunocytochemistry so that zidovudine myopathy could be separated from myopathy of primary HIV infection. Numerous ragged-red fibers with paracrystalline inclusions were found in the zidovudine-treated patients but not in the others, and their number appeared to correlate with severity. Abstract-level source: the withdrawal-related outcomes in the full text were not extracted here.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/2320079/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
 
+            <div class="ref-entry" id="ref-arnaudo1991" data-evtype="human" data-search="arnaudo dalakas shanske moraes dimauro schon depletion muscle mitochondrial dna aids zidovudine myopathy southern blot 1991 lancet">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Arnaudo E, Dalakas M, Shanske S, Moraes CT, DiMauro S, Schon EA.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — Muscle mtDNA</span></div>
+              </div>
+              <div class="ref-title">Depletion of muscle mitochondrial DNA in AIDS patients with zidovudine-induced myopathy.</div>
+              <div class="ref-journal"><em>The Lancet.</em> 1991;337(8740):508–510. doi:10.1016/0140-6736(91)91294-5. <span class="ref-num">· Ref #144</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> In 9 zidovudine-treated patients with myopathy, Southern blotting showed muscle mtDNA reduced by up to 78% against normal adult controls. In 2 HIV-positive patients who had not received zidovudine, muscle mtDNA did not differ from 4 controls. One patient showed fewer ragged-red fibers and a clear rise in muscle mtDNA after zidovudine was stopped (a single repeat biopsy, not a population result). The authors attribute depletion to inhibition of mtDNA replication by polymerase gamma; the study shows depletion in patients' muscle and does not itself test the enzyme.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1016/0140-6736(91)91294-5" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lamperth1991" data-evtype="experimental" data-search="lamperth dalakas dagani anderson ferrari abnormal skeletal cardiac muscle mitochondria zidovudine human muscle in vitro animal model 1991 lab invest">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lamperth L, Dalakas MC, Dagani F, Anderson J, Ferrari R.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Human Muscle Culture and Rat</span></div>
+              </div>
+              <div class="ref-title">Abnormal skeletal and cardiac muscle mitochondria induced by zidovudine (AZT) in human muscle in vitro and in an animal model.</div>
+              <div class="ref-journal"><em>Laboratory Investigation.</em> 1991;65(6):742–751. PMID: 1753716. <span class="ref-num">· Ref #145</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Examined zidovudine in cultured human muscle and in rats given daily intraperitoneal injections at doses stated to be equivalent to the total daily dose used in AIDS. Human-cell and rat findings are different model systems and are kept apart here. Only the opening of the abstract was read; concentrations, durations and recovery measures were not extracted. A later paper cites it for a decreased respiratory control ratio in human muscle culture.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/1753716/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-mhiri1991" data-evtype="human" data-search="mhiri baudrimont bonne geny degoul marsac roullet gherardi zidovudine myopathy distinctive disorder mitochondrial dysfunction 1991 ann neurol southern blot">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Mhiri C, Baudrimont M, Bonne G, Geny C, Degoul F, Marsac C, Roullet E, Gherardi R.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — Structure Without mtDNA Change</span></div>
+              </div>
+              <div class="ref-title">Zidovudine myopathy: a distinctive disorder associated with mitochondrial dysfunction.</div>
+              <div class="ref-journal"><em>Annals of Neurology.</em> 1991;29(6):606–614. doi:10.1002/ana.410290607. <span class="ref-num">· Ref #146</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Thirteen patients on long-term zidovudine had a structural myopathy with mitochondrial changes by light and electron microscopy. Southern blot analysis of mtDNA showed no abnormality, which stands against the Arnaudo 1991 depletion result; the authors still suggest inhibition of the mitochondrial DNA polymerase may be implicated. Methods differ (patient selection, blot and control design), and a bearing of detection limits cannot be assumed; the discrepancy is recorded, not resolved. The author list was taken from a citing reference list and the abstract page; the PMID given in the brief was not independently confirmed.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1002/ana.410290607" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-chariot1993" data-evtype="human" data-search="chariot monnet gherardi cytochrome c oxidase reaction histopathological assessment zidovudine myopathy 1993 ann neurol">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Chariot P, Monnet I, Gherardi R.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — COX Histochemistry</span></div>
+              </div>
+              <div class="ref-title">Cytochrome c oxidase reaction improves histopathological assessment of zidovudine myopathy.</div>
+              <div class="ref-journal"><em>Annals of Neurology.</em> 1993;34(4):561–565. doi:10.1002/ana.410340409. <span class="ref-num">· Ref #147</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Ten patients with biopsy-proven zidovudine myopathy and ten myopathic HIV-infected patients without zidovudine, plus a further group. COX deficiency was found in 10 of 10 patients with zidovudine myopathy and in 7 of 10 of another zidovudine-treated group, and in no patient not treated with zidovudine; COX-negative fibers were 2 to 28% of fibers. The distinction helps separate drug-associated from HIV-associated myopathy; patients who did not improve after withdrawal had a concurrent HIV myopathy.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1002/ana.410340409" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-casademont1996" data-evtype="human" data-search="casademont barrientos grau pedrol estivill urbano-marquez nunes zidovudine skeletal muscle mtdna hiv mild no muscle dysfunction 1996 brain">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Casademont J, Barrientos A, Grau JM, Pedrol E, Estivill X, Urbano-Márquez A, Nunes V.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — Mild or No Muscle Symptoms</span></div>
+              </div>
+              <div class="ref-title">The effect of zidovudine on skeletal muscle mtDNA in HIV-1 infected patients with mild or no muscle dysfunction.</div>
+              <div class="ref-journal"><em>Brain.</em> 1996;119(4):1357–1364. doi:10.1093/brain/119.4.1357. <span class="ref-num">· Ref #148</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Muscle biopsies from 42 HIV-1-infected patients regardless of complaints, with HIV-negative neuromuscular-disease and normal controls. mtDNA was depleted only in zidovudine-treated HIV patients, not in controls or untreated patients, which addresses the question whether depletion is only an HIV effect. Page range and further quantitative detail were not extracted from the abstract page.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1093/brain/119.4.1357" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-masanes1998" data-evtype="human" data-search="masanes barrientos cebrian pedrol miro casademont grau clinical histological molecular reversibility zidovudine myopathy 1998 j neurol sci withdrawal repeat biopsy">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Masanés F, Barrientos A, Cebrián M, Pedrol E, Miró O, Casademont J, Grau JM.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Repeat-Biopsy Case Series — Withdrawal</span></div>
+              </div>
+              <div class="ref-title">Clinical, histological and molecular reversibility of zidovudine myopathy.</div>
+              <div class="ref-journal"><em>Journal of the Neurological Sciences.</em> 1998;159(2):226–228. doi:10.1016/S0022-510X(98)00151-8. PMID: 9741412. <span class="ref-num">· Ref #149</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Three consecutive HIV-infected patients in advanced disease, cumulative zidovudine above 200 g, with weakness and/or myalgia (CK mildly raised in two). Complaints resolved within three months of stopping zidovudine; a repeat biopsy taken after clinical and laboratory normalization showed resolution of mitochondrial histological abnormalities, and mtDNA, initially depleted, recovered. No other antiretroviral was given during follow-up, so this is withdrawal of the drug, not a switch. The report states five earlier reports of clinical improvement with a normal second biopsy, only one with molecular study. Three patients cannot establish how often, how fast or in whom recovery occurs. Abstract-level source: ages, treatment duration and exact mtDNA percentages were not available.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/9741412/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-chariot1994" data-evtype="human" data-search="chariot bonne authier marsac gherardi cytochrome c oxidase subunits mitochondrial nuclear dna zidovudine myopathy 1994">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Chariot P, Bonne G, Authier FJ, Marsac C, Gherardi R.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Biopsy Study — COX Subunits</span></div>
+              </div>
+              <div class="ref-title">Expression of cytochrome c oxidase subunits encoded by mitochondrial or nuclear DNA in the muscle of patients with zidovudine myopathy.</div>
+              <div class="ref-journal"><em>Journal of the Neurological Sciences.</em> 1994;125(2):190–193. PMID: 7807166. <span class="ref-num">· Ref #150</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Fourteen HIV-infected patients with zidovudine myopathy, 13 with partial COX deficiency. Three had a selective decrease of mtDNA-encoded COX subunits, five an overall decrease of both mtDNA- and nuclear-encoded subunits, and six normal expression. A fall in both subunit sets is not what pure mtDNA depletion predicts, so more than one process may be present. Abstract-level source.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/7807166/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-yerroum2000" data-evtype="human" data-search="yerroum pham-dang authier monnet gherardi chariot cytochrome c oxidase segmental zidovudine myopathy single fiber 2000 acta neuropathol">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Yerroum M, Pham-Dang C, Authier FJ, Monnet I, Gherardi R, Chariot P.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Single-Fiber Study — COX II and COX IV</span></div>
+              </div>
+              <div class="ref-title">Cytochrome c oxidase deficiency in the muscle of patients with zidovudine myopathy is segmental and affects both mitochondrial DNA- and nuclear DNA-encoded subunits.</div>
+              <div class="ref-journal"><em>Acta Neuropathologica.</em> 2000;100(1):82–86. doi:10.1007/s004010051196. PMID: 10912924. <span class="ref-num">· Ref #151</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Single-fiber evaluation in 12 patients: focal deficiency of both COX II (mtDNA-encoded) and COX IV (nuclear-encoded) in all. The authors conclude mtDNA-encoded proteins are predominantly, not exclusively, involved. Supports caution against reducing zidovudine myopathy to a single mtDNA-depletion mechanism.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1007/s004010051196" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-sinnwell1995" data-evtype="human" data-search="sinnwell dalakas metabolic abnormalities skeletal muscle zidovudine 31p magnetic resonance spectroscopy phosphocreatine 1995 jci">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Sinnwell TM, Sivakumar K, Soueidan S, Jay C, Frank JA, McLaughlin AC, Dalakas MC.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Functional Study — 31P Spectroscopy</span></div>
+              </div>
+              <div class="ref-title">Metabolic abnormalities in skeletal muscle of patients receiving zidovudine therapy observed by 31P in vivo magnetic resonance spectroscopy.</div>
+              <div class="ref-journal"><em>Journal of Clinical Investigation.</em> 1995;96(1):126–131. doi:10.1172/JCI118012. PMID: 7615782. PMC185180. <span class="ref-num">· Ref #152</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Nineteen normal volunteers, 6 HIV-positive patients never given zidovudine, and 9 HIV-positive patients treated for a mean 33 months (range 12–48) with biopsy-proven zidovudine myopathy. Graded exercise produced greater phosphocreatine depletion in the myopathy group, a pattern the authors describe as similar to known mitochondrial myopathies. A functional (energetic) measure in living muscle; it was done on treatment, so it is not a recovery measurement. The author list beyond the first and last was taken from the journal page and should be rechecked.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC185180" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lewis1992" data-evtype="experimental" data-search="lewis gonzalez chomyn papoian zidovudine molecular biochemical ultrastructural rat skeletal muscle mitochondria 1992 jci">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lewis W, Gonzalez B, Chomyn A, Papoian T.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Animal Study — Rat Skeletal Muscle</span></div>
+              </div>
+              <div class="ref-title">Zidovudine induces molecular, biochemical, and ultrastructural changes in rat skeletal muscle mitochondria.</div>
+              <div class="ref-journal"><em>Journal of Clinical Investigation.</em> 1992;89(4):1354–1360. doi:10.1172/JCI115722. PMID: 1556193. PMC442998. <span class="ref-num">· Ref #153</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Rats treated with zidovudine for 35 days showed selective striated-muscle changes localized to mitochondria (swelling, cristae disruption, myelin figures), with decreased muscle mtDNA, mtRNA and mitochondrial polypeptide synthesis found in parallel. Supports mtDNA-expression loss in an animal model; it is not evidence about the human recovery.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC442998" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lewis1994" data-evtype="experimental" data-search="lewis simpson meyer cardiac mitochondrial dna polymerase gamma inhibited competitively noncompetitively phosphorylated zidovudine 1994 circ res">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lewis W, Simpson JF, Meyer RR.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Enzyme Study — Purified Pol γ</span></div>
+              </div>
+              <div class="ref-title">Cardiac mitochondrial DNA polymerase-γ is inhibited competitively and noncompetitively by phosphorylated zidovudine.</div>
+              <div class="ref-journal"><em>Circulation Research.</em> 1994;74(2):344–348. <span class="ref-num">· Ref #154</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Purified bovine cardiac polymerase gamma was inhibited by zidovudine triphosphate with mixed kinetics: competitive Ki 1.8 ± 0.2 µmol/L, noncompetitive Ki' 6.8 ± 1.7 µmol/L (Km for dTTP 0.8 ± 0.3 µmol/L), as relayed from an abstract record. This is the triphosphate against a purified enzyme and says nothing about triphosphate levels in intact tissue. Issue and page numbers should be rechecked; no DOI or PMID was confirmed.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Cardiac+mitochondrial+DNA+polymerase-gamma+is+inhibited+competitively+and+noncompetitively+by+phosphorylated+zidovudine" target="_blank" rel="noopener noreferrer" class="ref-action-link">SEARCH PUBMED <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-martin1994" data-evtype="experimental" data-search="martin brown matthews-davis reardon antiviral nucleoside analogs human dna polymerases mitochondrial dna synthesis molt-4 1994">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Martin JL, Brown CE, Matthews-Davis N, Reardon JE.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Polymerases and Intact Cells</span></div>
+              </div>
+              <div class="ref-title">Effects of antiviral nucleoside analogs on human DNA polymerases and mitochondrial DNA synthesis.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1994;38(12):2743–2749. doi:10.1128/aac.38.12.2743. PMID: 7695256. PMC188279. <span class="ref-num">· Ref #155</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Inhibition constants for 16 analog triphosphates against human polymerases alpha, beta, gamma and epsilon, and effects of 7 analogs on mtDNA synthesis in Molt-4 cells. The authors report no clear quantitative or qualitative correlation between inhibition of the polymerases, particularly pol gamma, and inhibition of mtDNA synthesis in cells. Directly relevant to keeping purified-enzyme and intact-cell evidence apart. Drug-specific values for zidovudine were not extracted.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC188279" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lim2001" data-evtype="experimental" data-search="lim copeland differential incorporation removal antiviral deoxynucleotides human dna polymerase gamma azt-tp exonuclease 2001 jbc">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lim SE, Copeland WC.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Enzyme Study — Pol γ Incorporation and Excision</span></div>
+              </div>
+              <div class="ref-title">Differential incorporation and removal of antiviral deoxynucleotides by human DNA polymerase gamma.</div>
+              <div class="ref-journal"><em>Journal of Biological Chemistry.</em> 2001;276(26):23616–23623. doi:10.1074/jbc.m101114200. <span class="ref-num">· Ref #156</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Compared insertion and exonucleolytic removal of six analog triphosphates (ddTTP, AZT-TP, ddCTP, D4T-TP, 3TC-TP, CBV-TP) by human pol gamma. All six were incorporated with varying efficiency; dideoxynucleotides and D4T-TP were used about as efficiently as natural nucleotides. The abstract text available here was cut off after naming AZT-TP and 3TC-TP, so the zidovudine-specific incorporation and removal figures were not extracted. This is probably the paper at the sciencedirect address given in the brief (PII S0021925820783559), but that mapping was not confirmed because the page could not be opened. The brief's label 'Lewis/Copeland 2001' for PMID 11526116 refers instead to Johnson et al. (next entry).</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1074/jbc.m101114200" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-johnson2001" data-evtype="experimental" data-search="johnson ray hanes suo colacino anderson toxicity antiviral nucleoside analogs human mitochondrial dna polymerase toxicity index excision zidovudine 2001 jbc">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Johnson AA, Ray AS, Hanes J, Suo Z, Colacino JM, Anderson KS, Johnson KA.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Enzyme Study — Pre-Steady-State Kinetics</span></div>
+              </div>
+              <div class="ref-title">Toxicity of antiviral nucleoside analogs and the human mitochondrial DNA polymerase.</div>
+              <div class="ref-journal"><em>Journal of Biological Chemistry.</em> 2001;276(44):40847–40857. PMID: 11526116. <span class="ref-num">· Ref #157</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Recombinant exonuclease-deficient pol gamma was used to measure specificity constants for analog incorporation and a derived toxicity index. The reported reading is that more effective excision of lamivudine, carbovir and zidovudine may contribute to their lower toxicity, whereas zalcitabine and didanosine combine high incorporation with ineffective removal. Zidovudine is therefore kept distinct from zalcitabine, didanosine and stavudine, not grouped with them. The title is given as it appears in the index record; verify against the journal page. The brief attributed PMID 11526116 to 'Lewis/Copeland 2001'; this record is Johnson et al.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/11526116/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-hanes2007" data-evtype="experimental" data-search="hanes johnson novel mechanism selectivity against azt human mitochondrial dna polymerase toxicity index 2007 nucleic acids research">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Hanes JW, Johnson KA.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Enzyme Study — AZT Selectivity</span></div>
+              </div>
+              <div class="ref-title">A novel mechanism of selectivity against AZT by the human mitochondrial DNA polymerase.</div>
+              <div class="ref-journal"><em>Nucleic Acids Research.</em> 2007;35(20):6973–6983. doi:10.1093/nar/gkm695. PMID: 17940100. PMC2175305. <span class="ref-num">· Ref #158</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Revisits the kinetic 'toxicity index' that tracked clinical toxicity of FDA-approved NRTIs over six orders of magnitude. The authors state a growing literature supporting that zidovudine toxicity may arise at a site other than the mitochondrial DNA polymerase, and that clinical and enzymatic data suggest zidovudine does not significantly inhibit human mtDNA replication through pol gamma. A kinetic argument from purified enzyme; it does not by itself identify the alternative site.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2175305" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-wendelsdorf2009" data-evtype="computational" data-search="wendelsdorf polymerase gamma hypothesis mitochondrial dna replication termination probability zidovudine simulation plos computational biology 2009">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Wendelsdorf K, et al. (author list not verified)</div>
+                <div class="ref-tags"><span class="ev-badge computational">Computational Model — Pol γ Termination</span></div>
+              </div>
+              <div class="ref-title">Simulation of mitochondrial DNA polymerase interaction with nucleoside analogs (PLoS Computational Biology 2009;5(1):e1000261; title not verified).</div>
+              <div class="ref-journal"><em>PLoS Computational Biology.</em> 2009;5(1):e1000261. doi:10.1371/journal.pcbi.1000261. PMID: 19132079. PMC2603287. <span class="ref-num">· Ref #159</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> A detailed simulation of pol gamma using enzyme kinetics, the human mtDNA sequence and mitochondrial dNTP concentrations. For zidovudine the model gave a very low mtDNA replication termination probability, in contrast to its reported mitochondrial toxicity in vitro and clinically; some other drugs did show interaction. A model result that challenges the pol gamma hypothesis for zidovudine specifically; it depends on the input kinetics and concentrations. The first-author name comes from an earlier search snippet and the exact title was not captured.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2603287" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-mckee2004" data-evtype="experimental" data-search="mckee phosphorylation thymidine azt heart mitochondria novel mechanism azt cardiotoxicity tk2 thymidine kinase 2 tmp zidovudine monophosphate 2004">
+              <div class="ref-entry-top">
+                <div class="ref-authors">McKee EE, et al. (full author list not verified)</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Isolated Rat Heart Mitochondria</span></div>
+              </div>
+              <div class="ref-title">Phosphorylation of thymidine and AZT in heart mitochondria: elucidation of a novel mechanism of AZT cardiotoxicity.</div>
+              <div class="ref-journal"><em>Cardiovascular Toxicology.</em> 2004;4(2):155–167. doi:10.1385/CT:4:2:155. PMID: 15371631. PMC1472705. <span class="ref-num">· Ref #160</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Isolated normal adult rat heart mitochondria (1 µM labeled zidovudine tracer, 2 h): zidovudine was phosphorylated only to the monophosphate, with no diphosphate or triphosphate detected, while thymidine went to TMP, TDP and TTP. Zidovudine inhibited thymidine phosphorylation (IC50 7.0 ± 0.9 µM); the monophosphate stayed in the matrix, with a maximum near 40 pmol/mg after 2 h. Zidovudine triphosphate inhibited mitochondrial protein synthesis only at an IC50 of 0.72 mM. The authors conclude pol gamma inhibition by the triphosphate is unlikely to explain toxicity in this tissue and propose limitation of TTP supply instead. Limits stated: normal adult rat heart, no long-term treatment, tissue differences.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1472705" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-susanresiga2007" data-evtype="experimental" data-search="susan-resiga bentley lynx laclair mckee zidovudine inhibits thymidine phosphorylation isolated perfused rat heart ttp 2007">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Susan-Resiga D, Bentley AT, Lynx MD, LaClair DD, McKee EE.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Perfused Rat Heart</span></div>
+              </div>
+              <div class="ref-title">Zidovudine inhibits thymidine phosphorylation in the isolated perfused rat heart.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 2007;51(4):1142–1149. doi:10.1128/AAC.01227-06. PMID: 17220403. PMC1855461. <span class="ref-num">· Ref #161</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Extends the isolated-mitochondria result to the perfused rat heart. The abstract states the data support the hypothesis that zidovudine cardiotoxicity may be caused by a limiting TTP pool that lowers mtDNA replication. Whole-organ ex vivo, short exposure; the abstract does not test mtDNA depletion after long treatment.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1855461" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lewis2006" data-evtype="experimental" data-search="lewis kohler hosseini haase copeland bienstock ludaway mcnaught russ stuart santoianni antiretroviral nucleosides deoxynucleotide carrier mitochondrial dna pol gamma hypothesis zidovudine transgenic mouse 2006">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lewis W, Kohler JJ, Hosseini SH, Haase CP, Copeland WC, Bienstock RJ, Ludaway T, McNaught J, Russ R, Stuart T, Santoianni R.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Animal Study — Transgenic Mouse Heart</span></div>
+              </div>
+              <div class="ref-title">Antiretroviral nucleosides, deoxynucleotide carrier and mitochondrial DNA: evidence supporting the DNA pol gamma hypothesis.</div>
+              <div class="ref-journal"><em>AIDS.</em> 2006;20(5):675–684. doi:10.1097/01.aids.0000216367.23325.58. PMID: 16514297. PMC1779943. <span class="ref-num">· Ref #162</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Transgenic mice overexpressing the deoxynucleotide carrier (DNC TG) and wild type were dosed by gavage with zidovudine, 0.22 mg/day for 35 days. In the TG animals left ventricular mass rose (1.34 ± 0.08 versus 0.97 ± 0.04 in vehicle), heart mtDNA/nDNA fell by up to 42.9% versus untreated wild type, complex I abundance fell, and cristae were lost; wild type showed no significant LV mass change. Molecular modeling indicates the azido group clashes with K947 and Y951 of the pol gamma active site. The authors read this as supporting pol gamma; the paper also proposes zidovudine may lower dTTP pools via TK2, and some data are 'not shown'. Group sizes were small (roughly 4–9) and the animal is a modified genotype, so drug-specific and genotype effects are not separable here. The title is given as recalled and should be verified against the journal page.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1779943" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-lynx2009" data-evtype="experimental" data-search="lynx laclair mckee zidovudine stavudine mitochondrial dna differentiating 3t3-f442a deoxynucleotide pools 2009 adipocyte">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Lynx MD, LaClair DD, McKee EE.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — 3T3-F442a Preadipocytes</span></div>
+              </div>
+              <div class="ref-title">Effects of zidovudine and stavudine on mitochondrial DNA of differentiating 3T3-F442a cells are not associated with imbalanced deoxynucleotide pools.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 2009;53(3):1252–1255. doi:10.1128/AAC.01115-08. <span class="ref-num">· Ref #163</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mouse preadipocytes were differentiated for 12 days with 1 and 10 µM zidovudine, then mtDNA and dNTP pools were measured. The abstract concludes zidovudine toxicity may not be related to deoxynucleotide pool alterations, a result that cuts against the TTP-limitation idea proposed by the same group; zidovudine did not cause a consistent change in dNTP pools. A single mouse cell line. PMID was not confirmed.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1128/AAC.01115-08" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-sun2014" data-evtype="experimental" data-search="sun eriksson wang zidovudine induces downregulation mitochondrial deoxynucleoside kinases tk2 dgk u2os uridine ros 2014">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Sun R, Eriksson S, Wang L.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Human U2OS Cells</span></div>
+              </div>
+              <div class="ref-title">Zidovudine induces downregulation of mitochondrial deoxynucleoside kinases: implications for mitochondrial toxicity of antiviral nucleoside analogs.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 2014;58(11) (online 2 September 2014). doi:10.1128/AAC.03613-14. PMID: 25182642. PMC4249380. <span class="ref-num">· Ref #164</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> In U2OS cells, mostly 20 µM zidovudine for 3 days lowered mitochondrial TK2 and dGK (in isolated mitochondria by about 30% and 60%) while cytosolic TK1 and dCK were unchanged; ROS rose, and oxidants themselves lowered TK2 and dGK, an effect blocked by MG132 in mitoplasts. Uridine 20 µM given together with zidovudine restored the kinases and lowered ROS and carbonylation. That is co-treatment protection, not recovery after withdrawal; no withdrawal experiment was done. mtDNA and nucleotide pools were not measured directly. The authors note 20 µM is high compared with clinical exposure; one cell line, short exposure.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4249380" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-delaasuncion1998" data-evtype="experimental" data-search="de la asuncion del olmo sastre millan pellin pallardo vina azt oxidative damage muscle mitochondria antioxidant vitamins 8-oxo-dg 1998 jci">
+              <div class="ref-entry-top">
+                <div class="ref-authors">de la Asunción JG, del Olmo ML, Sastre J, Millán A, Pellín A, Pallardó FV, Viña J.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Oxidative Damage (Mouse, Human Urine)</span></div>
+              </div>
+              <div class="ref-title">AZT treatment induces molecular and ultrastructural oxidative damage to muscle mitochondria. Prevention by antioxidant vitamins.</div>
+              <div class="ref-journal"><em>Journal of Clinical Investigation.</em> 1998;102(1):4–9. doi:10.1172/JCI1418. PMID: 9649550. PMC509058. <span class="ref-num">· Ref #165</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Asymptomatic HIV-infected patients on zidovudine excreted more 8-oxo-dG (355 ± 100 pmol/kg/day) than untreated controls; in mice zidovudine raised 8-oxo-dG in muscle mtDNA, increased mitochondrial lipid peroxidation and oxidized glutathione, probably through more peroxide production, and vitamins C and E at supranutritional doses protected. An oxidative mechanism that is not the same as mtDNA depletion; protection by antioxidants was concurrent, not post-withdrawal. The control value of the urinary measurement was not extracted.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC509058" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-benbrik1997" data-evtype="experimental" data-search="benbrik chariot bonavaud ammi-said frisdal rey gherardi barlovatz-meimon cellular mitochondrial toxicity zidovudine didanosine zalcitabine cultured human muscle cells 1997">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Benbrik E, Chariot P, Bonavaud S, Ammi-Said M, Frisdal E, Rey C, Gherardi R, Barlovatz-Meimon G.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Cultured Human Muscle Cells</span></div>
+              </div>
+              <div class="ref-title">Cellular and mitochondrial toxicity of zidovudine (AZT), didanosine (ddI) and zalcitabine (ddC) on cultured human muscle cells.</div>
+              <div class="ref-journal"><em>Journal of the Neurological Sciences.</em> 1997;149(1):19–25. <span class="ref-num">· Ref #166</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> All three nucleosides were cytotoxic to cultured human muscle cells and induced mitochondrial functional alterations, 'possibly due to mechanisms other than the sole mtDNA depletion'. Because a toxic myopathy is seen clinically with zidovudine but not with didanosine or zalcitabine, the results give only a partial explanation. Shows drug-specific clinical phenotypes do not track a shared polymerase effect; concentrations and time courses were not extracted.</div>
+              <div class="ref-actions">
+                <a href="https://www.jns-journal.com/article/S0022-510X(97)05376-8/abstract" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-fischl1987" data-evtype="human" data-search="fischl richman grieco efficacy azidothymidine azt aids arc double-blind placebo 1987 nejm survival">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Fischl MA, Richman DD, Grieco MH, et al.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Randomized Trial — Efficacy</span></div>
+              </div>
+              <div class="ref-title">The efficacy of azidothymidine (AZT) in the treatment of patients with AIDS and AIDS-related complex. A double-blind, placebo-controlled trial.</div>
+              <div class="ref-journal"><em>New England Journal of Medicine.</em> 1987;317(4):185–191. PMID: 3299089. <span class="ref-num">· Ref #167</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Double-blind trial in 282 patients (145 AZT, 137 placebo), 250 mg by mouth every four hours; the study stopped early. Nineteen placebo recipients and one AZT recipient died during the study, and opportunistic infections were fewer with AZT. Records the therapeutic benefit that led to approval in 1987, which any account of toxicity has to keep in view. The full author list is abbreviated.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/3299089/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-richman1987" data-evtype="human" data-search="richman fischl grieco gottlieb volberding laskin leedom groopman mildvan hirsch toxicity azidothymidine anemia neutropenia 1987 nejm">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Richman DD, Fischl MA, Grieco MH, Gottlieb MS, Volberding PA, Laskin OL, Leedom JM, Groopman JE, Mildvan D, Hirsch MS.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Randomized Trial — Toxicity</span></div>
+              </div>
+              <div class="ref-title">The toxicity of azidothymidine (AZT) in the treatment of patients with AIDS and AIDS-related complex. A double-blind, placebo-controlled trial.</div>
+              <div class="ref-journal"><em>New England Journal of Medicine.</em> 1987;317(4):192–197. doi:10.1056/NEJM198707233170402. PMID: 3299090. <span class="ref-num">· Ref #168</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> From the same trial: hemoglobin below 7.5 g/dL in 24% of AZT versus 4% of placebo recipients, repeated transfusions in 21% versus 4%, and neutropenia below 500 cells/mm³ in 16% versus 2% (all P<0.001). Patients with low CD4 counts, low B12, anemia or low neutrophils were more affected, and concurrent acetaminophen was associated with more hematologic toxicity. Establishes the earliest recognized toxicity as hematologic at the high doses then used.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/3299090/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-retrovirlabel2024" data-evtype="regulatory" data-search="fda retrovir zidovudine prescribing information boxed warning hematologic toxicity myopathy lactic acidosis hepatomegaly steatosis 2024 label">
+              <div class="ref-entry-top">
+                <div class="ref-authors">U.S. Food and Drug Administration. RETROVIR (zidovudine) prescribing information.</div>
+                <div class="ref-tags"><span class="ev-badge regulatory">Regulatory — FDA-Approved Retrovir Labeling (11/2024)</span></div>
+              </div>
+              <div class="ref-title">RETROVIR (zidovudine) oral solution and injection: prescribing information, November 2024.</div>
+              <div class="ref-journal"><em>FDA-approved labeling (copy hosted by NIAID).</em> Initial U.S. approval 1987. Copy dated November 2024. <span class="ref-num">· Ref #169</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> The boxed warning covers hematologic toxicity (neutropenia and severe anemia), symptomatic myopathy with prolonged use, and lactic acidosis with severe hepatomegaly with steatosis, including fatal cases with nucleoside analogues alone or in combination. Earlier archived labels (2006, 2008) carry the same hematologic and myopathy warnings; the lactic-acidosis wording in their boxed headings was not compared line by line. The DailyMed address given in the brief was not fetched; this copy surfaced in a search. This profile is not guidance to stop zidovudine.</div>
+              <div class="ref-actions">
+                <a href="https://rsc.niaid.nih.gov/sites/default/files/zidovudine-retrovir-pi-dated-november-2024.pdf" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ LABEL (FDA, NOV 2024) <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Regulatory document</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-martin2004" data-evtype="human" data-search="martin smith carr ringland amin emery hoy workman doong freund cooper mitox lipoatrophy switching thymidine analogue abacavir 2004 aids reversibility">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Martin A, Smith DE, Carr A, Ringland C, Amin J, Emery S, Hoy J, Workman C, Doong N, Freund J, Cooper DA; Mitochondrial Toxicity (MITOX) Study Group.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Randomized Trial — Switch and Recovery of Fat (MITOX)</span></div>
+              </div>
+              <div class="ref-title">Reversibility of lipoatrophy in HIV-infected patients 2 years after switching from a thymidine analogue to abacavir: the MITOX Extension Study.</div>
+              <div class="ref-journal"><em>AIDS.</em> 2004;18(7):1029–1036. PMID: 15096806. <span class="ref-num">· Ref #170</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Randomized, open-label switch of a thymidine analogue (stavudine or zidovudine) to abacavir in lipoatrophy, with 111 randomized and 77 with imaging at week 104. Limb fat gain was larger after the switch (mean +1.26 kg) than in patients who stayed on the thymidine analogue (+0.46 kg), P=0.008, per a secondary news summary; the earlier report counted most switchers as stavudine, so zidovudine-specific recovery is not separable. Other body-fat features were not improved, and an earlier report described only about one third of lost limb fat returning. Recovery here is a clinical/imaging, regional measure after a switch to another antiretroviral, not after withdrawal of zidovudine alone; the title is as recalled from the PMID record and should be verified.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/15096806/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-stankov2010" data-evtype="experimental" data-search="stankov lucke das schmidt behrens mitochondrial dna depletion respiratory chain activity primary human subcutaneous adipocytes nrti zidovudine stavudine zalcitabine 2010">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Stankov MV, Lücke T, Das AM, Schmidt RE, Behrens GMN.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Human Subcutaneous Adipocytes</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial DNA depletion and respiratory chain activity in primary human subcutaneous adipocytes treated with nucleoside analogue reverse transcriptase inhibitors.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 2010;54(1):280–287 (online 5 October 2009). doi:10.1128/AAC.00914-09. PMID: 19805555. PMC2798495. <span class="ref-num">· Ref #171</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Primary human preadipocytes and adipocytes were exposed for 8 weeks to zidovudine (6 µM), stavudine (3 µM) and zalcitabine (0.1 µM). The abstract reports mtDNA depletion with stavudine and zalcitabine at therapeutic concentrations and that despite depletion respiratory chain activities, membrane potential and mitochondrial mass were unaffected. The zidovudine-specific outcome was not stated in the part available. Shows mtDNA content and function can dissociate in human adipocytes.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2798495" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-blanche1999" data-evtype="human" data-search="blanche persistent mitochondrial dysfunction perinatal exposure antiretroviral nucleoside analogues children zidovudine lamivudine 1999 lancet">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Blanche S, et al. (co-authors not verified)</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Cohort Study — Perinatal Exposure</span></div>
+              </div>
+              <div class="ref-title">Persistent mitochondrial dysfunction and perinatal exposure to antiretroviral nucleoside analogues.</div>
+              <div class="ref-journal"><em>The Lancet.</em> 1999;354(9184):1084–1089. <span class="ref-num">· Ref #172</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Report from HIV-1-infected women in France: eight of 1,754 exposed children (per a later editorial) had mitochondrial dysfunction by respiratory-chain spectrophotometry and polarography, and the authors support a link with perinatal prophylactic nucleoside analogues and ask that zidovudine monotherapy recommendations be reconsidered. Later large cohorts did not uniformly confirm the frequency, and exposure combined zidovudine with lamivudine in some children, so the findings are not zidovudine-specific. Abstract-level; the rest of the author list was not captured.</div>
+              <div class="ref-actions">
+                <a href="https://scilit.com/publications/a3f843f47cc66540df7c13c054f23d9f" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ RECORD <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-elimadi1997" data-evtype="experimental" data-search="elimadi zidovudine triphosphate mitochondrial permeability transition oxidative phosphorylation rat liver mitochondria 1997 bjp">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Elimadi A, et al. (full author list not verified)</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Study — Isolated Rat Liver Mitochondria</span></div>
+              </div>
+              <div class="ref-title">Differential effects of zidovudine and zidovudine triphosphate on mitochondrial permeability transition and oxidative phosphorylation.</div>
+              <div class="ref-journal"><em>British Journal of Pharmacology.</em> 1997. doi:10.1038/sj.bjp.0701276. <span class="ref-num">· Ref #173</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Isolated rat liver mitochondria. Zidovudine slightly but significantly decreased the respiratory control ratio and ATP synthesis but did not inhibit Ca²⁺-induced permeability transition, whereas zidovudine triphosphate left respiration and ATP synthesis unchanged but strongly inhibited the permeability transition (IC50 3.0 ± 0.9 µM) after preincubation. A direct case of parent drug and triphosphate behaving differently at the organelle. Volume and page numbers were not captured.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1038/sj.bjp.0701276" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-davison1996" data-evtype="human" data-search="davison mitochondrial dna levels brain hiv-positive patients zidovudine therapy 1996 j neurol">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Davison FD, et al. (full author list not verified)</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Autopsy/Biopsy Study — Brain mtDNA</span></div>
+              </div>
+              <div class="ref-title">Mitochondrial DNA levels in the brain of HIV-positive patients after zidovudine therapy.</div>
+              <div class="ref-journal"><em>Journal of Neurology.</em> 1996;243(9):648–651. <span class="ref-num">· Ref #174</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> In eight HIV-positive patients receiving zidovudine, the abstract reports no depletion of brain mtDNA, and concludes zidovudine-related mtDNA depletion is not a contributing factor in HIV encephalopathy. A negative tissue-specific finding in a small group; it does not address other brain endpoints or longer exposures.</div>
+              <div class="ref-actions">
+                <a href="https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/20447475" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ RECORD <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+
+          </div>
+        
           </div>
         </div>
 
         <!-- SECTION IV -->
         <div class="ref-section" id="sec-clinical">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-clinical">
             <div class="ref-section-icon"><i class="fas fa-chart-line"></i></div>
             <div>
               <h3>Section IV — Clinical Pattern / Human Clinical Evidence</h3>
               <p>Epidemiological evidence linking fluoroquinolone exposure to Achilles tendon rupture in a real-world managed care population</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-clinical">
           <div class="ref-entries">
 
             <div class="ref-entry highlight" data-evtype="human" data-search="seeger west fife noel johnson walker achilles tendon rupture fluoroquinolone antibiotics managed care population clinical">
@@ -2391,17 +2883,21 @@
             </div>
 
           </div>
+        
+          </div>
         </div>
 
         <!-- SECTION V -->
         <div class="ref-section" id="sec-topo">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-topo">
             <div class="ref-section-icon"><i class="fas fa-circle-nodes"></i></div>
             <div>
               <h3>Section V — Mechanistic Crosswalk: Topoisomerase Inhibition</h3>
               <p>Literature bridging fluoroquinolone and chemotherapy toxicology through the shared mechanism of topoisomerase poisoning — a crosswalk, not a claim that chemotherapy and fluoroquinolone toxicities are identical</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-topo">
           <div class="ref-entries">
 
             <div class="ref-entry" data-evtype="review" data-search="pommier leo zhang marchand dna topoisomerases poisoning anticancer antibacterial drugs">
@@ -2419,23 +2915,29 @@
             </div>
 
           </div>
+        
+          </div>
         </div>
 
         <!-- SECTION VI -->
         <div class="ref-section" id="sec-broader">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-broader">
             <div class="ref-section-icon"><i class="fas fa-globe"></i></div>
             <div>
               <h3>Section VI — Mitochondrial Vulnerability as Broader DIMD Framework Support</h3>
               <p>An independent line of evidence from an unrelated research group and exposure — not fluoroquinolone-specific evidence — demonstrating that subclinical mitochondrial vulnerability is a real, measurable, clinically relevant risk factor</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-broader">
           <div class="ref-entries">
 
             <div class="ref-entry" data-evtype="primary" data-search="mori yamamoto ishikawa tamashiro suzuki mizuno nakada kawaguchi mitochondrial vulnerability myocarditis covid-19 mrna vaccine 2026 cross-reference other drug class">
               <div class="ref-note">See Ref #23 — Mori et al. (2026), discussed under <strong>Other Drug-Class Mechanistic Evidence</strong> in the 2026 Literature Update.</div>
             </div>
 
+          </div>
+        
           </div>
         </div>
 
@@ -2457,13 +2959,15 @@
 
         <!-- Human Population Evidence -->
         <div class="ref-section lit2026-group" id="sec-lit-human">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-human">
             <div class="ref-section-icon"><i class="fas fa-users"></i></div>
             <div>
               <h3>Human Population Evidence</h3>
               <p>Large-scale, real-world human data — the strongest evidentiary tier in this update</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-human">
 
           <div class="lit2026-card" data-evtype="human" data-search="wicherski peltner becker schussel bruckner schlotmann schroder kern haenisch fluoroquinolone peripheral central nervous system disorders german claims cohort">
             <div class="l26-top">
@@ -2533,17 +3037,21 @@
               <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Postmarketing Signals & Clinical Case Evidence -->
         <div class="ref-section lit2026-group" id="sec-lit-signals">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-signals">
             <div class="ref-section-icon"><i class="fas fa-chart-simple"></i></div>
             <div>
               <h3>Postmarketing Signals &amp; Clinical Case Evidence</h3>
               <p>Pharmacovigilance disproportionality analyses and individual case reports — signals and plausibility, not incidence or causal proof</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-signals">
 
           <div class="lit2026-card" data-evtype="signal" data-search="shamim doughty chau brown baldock au disproportionality fluoroquinolone peripheral neuropathy faers database">
             <div class="l26-top">
@@ -2638,17 +3146,21 @@
               <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Human Cell & Tissue Models -->
         <div class="ref-section lit2026-group" id="sec-lit-cell">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-cell">
             <div class="ref-section-icon"><i class="fas fa-vial"></i></div>
             <div>
               <h3>Human Cell &amp; Tissue Models</h3>
               <p>Mechanistic plausibility at the human-tissue level, across two distinct injury pathways</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-cell">
 
           <div id="ref-liu2026" class="lit2026-card" data-evtype="experimental" data-search="liu jiang bu sun zhao he ciprofloxacin exposure impairs neurogenesis E/I balance human cortical organoids">
             <div class="l26-top">
@@ -2700,17 +3212,21 @@
             <h4>Tendon and Extracellular-Matrix Injury: A Parallel and Potentially Interacting Pathway</h4>
             <p>Fluoroquinolone toxicity is not limited to a single intracellular pathway. Mitochondrial injury remains central to the DIMD framework, but tendon injury may involve additional, parallel mechanisms — disrupted collagen production, ECM organization, and integrin signaling — that interact with, amplify, or occur independently of mitochondrial dysfunction. This is not presented as a separate DIMD subtype.</p>
           </div>
+        
+          </div>
         </div>
 
         <!-- Other Drug-Class Mechanistic Evidence -->
         <div class="ref-section lit2026-group" id="sec-lit-otherdrugs">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-otherdrugs">
             <div class="ref-section-icon"><i class="fas fa-pills"></i></div>
             <div>
               <h3>Other Drug-Class Evidence</h3>
               <p>Non-fluoroquinolone drugs reaching mitochondrial biology through their own distinct pathways — supporting the DIMD framework's broader, cross-drug pattern, not the FQAD-specific mechanism</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-otherdrugs">
 
           <div id="ref-yang2025" class="lit2026-card" data-evtype="experimental" data-search="yang rogers guerra chao pagliarini theusch krauss targeting TOMM40 TOMM22 rescue statin impaired mitochondrial function dynamics mitophagy skeletal myotubes">
             <div class="l26-top">
@@ -2803,17 +3319,21 @@
               <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Mitochondrial Quality-Control Mechanistic Support -->
         <div class="ref-section lit2026-group" id="sec-lit-qc">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-qc">
             <div class="ref-section-icon"><i class="fas fa-recycle"></i></div>
             <div>
               <h3>Mitochondrial Quality-Control Mechanistic Support</h3>
               <p>Independent mechanistic biology, not drug-injury evidence — included because it supports a concept the DIMD framework relies on</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-qc">
 
           <div id="ref-chung2025" class="lit2026-card" data-evtype="experimental" data-search="chung singh sheshadri valdebenito chacko costa besada liang kabir pitceathly szabadkai duchen PI3K AKT MTORC1 mitophagy m.3243A>G mtDNA mutation heteroplasmy">
             <div class="l26-top">
@@ -2837,17 +3357,21 @@
               <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Mechanistic Boundaries & Competing Hypotheses -->
         <div class="ref-section lit2026-group" id="sec-lit-boundary">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-boundary">
             <div class="ref-section-icon"><i class="fas fa-scale-unbalanced"></i></div>
             <div>
               <h3>Mechanistic Boundaries &amp; Competing Hypotheses</h3>
               <p>Where the field's simplest alternative explanations are engaged directly, not omitted</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-boundary">
 
           <div id="ref-friedman2026" class="lit2026-card boundary" data-evtype="computational" data-search="friedman fluoroquinolones complexes metal ions density functional theory computational">
             <div class="l26-top">
@@ -2871,17 +3395,21 @@
               <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Hypotheses, Models & Research Frameworks -->
         <div class="ref-section lit2026-group" id="sec-lit-frameworks">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-frameworks">
             <div class="ref-section-icon"><i class="fas fa-lightbulb"></i></div>
             <div>
               <h3>Hypotheses, Disease Models &amp; Research Frameworks</h3>
               <p>Peer-reviewed theoretical frameworks that generate testable predictions — not clinical validation</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-frameworks">
 
           <div class="lit2026-card featured" data-evtype="hypothesis" data-search="sewell jensen depleted before dose mitochondrial vulnerability threshold hypothesis fluoroquinolone associated multisystem toxicity">
             <div class="l26-top">
@@ -2905,17 +3433,21 @@
               <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access</span>
             </div>
           </div>
+        
+          </div>
         </div>
 
         <!-- Regulatory Guidance & Clinical Resources -->
         <div class="ref-section lit2026-group" id="sec-lit-regulatory">
-          <div class="ref-section-header">
+          <div class="ref-section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="acc-body-sec-lit-regulatory">
             <div class="ref-section-icon"><i class="fas fa-landmark"></i></div>
             <div>
               <h3>Regulatory Guidance &amp; Clinical Resources</h3>
               <p>Official guidance-development initiative — distinct from peer-reviewed primary research, a clinical guideline, or a prevalence study</p>
             </div>
+            <span class="acc-count" aria-label="references in this category"></span><i class="fas fa-chevron-down acc-chev" aria-hidden="true"></i>
           </div>
+          <div class="acc-body" id="acc-body-sec-lit-regulatory">
 
           <div class="lit2026-card" data-evtype="regulatory" data-search="haute autorite de sante has france prise en charge effets indesirables fluoroquinolones note de cadrage national guidance">
             <div class="l26-top">
@@ -2938,6 +3470,8 @@
               <a href="https://www.has-sante.fr/jcms/p_3826266/fr/prise-en-charge-des-effets-indesirables-des-fluoroquinolones-note-de-cadrage" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW OFFICIAL DOCUMENT <i class="fas fa-arrow-up-right-from-square"></i></a>
               <span class="access-badge open"><i class="fas fa-landmark"></i> Official Document</span>
             </div>
+          </div>
+        
           </div>
         </div>
 
@@ -3263,22 +3797,95 @@
   })();
   </script>
 <script>
-  /* Deep links to a reference: if the search/filter has hidden the target, clear the filter first */
+  /* Literature accordion: collapsed by default; works with search/filter, deep links and the category navigation */
   (function(){
-    function reveal(){
-      var id = decodeURIComponent((location.hash||'').slice(1));
-      if (!id) return;
-      var el = document.getElementById(id);
-      if (el && el.closest('[data-filtered-hidden="true"]')) {
-        var c = document.getElementById('refFilterClear');
-        if (c) c.click();
-        setTimeout(function(){ var e = document.getElementById(id); if (e) e.scrollIntoView(); }, 50);
-      }
+    var sections = Array.prototype.slice.call(document.querySelectorAll('#pn-corelit .ref-section, #sec-lit2026 .ref-section'));
+    var CARD = '.ref-entry, .lit2026-card';
+    var searchInput = document.getElementById('refSearchInput');
+    var typeFilter = document.getElementById('refTypeFilter');
+    var clearBtn = document.getElementById('refFilterClear');
+    var saved = null;
+    function head(sec){ return sec.querySelector(':scope > .ref-section-header'); }
+    function setOpen(sec, open){
+      sec.classList.toggle('open', open);
+      var h = head(sec); if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    window.addEventListener('hashchange', reveal);
-    window.addEventListener('load', reveal);
+    function updateCounts(){
+      sections.forEach(function(sec){
+        var all = sec.querySelectorAll(CARD).length;
+        var vis = sec.querySelectorAll(CARD+':not([data-filtered-hidden])').length;
+        var el = sec.querySelector(':scope > .ref-section-header .acc-count');
+        if (!el) return;
+        var f = filtering();
+        el.textContent = f ? (vis + ' of ' + all) : (all + (all === 1 ? ' reference' : ' references'));
+      });
+    }
+    function filtering(){ return !!((searchInput && searchInput.value.trim()) || (typeFilter && typeFilter.value)); }
+    function sync(){
+      if (filtering()) {
+        if (!saved) saved = sections.map(function(s){ return s.classList.contains('open'); });
+        sections.forEach(function(sec){
+          var has = sec.querySelectorAll(CARD+':not([data-filtered-hidden])').length > 0;
+          setOpen(sec, has);
+        });
+      } else if (saved) {
+        sections.forEach(function(sec,i){ setOpen(sec, saved[i]); });
+        saved = null;
+      }
+      updateCounts();
+    }
+    sections.forEach(function(sec){
+      var h = head(sec); if (!h) return;
+      h.addEventListener('click', function(){ setOpen(sec, !sec.classList.contains('open')); if (saved) saved = null; });
+      h.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
+      });
+    });
+    var ex = document.getElementById('accExpandAll'), co = document.getElementById('accCollapseAll');
+    if (ex) ex.addEventListener('click', function(){ saved = null; sections.forEach(function(s){ if (s.style.display !== 'none') setOpen(s, true); }); });
+    if (co) co.addEventListener('click', function(){ saved = null; sections.forEach(function(s){ setOpen(s, false); }); });
+    /* search and filter run on the whole library, so sync runs after the filter script has marked cards */
+    if (searchInput) searchInput.addEventListener('input', sync);
+    if (typeFilter) typeFilter.addEventListener('change', sync);
+    if (clearBtn) clearBtn.addEventListener('click', sync);
+
+    function openFor(el){
+      var sec = el && el.closest ? el.closest('.ref-section') : null;
+      if (sec && sections.indexOf(sec) > -1 && !sec.classList.contains('open')) { setOpen(sec, true); if (saved) saved = null; return true; }
+      return false;
+    }
+    function goTo(id, smooth){
+      var el = document.getElementById(id); if (!el) return;
+      if (el.closest('[data-filtered-hidden="true"]') && clearBtn) { clearBtn.click(); }
+      openFor(el);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        var root = document.documentElement, prev = root.style.scrollBehavior;
+        if (!smooth) root.style.scrollBehavior = 'auto';
+        el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        if (!smooth) root.style.scrollBehavior = prev;
+        if (el.classList.contains('ref-entry') || el.classList.contains('lit2026-card')) {
+          el.classList.remove('acc-flash'); void el.offsetWidth; el.classList.add('acc-flash');
+        }
+      }); });
+    }
+    /* in-page links (category buttons, page navigation, cross-references) */
+    document.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || a.getAttribute('href').length < 2) return;
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      var el = document.getElementById(id);
+      if (!el || !el.closest('.ref-section')) return;
+      e.preventDefault();
+      if (history.pushState) history.pushState(null, '', '#' + id); else location.hash = id;
+      goTo(id, true);
+    });
+    function fromHash(){ var id = decodeURIComponent((location.hash||'').slice(1)); if (id) goTo(id, false); }
+    window.addEventListener('hashchange', fromHash);
+    window.addEventListener('load', function(){ fromHash(); setTimeout(fromHash, 350); });
+    if (document.readyState !== 'loading') { updateCounts(); } else { document.addEventListener('DOMContentLoaded', updateCounts); }
+    updateCounts();
   })();
-</script>
+  </script>
 <script defer src="/_vercel/insights/script.js"></script>
 
 </body>
