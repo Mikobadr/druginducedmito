@@ -164,6 +164,35 @@
     .reg-doc a:hover { color:var(--e1); }
     .reg-doc .rd-note { font-size:0.76rem; color:var(--t3); font-style:italic; line-height:1.5; margin-top:0.5rem; }
 
+
+    /* ══ RESEARCH PORTFOLIO (Phase 3B) ══ */
+    .pf-group { font-family:'DM Serif Display',serif; font-size:1.35rem; color:var(--t1); font-weight:400; margin:2.4rem 0 1rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(42,122,86,0.18); }
+    .pf-links { display:flex; flex-wrap:wrap; gap:0.7rem 0.8rem; align-items:center; margin:0 0 0.4rem; }
+    .pf-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:12px; font-size:0.84rem; color:var(--t1); text-decoration:none; background:rgba(42,122,86,0.10); border:1px solid rgba(61,158,114,0.30); transition:border-color 0.25s, background 0.25s; }
+    .pf-btn:hover { border-color:rgba(61,158,114,0.55); background:rgba(42,122,86,0.18); }
+    .pf-btn i:first-child { color:var(--e2); }
+    .pf-note { font-size:0.76rem; color:var(--t3); }
+    .pf-note .pcf-num { float:none; margin-left:6px; }
+    .pcf-status .pcf-num { margin-left:10px; }
+    .pub-card-featured.pf-wide { grid-column:1 / -1; }
+    .pf-versions { margin-top:1.1rem; border-top:1px solid rgba(42,122,86,0.16); padding-top:0.8rem; }
+    .pf-versions summary { cursor:pointer; font-size:0.82rem; font-weight:600; color:var(--e2-text); list-style:none; display:flex; align-items:center; gap:8px; }
+    .pf-versions summary::-webkit-details-marker { display:none; }
+    .pf-versions summary::before { content:'+'; display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; border:1px solid rgba(61,158,114,0.4); border-radius:50%; font-size:0.8rem; line-height:1; }
+    .pf-versions[open] summary::before { content:'–'; }
+    .pf-versions summary:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
+    .pf-versions ul { list-style:none; margin:0.8rem 0 0; padding:0; display:flex; flex-direction:column; gap:0.7rem; }
+    .pf-versions li { font-size:0.82rem; color:var(--t2); line-height:1.5; }
+    .pf-versions a { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.25); word-break:break-word; }
+    .pf-versions a:hover { color:var(--e1); }
+    .sf-list { gap:1rem !important; }
+    .sf-item { padding-left:0.9rem; border-left:2px solid rgba(61,158,114,0.25); }
+    .sf-meta { display:block; font-size:0.70rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--t3); margin-bottom:0.2rem; }
+    .sf-meta .pcf-num { font-size:0.68rem; }
+    .sf-title { display:block; font-weight:500; color:var(--t1) !important; border-bottom:none !important; }
+    .sf-title:hover { color:var(--e1) !important; }
+    .pf-versions li > .sf-meta { display:inline; text-transform:none; letter-spacing:0; font-weight:400; margin-right:8px; }
+
     /* ══ REFERENCE LIBRARY ══ */
     .ref-library {
       background:
@@ -404,8 +433,8 @@
     @media (min-width:1700px) {
       .page-hero { overflow:visible; }
       .page-toc-wrap {
-        position:absolute; top:5rem; left:calc(50% - 770px);
-        width:300px; max-width:none; margin:0; padding:0; z-index:3;
+        position:absolute; top:5rem; left:calc(50% - 820px);
+        width:250px; max-width:none; margin:0; padding:0; z-index:3;
       }
     }
 
@@ -593,11 +622,11 @@
         <div class="hero-badges">
           <div class="hero-badge">
             <i class="fas fa-flask"></i>
-            <span><strong>2 open-access Zenodo publications</strong> by Johanna Ihli, BSN</span>
+            <span><strong>Research, regulatory filings and presentations</strong> by Johanna Ihli, BSN, openly available on Zenodo</span>
           </div>
           <div class="hero-badge">
             <i class="fas fa-book-open"></i>
-            <span><strong>77 references</strong> spanning foundational biology to 2026 literature</span>
+            <span><strong>101 references</strong> spanning foundational biology to 2026 literature</span>
           </div>
         </div>
       </div>
@@ -669,66 +698,122 @@
     <section class="featured-pubs" id="pn-featured">
       <div class="section-inner">
         <div class="section-label">Published Work — DIMD Initiative</div>
-        <h2 class="section-title">Open-Access Publications &amp; Regulatory Filings</h2>
+        <h2 class="section-title">Research, Publications &amp; Regulatory Filings</h2>
         <div class="section-divider"></div>
-        <p class="body-text" style="margin-bottom:1.8rem;max-width:760px;">These six items are not equivalent publication types — two are DIMD preprints, one is a revised presentation of the first, two are citizen petitions, and one is a researcher identity record rather than a publication. Each is labeled accordingly below.</p>
 
+        <div class="pf-links" id="ref-ihli-orcid">
+          <a class="pf-btn" href="https://zenodo.org/search?q=creators.orcid%3A%220009-0008-1486-7242%22%20OR%20creators.name%3A%22Ihli%2C%20Johanna%22&sort=oldest&f=allversions%3Atrue" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-archive"></i> View Complete Zenodo Research Collection <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
+          <a class="pf-btn" href="https://orcid.org/0009-0008-1486-7242" target="_blank" rel="noopener noreferrer"><i class="fab fa-orcid"></i> Johanna Ihli, BSN — ORCID Researcher Profile <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
+          <span class="pf-note"><span class="pcf-num">Ref #5</span></span>
+        </div>
+
+        <h3 class="pf-group">Scientific Research</h3>
         <div class="pub-featured-grid">
 
-          <!-- #1: Systems-Level Disease Model (original / concept record) -->
-          <div class="pub-card-featured highlight">
-            <div class="pcf-status">Open-Access Preprint · Zenodo <span class="pcf-num">Ref #1</span></div>
+          <!-- Refs #1 and #4: one manuscript, consolidated with version history -->
+          <div class="pub-card-featured highlight" id="ref-ihli2026dimd">
+            <div class="pcf-status">Preprint · Zenodo <span class="pcf-num">Ref #1</span><span id="ref-ihli2026dimd-rev"></span><span class="pcf-num">Ref #4</span></div>
             <h3>A Systems-Level Disease Model of Drug-Induced Mitochondrial Dysfunction (DIMD): Integrating Delayed Multisystem Toxicity Through Modern Mitochondrial Biology and Pharmacovigilance</h3>
-            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Zenodo &nbsp;·&nbsp; Open Access, CC BY 4.0 &nbsp;·&nbsp; Foundational DIMD systems-model publication</div>
-            <p class="pcf-desc">Proposes DIMD as an acquired, exposure-associated, systems-level disease model capable of producing delayed, multisystem, and potentially persistent clinical manifestations, and presents FQAD as a clinically and regulatorily documented prototype subtype. <strong>This is the original publication record of the DIMD conceptual and mechanistic framework.</strong> A revised presentation of this work is listed separately below as Reference #4.</p>
-            <a href="https://doi.org/10.5281/zenodo.20006893" target="_blank" rel="noopener noreferrer" class="pcf-link">
-              <i class="fas fa-arrow-up-right-from-square"></i> Read Full Preprint
-            </a>
-            <div class="pcf-doi">Concept DOI (all versions): 10.5281/zenodo.20006893</div>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Zenodo &nbsp;·&nbsp; Open Access, CC BY 4.0 &nbsp;·&nbsp; Latest revised preprint, May 26, 2026</div>
+            <p class="pcf-desc">Proposes DIMD as an acquired, exposure-associated, systems-level disease model capable of producing delayed, multisystem, and potentially persistent clinical manifestations, and presents FQAD as a clinically and regulatorily documented prototype subtype. <strong>This is the foundational publication of the DIMD conceptual and mechanistic framework.</strong> Following submission to <em>Drug Safety</em> and editorial transfer to the <em>European Journal of Medical Research</em>, the revised manuscript is publicly available on Zenodo.</p>
+            <a href="https://doi.org/10.5281/zenodo.20399689" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read Latest Revised Preprint</a>
+            <div class="pcf-doi">DOI: 10.5281/zenodo.20399689</div>
+            <details class="pf-versions">
+              <summary>Version history</summary>
+              <ul>
+                <li><span class="sf-meta">May 26, 2026 · Revised preprint (latest)</span> <a href="https://doi.org/10.5281/zenodo.20399689" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20399689</a></li>
+                <li><span class="sf-meta">May 3, 2026 · Earlier posting, titled <em>A Systems-Level Framework for Understanding Delayed and Multisystem Drug Effects</em></span> <a href="https://doi.org/10.5281/zenodo.20015205" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20015205</a></li>
+                <li><span class="sf-meta">All versions · Concept record</span> <a href="https://doi.org/10.5281/zenodo.20006893" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20006893</a></li>
+              </ul>
+            </details>
           </div>
 
-          <!-- #2: Mechanisms & Pharmacovigilance -->
-          <div class="pub-card-featured">
+          <!-- Ref #2 -->
+          <div class="pub-card-featured" id="ref-ihli2026mechanisms">
             <div class="pcf-label">Open-Access Publication · Zenodo <span class="pcf-num">Ref #2</span></div>
             <h3>Drug-Induced Mitochondrial Dysfunction: Mechanisms, Persistence, and Challenges for Pharmacovigilance</h3>
-            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Zenodo &nbsp;·&nbsp; Open Access, CC BY 4.0</div>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Zenodo &nbsp;·&nbsp; March 25, 2026 &nbsp;·&nbsp; Open Access, CC BY 4.0</div>
             <p class="pcf-desc">Reviews the mechanistic basis of drug-induced mitochondrial injury, the evidence for persistence beyond drug clearance, and the structural gaps in current pharmacovigilance frameworks that prevent recognition and tracking of delayed mitochondrial adverse effects.</p>
-            <a href="https://doi.org/10.5281/zenodo.19224996" target="_blank" rel="noopener noreferrer" class="pcf-link">
-              <i class="fas fa-arrow-up-right-from-square"></i> Read Full Publication
-            </a>
+            <a href="https://doi.org/10.5281/zenodo.19224996" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read Full Publication</a>
             <div class="pcf-doi">DOI: 10.5281/zenodo.19224996</div>
+            <details class="pf-versions">
+              <summary>Version history</summary>
+              <ul>
+                <li><span class="sf-meta">Same underlying Zenodo record as <a href="#ref-ihli2026case30">Ref #92, the 30-Year Case</a>. This paper is the latest version.</span></li>
+                <li><span class="sf-meta">March 25, 2026 · Latest version, Mechanisms paper</span> <a href="https://doi.org/10.5281/zenodo.19224996" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19224996</a></li>
+                <li><span class="sf-meta">March 25, 2026 · Earlier version, 30-Year Case (second posting)</span> <a href="https://doi.org/10.5281/zenodo.19224634" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19224634</a></li>
+                <li><span class="sf-meta">March 25, 2026 · Earlier version, 30-Year Case (first posting)</span> <a href="https://doi.org/10.5281/zenodo.19224174" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19224174</a></li>
+              </ul>
+            </details>
           </div>
 
-          <!-- Regulatory / secondary records row: #3, #4, #5 -->
-          <div class="pub-card-reg">
-            <div class="reg-doc">
-              <div class="rd-label">Federal Regulatory Filing <span class="pcf-num">Ref #3</span></div>
-              <h4>Citizen Petition Regarding Enhanced Informed Consent for Systemic Fluoroquinolone Antibiotics</h4>
-              <p>Accepted for filing. Docket FDA-2026-P-5116. Open for public comment on regulations.gov. Requests updated informed consent language and improved patient-facing risk communication. CC BY 4.0.</p>
-              <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener noreferrer">Read Petition · DOI: 10.5281/zenodo.20128765 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
-            </div>
-            <div class="reg-doc">
-              <div class="rd-label">Revised Preprint (v3) <span class="pcf-num">Ref #4</span></div>
-              <h4>Systems-Level DIMD Disease Model — Revised Preprint (v3)</h4>
-              <p>Following submission to <em>Drug Safety</em> and editorial transfer to the <em>European Journal of Medical Research</em>, the revised disease-model manuscript is publicly available on Zenodo.</p>
-              <p class="rd-note">This is a second presentation of Reference #1 above — the same underlying systems-model publication, revised to version 3 — and is listed separately for citation traceability rather than as an independent publication.</p>
-              <a href="https://doi.org/10.5281/zenodo.20399689" target="_blank" rel="noopener noreferrer">Read Revised Preprint · DOI: 10.5281/zenodo.20399689 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
-            </div>
-            <div class="reg-doc">
-              <div class="rd-label">Researcher Profile — Not a Publication <span class="pcf-num">Ref #5</span></div>
-              <h4>Johanna Ihli, BSN — ORCID Profile</h4>
-              <p>All published work is associated with a verified ORCID identifier. ORCID provides a persistent digital identifier that distinguishes researchers and connects them to their contributions.</p>
-              <a href="https://orcid.org/0009-0008-1486-7242" target="_blank" rel="noopener noreferrer">ORCID: 0009-0008-1486-7242 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
-            </div>
-            <div class="reg-doc" id="ref-ihli2026gepotidacin">
-              <div class="rd-label">Citizen Petition · Zenodo <span class="pcf-num">Ref #49</span></div>
-              <h4>Citizen Petition — Gepotidacin and Zoliflodacin</h4>
-              <p>Johanna Ihli, BSN &nbsp;·&nbsp; December 17, 2026</p>
-              <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener noreferrer">Read Petition · DOI: 10.5281/zenodo.25345292 <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7rem;margin-left:3px;"></i></a>
-            </div>
+          <!-- Ref #92: earlier 30-year case record -->
+          <div class="pub-card-featured" id="ref-ihli2026case30">
+            <div class="pcf-label">Earlier Case Record · Zenodo <span class="pcf-num">Ref #92</span></div>
+            <h3>Drug-Induced Mitochondrial Disease Following Fluoroquinolone Exposure: A 30-Year Case</h3>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Zenodo &nbsp;·&nbsp; March 25, 2026 &nbsp;·&nbsp; Open Access, CC BY 4.0</div>
+            <p class="pcf-desc">A longitudinal clinical case showing delayed onset and progressive multisystem involvement after fluoroquinolone exposure, and the difficulty of recognizing such presentations within organ-based medical frameworks. This is an earlier version of the same underlying Zenodo record as the Mechanisms paper (<a href="#ref-ihli2026mechanisms">Ref #2</a>, the latest version); it remains available under its own version DOIs.</p>
+            <a href="https://doi.org/10.5281/zenodo.19224634" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read the Case Record</a>
+            <div class="pcf-doi">DOI: 10.5281/zenodo.19224634</div>
+            <details class="pf-versions">
+              <summary>Version links</summary>
+              <ul>
+                <li><span class="sf-meta">March 25, 2026 · Second posting</span> <a href="https://doi.org/10.5281/zenodo.19224634" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19224634</a></li>
+                <li><span class="sf-meta">March 25, 2026 · First posting</span> <a href="https://doi.org/10.5281/zenodo.19224174" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19224174</a></li>
+              </ul>
+            </details>
           </div>
-
         </div>
+
+        <h3 class="pf-group">Regulatory &amp; Diagnostic Initiatives</h3>
+        <div class="pub-featured-grid">
+
+          <!-- Ref #3 + supplemental filings -->
+          <div class="pub-card-featured highlight pf-wide" id="ref-ihli2026petition">
+            <div class="pcf-label">Federal Regulatory Filing · Zenodo <span class="pcf-num">Ref #3</span></div>
+            <h3>FDA Citizen Petition Regarding Enhanced Informed Consent for Systemic Fluoroquinolone Antibiotics</h3>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; Docket FDA-2026-P-5116 &nbsp;·&nbsp; May 11, 2026 &nbsp;·&nbsp; CC BY 4.0</div>
+            <p class="pcf-desc">Accepted for filing. Open for public comment on regulations.gov. Requests updated informed consent language and improved patient-facing risk communication.</p>
+            <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read Petition</a>
+            <div class="pcf-doi">DOI: 10.5281/zenodo.20128765</div>
+            <details class="pf-versions pf-supp" id="ref-ihli2026supplements">
+              <summary>Supporting Supplemental Filings</summary>
+              <ul class="sf-list"><li class="sf-item" id="ref-ihli2026petitionpublic"><div class="sf-meta">April 29, 2026 <span class="pcf-num">Ref #93</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.19895781" target="_blank" rel="noopener noreferrer">Fluoroquinolone Citizen Petition (FDA) and Supporting Patient Supplement (Public Copy)</a><div class="pcf-doi">DOI: 10.5281/zenodo.19895781</div></li><li class="sf-item" id="ref-ihli2026supp-forecasts"><div class="sf-meta">May 27, 2026 <span class="pcf-num">Ref #94</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.21909813" target="_blank" rel="noopener noreferrer">Supplemental Comment Supporting Citizen Petition: Commercial Growth Forecasts for Fluoroquinolones Conflict with FDA Risk-Minimization Messaging and Demonstrate the Need for Clinician Education and Prescribing Oversight (FDA-2026-P-5116)</a><div class="pcf-doi">DOI: 10.5281/zenodo.21909813</div></li><li class="sf-item" id="ref-ihli2026supp-postdx"><div class="sf-meta">June 4, 2026 <span class="pcf-num">Ref #95</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.21909939" target="_blank" rel="noopener noreferrer">The Post-Diagnosis Infrastructure Gap in Fluoroquinolone-Associated Disability (FQAD)</a><div class="pcf-doi">DOI: 10.5281/zenodo.21909939</div></li><li class="sf-item" id="ref-ihli2026supp-temporal"><div class="sf-meta">June 22, 2026 <span class="pcf-num">Ref #96</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.21910010" target="_blank" rel="noopener noreferrer">The Temporal Disconnect: How Advance Fluoroquinolone Provision Bypasses the Clinical Safeguards Assumed by FDA Labeling (FDA-2026-P-5116)</a><div class="pcf-doi">DOI: 10.5281/zenodo.21910010</div></li><li class="sf-item" id="ref-ihli2026supp-military"><div class="sf-meta">July 8, 2026 <span class="pcf-num">Ref #97</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.21910053" target="_blank" rel="noopener noreferrer">Federally Prescribed and Prophylactic Fluoroquinolone Exposure in Military and Veteran Populations: A Known, Trackable Cohort the Federal Government Is Not Following (FDA-2026-P-5116)</a><div class="pcf-doi">DOI: 10.5281/zenodo.21910053</div></li><li class="sf-item" id="ref-ihli2026supp-riskcomm"><div class="sf-meta">August 12, 2026 <span class="pcf-num">Ref #98</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.21910199" target="_blank" rel="noopener noreferrer">New Comparative Evidence on Fluoroquinolone Risk-Communication Effectiveness: Persistent Exposure, Clinician Education, and Longitudinal Research (FDA-2026-P-5116)</a><div class="pcf-doi">DOI: 10.5281/zenodo.21910199</div></li><li class="sf-item" id="ref-ihli2026supp-final"><div class="sf-meta">October 31, 2026 · Final supplement <span class="pcf-num">Ref #99</span></div><a class="sf-title" href="https://doi.org/10.5281/zenodo.23850192" target="_blank" rel="noopener noreferrer">The Unfinished Work of Fluoroquinolone Safety: Mitochondrial Dysfunction, Meaningful Risk Communication, and the Patients Who Remain Uncounted</a><div class="pcf-doi">DOI: 10.5281/zenodo.23850192</div></li></ul>
+            </details>
+          </div>
+
+          <!-- Ref #100 -->
+          <div class="pub-card-featured" id="ref-ihli2026icd">
+            <div class="pcf-label">Diagnostic Code Proposal · Zenodo <span class="pcf-num">Ref #100</span></div>
+            <h3>Proposal for a Dedicated ICD-10-CM Diagnostic Code for Fluoroquinolone-Associated Disability (FQAD)</h3>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; November 10, 2026</div>
+            <p class="pcf-desc">Proposes a dedicated ICD-10-CM diagnosis code so that patients with fluoroquinolone-associated disability can be identified, tracked and counted in health records.</p>
+            <a href="https://doi.org/10.5281/zenodo.24121171" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read Proposal</a>
+            <div class="pcf-doi">DOI: 10.5281/zenodo.24121171</div>
+          </div>
+
+          <!-- Ref #49 -->
+          <div class="pub-card-featured" id="ref-ihli2026gepotidacin">
+            <div class="pcf-label">Citizen Petition · Zenodo <span class="pcf-num">Ref #49</span></div>
+            <h3>Citizen Petition — Gepotidacin (Blujepa) and Zoliflodacin (Nuzolvence)</h3>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; December 17, 2026</div>
+            <p class="pcf-desc">A citizen petition concerning the newly approved antibacterials gepotidacin (Blujepa) and zoliflodacin (Nuzolvence).</p>
+            <a href="https://doi.org/10.5281/zenodo.25345292" target="_blank" rel="noopener noreferrer" class="pcf-link"><i class="fas fa-arrow-up-right-from-square"></i> Read Petition</a>
+            <div class="pcf-doi">DOI: 10.5281/zenodo.25345292</div>
+          </div>
+        </div>
+
+        <h3 class="pf-group">Conference Presentations</h3>
+        <div class="pub-featured-grid">
+          <div class="pub-card-featured pf-wide" id="ref-ihli2026bmjposter">
+            <div class="pcf-label">Conference Poster · BMJ Future Health Europe 2026 <span class="pcf-num">Ref #101</span></div>
+            <h3>Patients with Persistent Fluoroquinolone-Associated Disability Are Missed, Untracked and Uncounted</h3>
+            <div class="pcf-meta">Johanna Ihli, BSN &nbsp;·&nbsp; ePoster &nbsp;·&nbsp; BMJ Future Health Europe 2026</div>
+            <p class="pcf-desc">ePoster presented with the BMJ Problem Clinic on persistent FQAD. A related journal abstract is not listed here as published.</p>
+            <a href="bmj-2026.html#poster" class="pcf-link"><i class="fas fa-image"></i> View the Poster on the BMJ 2026 Page</a>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -741,7 +826,7 @@
 
         <div class="org-note">
           <i class="fas fa-circle-info"></i>
-          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–77).</p>
+          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–101).</p>
         </div>
 
 
@@ -1288,7 +1373,7 @@
               </div>
               <div class="ref-title">Chemical proteomics reveals human off-targets of fluoroquinolone-induced mitochondrial toxicity.</div>
               <div class="ref-journal"><em>Angewandte Chemie International Edition.</em> 2025;64(18):e202421424. doi:10.1002/anie.202421424. PMID: 39964703 <span class="ref-num">· Ref #19</span></div>
-              <div class="ref-note">One of the KEY modern mechanistic anchors of the DIMD/FQAD evidence base — human chemical-proteomics work confirming AIFM1 and IDH2 as validated direct off-targets of fluoroquinolone binding, with downstream mitochondrial effects. Its importance lies specifically in this human off-target identification; the paper is not overstated beyond what it demonstrates.</div>
+              <div class="ref-note">One of the KEY modern mechanistic anchors of the DIMD/FQAD evidence base — human chemical-proteomics work confirming AIFM1 and IDH2 as validated direct off-targets of fluoroquinolone binding, with downstream mitochondrial effects. Its importance lies specifically in this human off-target identification; the paper is not overstated beyond what it demonstrates. Drug attribution: levofloxacin was tested as the parent drug in whole-proteome, viability and some enzyme assays, and as chemically modified probes; the AIFM1-knockout, NADPH and IDH2 cell experiments were reported for ciprofloxacin.</div>
               <div class="ref-actions">
                 <a href="https://doi.org/10.1002/anie.202421424" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
@@ -1501,6 +1586,202 @@
               <div class="ref-note"><strong>Relevance:</strong> An early study that found no inhibition of mitochondrial DNA replication, oxidative phosphorylation, protein synthesis or mitochondrial transmembrane potential by ciprofloxacin at clinical concentrations, and no difference in supercoiled DNA forms; tetracyclines and chloramphenicol did inhibit mitochondrial protein synthesis at clinically achievable concentrations. Included as contrasting evidence: it conflicts with later findings at higher concentrations and longer exposures, and the abstract does not give the models or concentrations used.</div>
               <div class="ref-actions">
                 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC171543" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-song2016" data-evtype="experimental" data-search="song wu ge wang zhou sheng jiang levofloxacin lung cancer mitochondrial dysfunction oxidative damage complex i iii respiration atp ros 2016">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Song M, Wu H, Wu S, Ge T, Wang G, Zhou Y, Sheng S, Jiang J.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Lung Cancer Cells and Xenograft</span></div>
+              </div>
+              <div class="ref-title">Antibiotic drug levofloxacin inhibits proliferation and induces apoptosis of lung cancer cells through inducing mitochondrial dysfunction and oxidative damage.</div>
+              <div class="ref-journal"><em>Biomedicine &amp; Pharmacotherapy.</em> 2016;84:1137–1143. doi:10.1016/j.biopha.2016.10.034. PMID: 27780143. <span class="ref-num">· Ref #78</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific. In a panel of lung cancer cell lines and a xenograft model, levofloxacin was reported to inhibit electron-transport-chain complexes I and III, lower respiration and ATP, and raise ROS, mitochondrial superoxide and hydrogen peroxide in vitro and oxidative-stress markers in vivo; N-acetylcysteine and vitamin C prevented its inhibitory effects. A cancer-cell finding: concentrations, cell-line names and any normal-cell comparison were not available in the abstract-level source reviewed.</div>
+              <div class="ref-actions">
+                <a href="https://doi.org/10.1016/j.biopha.2016.10.034" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-yu2016" data-evtype="experimental" data-search="yu li zhang levofloxacin mitochondrial biogenesis inhibitor breast cancer respiration membrane potential atp acetyl-l-carnitine pi3k akt mtor 2016">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Yu M, Li R, Zhang J.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Breast Cancer Cells and Xenografts</span></div>
+              </div>
+              <div class="ref-title">Repositioning of antibiotic levofloxacin as a mitochondrial biogenesis inhibitor to target breast cancer.</div>
+              <div class="ref-journal"><em>Biochemical and Biophysical Research Communications.</em> 2016;471(4):639–645. doi:10.1016/j.bbrc.2016.02.072. PMID: 26902121. <span class="ref-num">· Ref #79</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific. Levofloxacin inhibited proliferation and induced apoptosis in a panel of breast cancer cell lines while sparing normal breast cells, lowering respiration, membrane potential and ATP; acetyl-L-carnitine reversed the effects, and the authors link the differential sensitivity to higher mitochondrial biogenesis in the cancer cells. Deactivation of PI3K/Akt/mTOR and MAPK/ERK was reported. A cancer-cell model; concentrations were not available in the abstract-level source reviewed.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/26902121/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-rebollo2018" data-evtype="experimental" data-search="rebollo-ramirez krokowski lobato-marquez thomson pennisi mostowy larrouy-maumus intact cell lipidomics cardiolipin phosphatidylinositol kanamycin levofloxacin ethambutol hela macrophages respiratory capacity 2018">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Rebollo-Ramirez S, Krokowski S, Lobato-Márquez D, Thomson M, Pennisi I, Mostowy S, Larrouy-Maumus G.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — HeLa Cells and Macrophages</span></div>
+              </div>
+              <div class="ref-title">Intact cell lipidomics reveal changes to the ratio of cardiolipins to phosphatidylinositols in response to kanamycin in HeLa and primary cells.</div>
+              <div class="ref-journal"><em>Chemical Research in Toxicology.</em> 2018;31(8):688–696. doi:10.1021/acs.chemrestox.8b00038. PMCID: PMC6103485. <span class="ref-num">· Ref #80</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin, ethambutol and kanamycin were tested at one-fifth, one and five times Cmax for 24 hours (levofloxacin 2.2, 11 and 55 µg/mL). Maximal respiratory capacity fell with levofloxacin in HeLa cells in a dose-dependent way and in mouse bone-marrow-derived macrophages at Cmax; the cardiolipin-to-phosphatidylinositol ratio fell with levofloxacin only at five times Cmax. Viability was unchanged and no recovery period was reported. The authors conclude the lipid ratio does not directly track respiration; the antibiotics differ and results are not interchangeable.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6103485" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-hardgrave2025" data-evtype="experimental" data-search="hardgrave dooley maminimini faniyi christodoulidou alshammari march d'elia worthington fluoroquinolones mitochondrial hyperpolarization inos macrophage levofloxacin ciprofloxacin phagocytosis 2025">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Hardgrave AW, Dooley M, Maminimini I, Faniyi A, Christodoulidou A, Alshammari Y, March HJ, D'Elia RV, Worthington JJ.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Mouse Macrophages In Vivo and In Vitro</span></div>
+              </div>
+              <div class="ref-title">Fluoroquinolones directly drive mitochondrial hyperpolarization and modulate iNOS expression in monocyte-derived macrophage populations.</div>
+              <div class="ref-journal"><em>Discovery Immunology.</em> 2025;4(1):kyaf018. doi:10.1093/discim/kyaf018. PMID: 41503141. <span class="ref-num">· Ref #81</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Mice received 100 mg/kg levofloxacin or ciprofloxacin twice daily for 14 days; levofloxacin and ciprofloxacin raised iNOS in short-lived lung interstitial macrophages but not alveolar macrophages, with the opposite direction in a colonic subset. In bone-marrow-derived macrophages, 30 µM levofloxacin raised iNOS and phagocytosis only when present during development, not in mature cells, and both fluoroquinolones increased non-oxidative mitochondria after IFNγ. Respiration and ROS were not directly measured; no cytotoxicity by LDH; washout not addressed.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12770987" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-wang2014" data-evtype="experimental" data-search="wang wu tan fei deng cao chen magdalou levofloxacin rabbit meniscus cells apoptosis mmp timp caspase-3 inos 2014">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Wang L, Wu Y, Tan Y, Fei X, Deng Y, Cao H, Chen B, Wang H, Magdalou J, Chen L.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Rabbit Meniscus Cells</span></div>
+              </div>
+              <div class="ref-title">Cytotoxic effects of the quinolone levofloxacin on rabbit meniscus cells.</div>
+              <div class="ref-journal"><em>Journal of Applied Toxicology.</em> 2014;34(8):870–877. doi:10.1002/jat.2903. <span class="ref-num">· Ref #82</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific. Rabbit meniscus cells exposed to 0–224 µM for 24 or 48 hours showed reduced viability from 28 µM at 48 hours, increased apoptosis and active caspase-3, lower Bcl-2, higher MMP-1, MMP-3 and MMP-13, lower TIMP-3 and Col1a1, and increased iNOS mRNA. Recovery was not described in the abstract-level source reviewed.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/23813946/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-bai2014" data-evtype="experimental" data-search="bai chen yang zhang wang ding levofloxacin rat annulus fibrosus cells apoptosis caspase-3 mmp-3 intervertebral disc 2014">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Bai ZL, Chen Q, Yang SD, Zhang F, Wang HY, Yang DL, Ding WY.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Rat Annulus Fibrosus Cells</span></div>
+              </div>
+              <div class="ref-title">Toxic effects of levofloxacin on rat annulus fibrosus cells: an in-vitro study.</div>
+              <div class="ref-journal"><em>Medical Science Monitor.</em> 2014;20:2205–2212. doi:10.12659/MSM.892610. PMID: 25380657. <span class="ref-num">· Ref #83</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific. Primary rat annulus fibrosus cells exposed to 10–90 µg/mL for 24–48 hours showed lower viability (about 83% of control at 80 µg/mL, 48 h), more early apoptosis, and higher caspase-3 and MMP-3 protein and mRNA. TIMP and collagen were not measured; recovery was not tested.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4237079" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-arif2025" data-evtype="experimental" data-search="arif yu yin deng levofloxacin bone marrow mesenchymal stem cells cytotoxicity apoptosis mmp-3 mmp-13 timp-1 regenerative 2025">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Arif AR, Yu J, Yin Q, Deng Y.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Rat Bone-Marrow Mesenchymal Stem Cells</span></div>
+              </div>
+              <div class="ref-title">An in vitro investigation of levofloxacin-induced cytotoxicity in rat bone marrow mesenchymal stem cells.</div>
+              <div class="ref-journal"><em>Cureus.</em> 2025;17(1):e77802. doi:10.7759/cureus.77802. <span class="ref-num">· Ref #84</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific. Rat BMSCs exposed to 0–224 µM showed concentration-dependent lower viability (about 81% of control at 224 µM, 48 h), more apoptosis and caspase-3, higher MMP-3 and MMP-13 mRNA and lower TIMP-1; Col1A1 and TIMP-3 mRNA were unchanged. mRNA only for matrix genes; no recovery phase. The authors suggest relevance to fracture healing, which is an inference, not a finding.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11846132/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-akahane1993" data-evtype="experimental" data-search="akahane kato takayama levofloxacin ciprofloxacin convulsions mice gaba glutamate baclofen biphenylacetic acid 1993">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Akahane K, Kato M, Takayama S.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Mouse Convulsion Model</span></div>
+              </div>
+              <div class="ref-title">Involvement of inhibitory and excitatory neurotransmitters in levofloxacin- and ciprofloxacin-induced convulsions in mice.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1993;37(9):1764–1770. doi:10.1128/aac.37.9.1764. PMID: 7902066. <span class="ref-num">· Ref #85</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Intrathecal levofloxacin and ciprofloxacin both caused convulsions in mice; the authors conclude levofloxacin has fewer brain effects than ciprofloxacin and that the convulsions, including those enhanced by the NSAID metabolite 4-biphenylacetic acid, are mediated largely through glutamate and GABA(B) rather than GABA(A) receptors. Convulsion thresholds were not available in the abstract-level source reviewed.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC188067" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-akahane1994" data-evtype="experimental" data-search="akahane levofloxacin ofloxacin optical isomer epileptogenic gaba receptor binding muscimol biphenylacetic acid norfloxacin 1994">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Akahane K, et al.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — GABA-Receptor Binding and Mouse Convulsions</span></div>
+              </div>
+              <div class="ref-title">Levofloxacin, an optical isomer of ofloxacin, has attenuated epileptogenic activity in mice and inhibitory potency in GABA receptor-binding.</div>
+              <div class="ref-journal"><em>Chemotherapy.</em> 1994;40(6):412–417. <span class="ref-num">· Ref #86</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Compares ofloxacin and its optical isomers with norfloxacin. Ofloxacin and its isomers did not reduce muscimol binding by themselves and only slightly in combination with 4-biphenylacetic acid at 10⁻⁴ M; the title reports attenuated epileptogenic and binding effects for levofloxacin relative to ofloxacin. Full author list and DOI to be confirmed against the journal record.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Levofloxacin+optical+isomer+ofloxacin+attenuated+epileptogenic+activity+GABA+receptor-binding" target="_blank" rel="noopener noreferrer" class="ref-action-link">FIND ON PUBMED <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge"><i class="fas fa-file-lines"></i> Abstract</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-chien1998" data-evtype="human" data-search="chien wong fowler callery-damico williams nayak chow levofloxacin pharmacokinetics 750 mg 1 g healthy volunteers cmax auc half-life renal clearance 1998">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Chien SC, Wong FA, Fowler CL, Callery-D'Amico SV, Williams RR, Nayak R, Chow AT.</div>
+                <div class="ref-tags"><span class="ev-badge human">Human Pharmacokinetic Study — Healthy Volunteers</span></div>
+              </div>
+              <div class="ref-title">Double-blind evaluation of the safety and pharmacokinetics of multiple oral once-daily 750-milligram and 1-gram doses of levofloxacin in healthy volunteers.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1998;42(4):885–888. doi:10.1128/aac.42.4.885. PMID: 9559801. <span class="ref-num">· Ref #87</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific pharmacokinetics. At steady state, 750 mg gave Cmax 8.60 ± 1.86 µg/mL and AUC0–24 90.7 ± 17.6 µg·h/mL; 1 g gave 11.8 ± 2.52 µg/mL and 118 ± 18.9 µg·h/mL. Half-life about 8.8–8.9 hours; urinary recovery 71–79% of the dose at steady state; accumulation modest. Used for exposure context only; not a mitochondrial study.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC105560" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-vazifeh1999" data-evtype="experimental" data-search="vazifeh bryskier labro levofloxacin uptake human polymorphonuclear neutrophils intracellular accumulation 1999">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Vazifeh D, Bryskier A, Labro MT.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Human Neutrophils</span></div>
+              </div>
+              <div class="ref-title">Mechanism underlying levofloxacin uptake by human polymorphonuclear neutrophils.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1999;43(2):246–252. doi:10.1128/aac.43.2.246. PMID: 9925513. <span class="ref-num">· Ref #88</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin-specific intracellular accumulation. The cell-to-extracellular concentration ratio was about 4–6 in human neutrophils; uptake rose with extracellular concentration from 2.5 to 200 mg/L without saturation, peaked by 5 minutes, and was judged passive. Used for exposure context; not a mitochondrial study.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC89058" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-une1988" data-evtype="primary" data-search="une fujimoto sato osada dr-3355 optically active ofloxacin s-isomer levofloxacin in vitro activity 1988">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Une T, Fujimoto T, Sato K, Osada Y.</div>
+                <div class="ref-tags"><span class="ev-badge primary">Primary Antibacterial Study — Development of DR-3355</span></div>
+              </div>
+              <div class="ref-title">In vitro activity of DR-3355, an optically active ofloxacin.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1988;32(9):1336–1340. doi:10.1128/aac.32.9.1336. <span class="ref-num">· Ref #89</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Early report on DR-3355, the S-(−) isomer later named levofloxacin: generally about twice as potent as racemic ofloxacin against a range of pathogens, bactericidal, and with the highest activity against staphylococci among the fluoroquinolones compared. Historical development source; not a mammalian-cell study.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC175863" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-fu1992" data-evtype="primary" data-search="fu lafredo foleno isaacson barrett tobia rosenthale levofloxacin l-ofloxacin optically active ofloxacin ciprofloxacin comparison 1992">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Fu KP, Lafredo SC, Foleno B, Isaacson DM, Barrett JF, Tobia AJ, Rosenthale ME.</div>
+                <div class="ref-tags"><span class="ev-badge primary">Primary Antibacterial Study — Levofloxacin versus Ofloxacin and Ciprofloxacin</span></div>
+              </div>
+              <div class="ref-title">In vitro and in vivo antibacterial activities of levofloxacin (l-ofloxacin), an optically active ofloxacin.</div>
+              <div class="ref-journal"><em>Antimicrobial Agents and Chemotherapy.</em> 1992;36(4):860–866. doi:10.1128/AAC.36.4.860. PMID: 1503449. <span class="ref-num">· Ref #90</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Compares levofloxacin with ofloxacin, ciprofloxacin and other agents across 801 organisms: equally or up to fourfold more active than ofloxacin, and with a different spectrum from ciprofloxacin. In mice, levofloxacin reached higher serum and tissue concentrations than ciprofloxacin. Historical development source; not a mammalian-cell mitochondrial study.</div>
+              <div class="ref-actions">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/1503449/" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ ABSTRACT <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
+              </div>
+            </div>
+
+            <div class="ref-entry" id="ref-kaden2023" data-evtype="experimental" data-search="kaden graf rennert li mosig raasch trovafloxacin levofloxacin human liver microphysiological model hepatotoxicity mitochondrial ros 2023">
+              <div class="ref-entry-top">
+                <div class="ref-authors">Kaden T, Graf K, Rennert K, Li R, Mosig AS, Raasch M.</div>
+                <div class="ref-tags"><span class="ev-badge experimental">Primary Experimental Study — Human Microphysiological Liver Model</span></div>
+              </div>
+              <div class="ref-title">Evaluation of drug-induced liver toxicity of trovafloxacin and levofloxacin in a human microphysiological liver model.</div>
+              <div class="ref-journal"><em>Scientific Reports.</em> 2023;13:13338. doi:10.1038/s41598-023-40004-z. <span class="ref-num">· Ref #91</span></div>
+              <div class="ref-note"><strong>Relevance:</strong> Levofloxacin served as the structurally related comparator to trovafloxacin. At 1, 10 and 20 µM daily for 7 days, levofloxacin produced no significant change in viability, LDH or ALT and unchanged mitochondrial ROS, with a marginal decline in mitochondrial signal and some lower hepatocyte marker expression at higher doses. A negative or limited finding under defined conditions; not evidence that levofloxacin cannot injure the liver. Washout not reported.</div>
+              <div class="ref-actions">
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10432496" target="_blank" rel="noopener noreferrer" class="ref-action-link">READ FULL ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
               </div>
             </div>
@@ -2223,7 +2504,7 @@
   </script>
   <script>
   (function(){
-    var SECTIONS = [{"id": "pn-featured", "label": "Featured Publications"}, {"id": "pn-corelit", "label": "Core Literature"}, {"id": "sec-lit-human", "label": "Human Population Evidence"}, {"id": "sec-lit-signals", "label": "Postmarketing Signals & Cases"}, {"id": "sec-lit-cell", "label": "Cell & Tissue Models"}, {"id": "sec-lit-otherdrugs", "label": "Other Drug-Class Evidence"}, {"id": "sec-lit-qc", "label": "Quality-Control Support"}, {"id": "sec-lit-boundary", "label": "Mechanistic Boundaries"}, {"id": "sec-lit-frameworks", "label": "Hypotheses & Frameworks"}, {"id": "sec-lit-regulatory", "label": "Regulatory Guidance & Resources"}];
+    var SECTIONS = [{"id": "pn-featured", "label": "Research & Filings"}, {"id": "pn-corelit", "label": "Core Literature"}, {"id": "sec-lit-human", "label": "Human Population Evidence"}, {"id": "sec-lit-signals", "label": "Postmarketing Signals & Cases"}, {"id": "sec-lit-cell", "label": "Cell & Tissue Models"}, {"id": "sec-lit-otherdrugs", "label": "Other Drug-Class Evidence"}, {"id": "sec-lit-qc", "label": "Quality-Control Support"}, {"id": "sec-lit-boundary", "label": "Mechanistic Boundaries"}, {"id": "sec-lit-frameworks", "label": "Hypotheses & Frameworks"}, {"id": "sec-lit-regulatory", "label": "Regulatory Guidance & Resources"}];
 
     var pageNav = document.getElementById('pageNav');
     var toggle = document.getElementById('pageNavToggle');
