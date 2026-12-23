@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RR7LJXTMPM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RR7LJXTMPM');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A scientific profile of atorvastatin (Lipitor): the intended mevalonate-pathway target, effects across the eight mitochondrial function domains, exposure and lactone formation, additional mechanisms, tissue-specific evidence, recovery and persistence, and unanswered questions.">
+  <title>Atorvastatin | Scientific Profile | DIMD — Drug-Induced Mitochondrial Dysfunction</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-floor:    #071410;
+      --bg-deep:     #0A1C14;
+      --bg-mid:      #0E2318;
+      --bg-lift:     #122B1E;
+      --e1:          #3D9E72;
+      --e1-btn:      #2E8A60;
+      --e2:          #2A7A56;
+      --e2-text:     #7AAF95;
+      --e3:          #1A5C3E;
+      --e3-border:   rgba(30,92,62,0.18);
+      --e3-border-lift: rgba(42,122,86,0.28);
+      --t1:   #D4E8DC;
+      --t2:   #B0CCBF;
+      --t3:   #8AA89A;
+      --card-white: #F4F7F3;
+      --card-text:  #0E2018;
+      --card-mid:   #304A3C;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body {
+      font-family:'DM Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 8%,  rgba(26,92,62,0.13) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 92%, rgba(18,78,48,0.10) 0%, transparent 48%),
+        linear-gradient(168deg, #0C1F16 0%, #091A12 40%, #071410 70%, #0A1A12 100%);
+      background-attachment:fixed;
+      color:var(--t1);
+      min-height:100vh;
+      overflow-x:hidden; word-wrap:break-word;
+    }
+    #mito-canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.32; }
+    #atmosphere { position:fixed; inset:0; pointer-events:none; z-index:1;
+      background:
+        radial-gradient(ellipse at 15% 25%, rgba(42,122,86,0.048) 0%, transparent 44%),
+        radial-gradient(ellipse at 85% 70%, rgba(26,92,62,0.036) 0%, transparent 40%); }
+    #vignette { position:fixed; inset:0; pointer-events:none; z-index:2;
+      box-shadow: inset 0 0 200px rgba(5,12,9,0.72), inset 160px 0 200px rgba(5,12,9,0.52), inset -160px 0 200px rgba(5,12,9,0.52); }
+    nav,main,footer { position:relative; z-index:10; }
+
+    /* ══ NAV ══ */
+    nav { position:sticky; top:0; z-index:1000; background:rgba(8,20,14,0.95); backdrop-filter:blur(22px); border-bottom:1px solid var(--e3-border); }
+    .nav-inner { max-width:1340px; margin:0 auto; padding:0 2.5rem; height:70px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-logo { display:flex; align-items:center; gap:11px; text-decoration:none; }
+    .nav-logo-icon { width:36px; height:36px; background:linear-gradient(135deg,#163C28,#1A5C3E); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+    .nav-logo-text { font-family:'DM Serif Display',serif; font-size:1.5rem; letter-spacing:-0.02em; color:var(--t1); line-height:1; }
+    .nav-logo-sub { font-size:0.62rem; color:var(--e2-text); letter-spacing:0.1em; text-transform:uppercase; font-weight:600; margin-top:2px; }
+    .nav-logo-img { height:58px; width:auto; display:block; }
+    .footer-brand .nav-logo-img { height:64px; }
+    .nav-links { display:flex; gap:2.2rem; list-style:none; align-items:center; }
+    .nav-links a { color:var(--t2); text-decoration:none; font-size:0.93rem; font-weight:500; transition:color 0.25s; position:relative; padding-bottom:2px; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--e2); transform:scaleX(0); transition:transform 0.25s; transform-origin:left; }
+    .nav-links a:hover { color:var(--t1); }
+    .nav-links a:hover::after { transform:scaleX(1); }
+    .nav-links a.active { color:var(--t1); }
+    .nav-links a.active::after { transform:scaleX(1); }
+    .nav-cta { background:linear-gradient(90deg,#163C28,var(--e2)) !important; color:var(--t1) !important; padding:8px 22px; border-radius:9999px; font-weight:600 !important; box-shadow:0 3px 12px rgba(42,122,86,0.20); }
+    .nav-cta::after { display:none !important; }
+
+    /* ══ PAGE HERO ══ */
+    .page-hero {
+      padding: 5rem 2.5rem 3.5rem;
+      position: relative; overflow:hidden;
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(61,158,114,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 80%, rgba(42,122,86,0.05) 0%, transparent 44%);
+    }
+    .page-hero::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:120px;
+      background:linear-gradient(to bottom, transparent, rgba(10,28,20,0.50));
+      pointer-events:none;
+    }
+    .page-hero-inner { max-width:860px; margin:0 auto; position:relative; z-index:2; }
+    .page-breadcrumb {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:0.76rem; color:var(--t3); letter-spacing:0.08em;
+      text-transform:uppercase; font-weight:500; margin-bottom:1.8rem;
+    }
+    .page-breadcrumb a { color:var(--t3); text-decoration:none; transition:color 0.2s; }
+    .page-breadcrumb a:hover { color:var(--t2); }
+    .page-breadcrumb span { color:var(--e2); }
+    .page-hero h1 {
+      font-family:'DM Serif Display',serif;
+      font-size:clamp(1.9rem,5vw,4rem);
+      line-height:1.08; letter-spacing:-0.03em;
+      color:var(--t1); margin-bottom:1rem;
+      animation:fadeUp 0.8s ease both;
+    }
+    .page-hero h1 em { font-style:italic; color:var(--e1); }
+    .page-hero-sub {
+      font-size:1.05rem; line-height:1.72; color:var(--t2);
+      max-width:700px; font-weight:300;
+      animation:fadeUp 0.8s 0.1s ease both;
+    }
+    .page-hero-sub strong { color:var(--t1); font-weight:500; }
+    .hero-badges {
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:2rem;
+      animation:fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(42,122,86,0.07);
+      border:1px solid rgba(42,122,86,0.18);
+      border-radius:12px; padding:8px 16px;
+      font-size:0.82rem; color:var(--t2);
+    }
+    .hero-badge i { color:var(--e2); font-size:0.78rem; }
+    .hero-badge strong { color:var(--t1); font-weight:500; }
+    .hero-badge a { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); transition:color 0.2s; }
+    .hero-badge a:hover { color:var(--e1); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ══ SHARED SECTION ══ */
+    section { padding:4.5rem 2.5rem; position:relative; overflow:hidden; }
+    .section-inner { max-width:1060px; margin:0 auto; position:relative; z-index:2; }
+    .section-label { font-size:0.70rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--e2); margin-bottom:0.8rem; }
+    .section-title { font-family:'DM Serif Display',serif; font-size:clamp(1.5rem,3.5vw,2.5rem); line-height:1.14; color:var(--t1); letter-spacing:-0.02em; margin-bottom:1.1rem; }
+    .section-divider { width:38px; height:2px; background:linear-gradient(90deg,var(--e3),transparent); border-radius:2px; margin-bottom:1.8rem; }
+    .body-text { color:var(--t2); line-height:1.86; font-size:1rem; font-weight:300; margin-bottom:1.15rem; }
+    .body-text strong { color:var(--t1); font-weight:500; }
+    .body-text em { color:var(--e2-text); font-style:italic; }
+
+    /* Pull quote */
+    .pull-quote {
+      background:linear-gradient(135deg,rgba(22,60,42,0.42),rgba(12,36,24,0.52));
+      border-left:3px solid var(--e2);
+      border-radius:0 12px 12px 0;
+      padding:1.6rem 1.8rem; margin:1.8rem 0;
+    }
+    .pull-quote p { font-family:'DM Serif Display',serif; font-size:1.28rem; font-style:italic; color:var(--t1); line-height:1.45; }
+
+    /* ══ WHAT IS DIMD INTRO ══ */
+    .what-dimd {
+      background:
+        radial-gradient(ellipse at 5% 50%, rgba(42,122,86,0.055) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+    }
+    .what-dimd::before { content:''; position:absolute; top:0; left:0; right:0; height:100px; background:linear-gradient(to bottom,rgba(10,28,20,0.45),transparent); pointer-events:none; z-index:1; }
+    .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+
+    /* Stat cards */
+    .stat-stack { display:flex; flex-direction:column; gap:0.85rem; }
+    .stat-card {
+      background:linear-gradient(135deg, rgba(16,40,28,0.92), rgba(12,30,20,0.96));
+      border:1px solid var(--e3-border);
+      border-radius:14px; padding:1.15rem 1.5rem;
+      display:flex; align-items:flex-start; gap:1.1rem; transition:all 0.32s;
+    }
+    .stat-card:hover { border-color:var(--e3-border-lift); transform:translateX(3px); }
+    .stat-num { font-family:'DM Serif Display',serif; font-size:2.1rem; color:var(--e2-text); line-height:1; flex-shrink:0; min-width:70px; }
+    .stat-desc { font-size:0.89rem; color:var(--t2); line-height:1.58; padding-top:3px; font-weight:300; }
+    .stat-desc strong { color:var(--t1); font-weight:500; }
+
+    /* ══ MITO AS SIGNALING HUB ══ */
+    .signaling-section {
+      background:
+        radial-gradient(ellipse at 90% 35%, rgba(42,122,86,0.048) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-lift) 50%, var(--bg-mid) 100%);
+    }
+    .signaling-section::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(42,122,86,0.10),transparent);
+      pointer-events:none; z-index:1;
+    }
+    .signaling-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .hub-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hub-card {
+      background:linear-gradient(135deg,rgba(16,40,28,0.90),rgba(12,30,20,0.95));
+      border:1px solid var(--e3-border);
+      border-radius:13px; padding:1.2rem 1.5rem;
+      display:flex; gap:1rem; align-items:flex-start;
+      transition:border-color 0.3s, transform 0.3s;
+    }
+    .hub-card:hover { border-color:var(--e3-border-lift); transform:translateX(3px); }
+    .hub-card-icon {
+      width:38px; height:38px; flex-shrink:0;
+      background:rgba(42,122,86,0.10);
+      border:1px solid rgba(42,122,86,0.18);
+      border-radius:9px; display:flex; align-items:center; justify-content:center;
+      color:var(--e2); font-size:0.95rem; margin-top:2px;
+    }
+    .hub-card h4 { font-size:0.92rem; font-weight:600; color:var(--t1); margin-bottom:0.28rem; }
+    .hub-card p { font-size:0.87rem; color:var(--t2); line-height:1.58; font-weight:300; }
+
+
+
+    /* ══ SCROLL REVEAL — subtle, once per section; only active when JS adds .js-reveal ══ */
+    .js-reveal .rv { opacity:0; transform:translateY(var(--rv-y,20px)); transition:opacity 0.65s ease 0.1s, transform 0.65s ease 0.1s; will-change:opacity,transform; }
+    .js-reveal .rv.rv-in { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) { .js-reveal .rv { opacity:1 !important; transform:none !important; transition:none !important; } }
+    /* ══ INLINE REFERENCE LINKS (to evidence.html#ref-…) — same treatment as .hero-badge a ══ */
+    .ref-cite { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); transition:color 0.2s; }
+    .ref-cite:hover, .ref-cite:focus-visible { color:var(--e1); }
+    /* ══ BEYOND THE POWERHOUSE — expandable biology parts ══ */
+    .signaling-grid.bp-single { grid-template-columns:1fr; gap:0; }
+    .signaling-grid.bp-single > div { max-width:780px; }
+    .bp-wrap { margin-top:3.4rem; padding-top:2.6rem; border-top:1px solid rgba(42,122,86,0.14); }
+    .bp-head { max-width:820px; margin-bottom:1.2rem; }
+    .bp-controls { max-width:900px; margin-bottom:0.9rem; }
+    .bp-list { max-width:900px; }
+    .bp-lead-q { font-family:'DM Serif Display',serif; font-size:1.4rem !important; line-height:1.45 !important; font-weight:400 !important; color:var(--t1) !important; border-left:3px solid var(--e2); padding-left:1.1rem; margin:1.6rem 0 0.9rem !important; }
+    .bp-lead-after { font-style:italic; color:var(--t1) !important; }
+    .bp-h { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.9rem; color:var(--t1); margin-bottom:0.7rem; }
+    .bp-head p { font-size:1rem; color:var(--t2); line-height:1.7; font-weight:300; margin-bottom:0.7rem; }
+    .bp-toggle-all { font:inherit; font-size:0.78rem; letter-spacing:0.04em; color:var(--e2-text); background:none; border:none; border-bottom:1px solid rgba(42,122,86,0.30); padding:2px 0; cursor:pointer; margin-top:0.3rem; }
+    .bp-toggle-all:hover { color:var(--e1); }
+    .bp-list { display:flex; flex-direction:column; gap:0.7rem; }
+    .bp-item { background:linear-gradient(135deg,rgba(16,40,28,0.90),rgba(12,30,20,0.95)); border:1px solid var(--e3-border); border-radius:13px; transition:border-color 0.3s; scroll-margin-top:96px; }
+    .bp-item:hover, .bp-item[open] { border-color:var(--e3-border-lift); }
+    .bp-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:0.9rem; padding:0.95rem 1.2rem; min-height:48px; }
+    .bp-item summary::-webkit-details-marker { display:none; }
+    .bp-item summary:focus-visible { outline:2px solid var(--e1); outline-offset:-2px; border-radius:13px; }
+    .bp-num { width:28px; height:28px; flex-shrink:0; display:flex; align-items:center; justify-content:center; border-radius:8px; background:rgba(42,122,86,0.10); border:1px solid rgba(42,122,86,0.18); color:var(--e2-text); font-size:0.8rem; font-weight:600; }
+    .bp-title { flex:1; font-size:0.95rem; font-weight:600; color:var(--t1); line-height:1.35; }
+    .bp-chev { color:var(--e2); font-size:0.75rem; transition:transform 0.25s; }
+    .bp-item[open] .bp-chev { transform:rotate(180deg); }
+    .bp-body { padding:0.1rem 1.3rem 1.2rem 1.2rem; border-top:1px solid rgba(42,122,86,0.10); margin:0 0.2rem; padding-top:1rem; }
+    .bp-body p { font-size:0.88rem; color:var(--t2); line-height:1.65; font-weight:300; margin-bottom:0.75rem; }
+    .bp-body ul { margin:0 0 0.9rem 1.1rem; padding:0; }
+    .bp-body li { font-size:0.88rem; color:var(--t2); line-height:1.6; font-weight:300; margin-bottom:0.3rem; }
+    .bp-body li strong { color:var(--t1); font-weight:600; }
+    .bp-question { font-style:italic; color:var(--t1) !important; }
+    .bp-dimd { margin:1rem 0 0.9rem; padding:0.8rem 1rem; border-left:2px solid rgba(42,122,86,0.40); background:rgba(42,122,86,0.05); border-radius:0 9px 9px 0; }
+    .bp-dimd-label { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.35rem; font-weight:600; }
+    .bp-dimd p { margin-bottom:0 !important; }
+    .bp-body .bp-refs { font-size:0.8rem; color:var(--t3); margin:0.9rem 0 0; line-height:1.7; }
+    .bp-refs-label { font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--t3); margin-right:0.5rem; }
+    .bp-implications { margin-top:3rem; max-width:820px; padding-top:1.8rem; border-top:1px solid rgba(42,122,86,0.14); }
+    .bp-implications h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.35rem; color:var(--t1); margin-bottom:0.9rem; }
+    .bp-implications p { font-size:0.95rem; color:var(--t2); line-height:1.7; font-weight:300; margin-bottom:0.75rem; }
+    .bp-implications p:last-child { margin-bottom:0; color:var(--t1); }
+    .bp-head p.bp-conv-q { font-size:1.02rem; font-weight:600; color:var(--t1); margin-top:1.3rem; }
+    .bp-recovery { margin:1.1rem 0 0.9rem; padding-top:0.9rem; border-top:1px solid rgba(42,122,86,0.12); }
+    .bp-sublabel { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); margin-bottom:0.55rem; font-weight:600; }
+    .bp-body .bp-bold-q { color:var(--t1) !important; margin-bottom:0 !important; }
+    .bp-body .bp-bold-q strong { font-weight:600; }
+    .hub-card .hub-more { font-size:0.74rem; color:var(--t3); margin-top:0.5rem; line-height:1.6; }
+    .hub-card .hub-more a { color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.30); }
+    .hub-card .hub-more a:hover { color:var(--e1); }
+    .vv-sub { max-width:900px; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--e2-text); font-weight:600; margin:2.1rem 0 0.8rem; }
+    .vv-list { max-width:900px; }
+    .vv-questions { max-width:760px; margin:0 0 1.7rem; padding:1rem 1.2rem 0.5rem; border-left:2px dashed rgba(42,122,86,0.45); background:rgba(42,122,86,0.04); border-radius:0 10px 10px 0; }
+    .vv-questions ul { margin:0 0 0.5rem 1.1rem; padding:0; }
+    .vv-questions li { font-size:0.95rem; color:var(--t1); line-height:1.65; font-weight:300; margin-bottom:0.5rem; }
+    @media (max-width:860px) {
+      .bp-item { scroll-margin-top:84px; }
+      .bp-item summary { padding:0.85rem 1rem; }
+      .bp-body { padding:0.9rem 1rem 1.1rem; }
+      .bp-implications { margin-top:2.2rem; }
+      .bp-lead-q { font-size:1.2rem !important; padding-left:0.9rem; }
+      .bp-h { font-size:1.6rem; }
+    }
+
+    /* ══ ALT BACKGROUND 1 (reused across several rebuilt sections) ══ */
+    .alt-bg-1 {
+      background:
+        radial-gradient(ellipse at 8% 40%, rgba(42,122,86,0.050) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-floor) 60%, var(--bg-deep) 100%);
+    }
+
+    /* Hypothesis disclaimer */
+    .hypothesis-note {
+      background:rgba(10,28,18,0.70);
+      border:1px solid rgba(42,122,86,0.14);
+      border-radius:12px; padding:1.1rem 1.4rem;
+      margin-top:1.6rem; display:flex; gap:12px; align-items:flex-start; max-width:880px;
+    }
+    .hypothesis-note i { color:var(--e2); margin-top:2px; flex-shrink:0; }
+    .hypothesis-note p { font-size:0.84rem; color:var(--t3); line-height:1.62; font-style:italic; }
+    .hypothesis-note p strong { color:var(--t2); font-style:normal; }
+
+    /* ══ ALT BACKGROUND 2 (reused across several rebuilt sections) ══ */
+    .alt-bg-2 {
+      background:
+        radial-gradient(ellipse at 88% 38%, rgba(42,122,86,0.050) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-lift) 50%, var(--bg-mid) 100%);
+    }
+    .alt-bg-2::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(42,122,86,0.09), transparent);
+      pointer-events:none; z-index:1;
+    }
+
+    /* ══ SUB-HEADING LEAD-IN (reused from prior "framework convergence" block) ══ */
+    .fw-boundary-intro { margin-top:2rem; padding-top:1.8rem; border-top:1px solid rgba(42,122,86,0.12); }
+    .fw-boundary-intro h3 { font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--t1); font-style:italic; margin-bottom:0.6rem; }
+
+    /* ══ EVIDENCE-LEVEL BADGES (2026 rebuild) ══ */
+    .evd-badge { display:inline-flex; align-items:center; gap:6px; font-size:0.64rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; border-radius:9999px; padding:3px 11px; margin-bottom:0.7rem; background:rgba(61,158,114,0.12); border:1px solid rgba(61,158,114,0.28); color:var(--e1); }
+    .evd-badge.emerging { background:rgba(42,122,86,0.10); border-color:rgba(42,122,86,0.22); color:var(--e2-text); }
+    .evd-badge.hypothesis { background:rgba(196,164,90,0.10); border-color:rgba(196,164,90,0.26); color:#D9BE86; }
+
+    /* ══ DRUG-CLASS CARDS (Different Drugs — Different Effects) ══ */
+    .drug-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:0.5rem; }
+    .drug-card { background:linear-gradient(135deg,rgba(16,46,30,0.55),rgba(10,30,20,0.68)); border:1px solid var(--e3-border); border-radius:16px; padding:1.6rem 1.7rem; transition:border-color 0.3s; display:flex; flex-direction:column; }
+    .drug-card:hover { border-color:var(--e3-border-lift); }
+    .drug-card h3 { font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--t1); margin-bottom:0.6rem; font-style:italic; }
+    .drug-card .drug-lead { font-size:0.78rem; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; font-weight:600; margin-bottom:0.6rem; }
+    .drug-card .drug-targets { list-style:none; display:flex; flex-direction:column; gap:0.45rem; margin:0 0 1rem; }
+    .drug-card .drug-targets li { font-size:0.84rem; color:var(--t2); display:flex; align-items:flex-start; gap:8px; line-height:1.5; font-weight:300; }
+    .drug-card .drug-targets li::before { content:'→'; color:var(--e2); flex-shrink:0; font-size:0.76rem; margin-top:2px; }
+    .drug-card p.drug-note { font-size:0.85rem; color:var(--t2); line-height:1.6; font-weight:300; margin-top:auto; padding-top:0.8rem; }
+    .drug-card p.drug-note strong { color:var(--t1); font-weight:500; }
+    .drug-card .drug-link { display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--e2-text); text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.28); margin-top:0.9rem; transition:color 0.2s; }
+    .drug-card .drug-link:hover { color:var(--e1); }
+
+    /* ══ SHARED MITOCHONDRIAL SYSTEMS GRID ══ */
+    .systems-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.9rem; margin-top:0.5rem; }
+
+    /* ══ VALIDATION / EXTERNAL EVIDENCE ══ */
+    .validation-section {
+      background:
+        radial-gradient(ellipse at 5% 40%, rgba(42,122,86,0.050) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-floor) 60%, var(--bg-deep) 100%);
+    }
+    .validation-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+    .citation-card {
+      background:linear-gradient(135deg,rgba(16,46,30,0.55),rgba(10,30,20,0.68));
+      border:1px solid var(--e3-border);
+      border-radius:16px; padding:1.8rem 2rem;
+      transition:border-color 0.3s;
+    }
+    .citation-card:hover { border-color:var(--e3-border-lift); }
+    .citation-card .cit-label { font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2); margin-bottom:0.7rem; }
+    .citation-card .cit-title { font-family:'DM Serif Display',serif; font-size:1.05rem; color:var(--t1); line-height:1.38; margin-bottom:0.6rem; font-style:italic; }
+    .citation-card .cit-meta { font-size:0.80rem; color:var(--t3); margin-bottom:1rem; font-weight:300; overflow-wrap:anywhere; }
+    .citation-card .cit-finding { font-size:0.90rem; color:var(--t2); line-height:1.65; font-weight:300; }
+    .citation-card .cit-finding strong { color:var(--t1); font-weight:500; }
+    .citation-card .cit-why {
+      margin-top:0.9rem; padding-top:0.9rem;
+      border-top:1px solid rgba(42,122,86,0.12);
+      font-size:0.82rem; color:var(--e2-text); line-height:1.58;
+      font-style:italic;
+    }
+    .preprint-card {
+      background:linear-gradient(135deg,rgba(20,56,38,0.45),rgba(12,36,24,0.55));
+      border-left:3px solid var(--e2);
+      border-radius:0 14px 14px 0;
+      padding:1.7rem 1.9rem;
+      margin-top:1.5rem;
+    }
+    .preprint-card .pc-label { font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2); margin-bottom:0.6rem; }
+    .preprint-card .pc-title { font-family:'DM Serif Display',serif; font-size:1.08rem; color:var(--t1); line-height:1.38; margin-bottom:0.5rem; }
+    .preprint-card .pc-meta { font-size:0.82rem; color:var(--t3); line-height:1.58; font-weight:300; margin-bottom:0.8rem; }
+    .preprint-card a {
+      display:inline-flex; align-items:center; gap:7px;
+      font-size:0.86rem; color:var(--e2-text);
+      text-decoration:none; border-bottom:1px solid rgba(42,122,86,0.28);
+      transition:color 0.2s; font-weight:500;
+    }
+    .preprint-card a:hover { color:var(--e1); }
+
+    /* ══ WHY FRAMEWORKS HAVEN'T KEPT UP ══ */
+    .gap-section {
+      background:
+        radial-gradient(ellipse at 90% 38%, rgba(42,122,86,0.048) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-lift) 50%, var(--bg-mid) 100%);
+    }
+    .gap-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+    .gap-list { list-style:none; display:flex; flex-direction:column; gap:0.9rem; margin-top:1.2rem; }
+    .gap-list li { display:flex; align-items:flex-start; gap:12px; color:var(--t2); font-size:0.96rem; font-weight:300; line-height:1.58; }
+    .gap-list li i { color:var(--e2); font-size:0.78rem; margin-top:5px; flex-shrink:0; width:14px; }
+    .gap-list li strong { color:var(--t1); font-weight:500; }
+    .mission-statement {
+      background:linear-gradient(135deg,rgba(20,56,38,0.45),rgba(12,36,24,0.55));
+      border-left:3px solid var(--e2);
+      border-radius:0 14px 14px 0;
+      padding:1.7rem 1.9rem;
+    }
+    .mission-statement p { font-family:'DM Serif Display',serif; font-size:1.22rem; font-style:italic; color:var(--t1); line-height:1.48; }
+    .mission-statement cite { display:block; margin-top:0.8rem; font-size:0.78rem; font-style:normal; color:var(--e2); font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+
+    /* ══ CTA STRIP ══ */
+    .science-cta {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(61,158,114,0.07) 0%, transparent 50%),
+        linear-gradient(135deg,rgba(16,48,30,0.68),rgba(10,28,18,0.78));
+      border-top:1px solid rgba(42,122,86,0.13);
+      padding:4rem 2.5rem; text-align:center;
+    }
+    .science-cta h2 { font-family:'DM Serif Display',serif; font-size:clamp(1.6rem,3vw,2.2rem); color:var(--t1); letter-spacing:-0.02em; margin-bottom:0.8rem; }
+    .science-cta p { color:var(--t2); font-size:1rem; line-height:1.72; max-width:540px; margin:0 auto 1.8rem; font-weight:300; }
+    .cta-btns { display:flex; gap:1.1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-primary { background:linear-gradient(90deg,var(--e1-btn),var(--e1)); color:#081A10; padding:14px 32px; border-radius:9999px; font-weight:600; font-size:0.97rem; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(61,158,114,0.20); transition:all 0.3s; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(61,158,114,0.28); }
+    .btn-outline { border:1.5px solid rgba(42,122,86,0.30); color:var(--t2); padding:14px 32px; border-radius:9999px; font-weight:500; font-size:0.97rem; text-decoration:none; transition:all 0.3s; }
+    .btn-outline:hover { background:rgba(42,122,86,0.07); border-color:rgba(42,122,86,0.48); color:var(--t1); }
+
+    /* ══ FOOTER ══ */
+    footer { background:radial-gradient(ellipse at 28% 0%,rgba(42,122,86,0.035) 0%,transparent 48%),linear-gradient(180deg,var(--bg-floor) 0%,#060F0B 100%); border-top:1px solid rgba(30,92,62,0.10); padding:3rem 2.5rem 1.8rem; }
+    .footer-inner { max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.4rem; }
+    .footer-brand p { color:rgba(106,144,128,0.52);font-size:0.85rem;line-height:1.74;margin-top:1rem;font-weight:300; }
+    .footer-col h4 { font-size:0.72rem;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--e2);margin-bottom:0.9rem; }
+    .footer-col a { display:block;color:rgba(106,144,128,0.45);text-decoration:none;font-size:0.86rem;font-weight:300;margin-bottom:0.46rem;transition:color 0.2s; }
+    .footer-col a:hover { color:var(--t1); }
+    .footer-bottom { max-width:1100px;margin:0 auto;padding-top:1.2rem;border-top:1px solid rgba(30,92,62,0.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem; }
+    .footer-bottom p { font-size:0.77rem;color:rgba(106,144,128,0.26); }
+    .footer-bottom a { color:rgba(106,144,128,0.26);text-decoration:none;font-size:0.77rem;margin-left:1.3rem;transition:color 0.2s; }
+    .footer-bottom a:hover { color:var(--t2); }
+
+    /* ══ ON-THIS-PAGE STICKY NAV + BACK TO TOP ══ */
+    main section[id], main div[id="pn-action"] { scroll-margin-top:96px; }
+    .page-nav {
+      position:fixed; top:0; left:0; right:0; width:100vw; z-index:900;
+      background:rgba(8,20,14,0.97); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--e3-border);
+      transform:translateY(-120%); opacity:0;
+      transition:transform 0.3s ease, opacity 0.3s ease;
+    }
+    .page-nav.visible { transform:translateY(0); opacity:1; }
+    .page-nav-inner { max-width:none; width:100%; margin:0; padding-left:16px; padding-right:16px; }
+    .page-nav-toggle {
+      display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+      background:none; border:none; cursor:pointer; padding:12px 0;
+      font-family:'DM Sans',sans-serif; font-size:0.86rem; color:var(--t2);
+    }
+    .page-nav-toggle:hover { color:var(--t1); }
+    .page-nav-toggle:focus-visible { outline:2px solid var(--e1); outline-offset:3px; border-radius:6px; }
+    .page-nav-label strong { color:var(--t1); font-weight:500; }
+    .page-nav-chevron { font-size:0.68rem; color:var(--e2); transition:transform 0.25s; margin-left:1px; }
+    .page-nav-toggle[aria-expanded="true"] .page-nav-chevron { transform:rotate(180deg); }
+    .page-nav-menu {
+      position:fixed; top:50px; left:16px; right:auto;
+      width:min(320px, calc(100vw - 32px)); transform:none; margin:0;
+      background:rgba(19,52,36,0.99);
+      border:1px solid rgba(61,158,114,0.32); border-radius:14px;
+      box-shadow:0 20px 44px rgba(0,0,0,0.55); padding:0.5rem;
+      display:flex; flex-direction:column; gap:2px; max-height:70vh; overflow-y:auto;
+      z-index:900;
+    }
+    .page-nav-menu[hidden] { display:none; }
+    .page-nav-link {
+      display:block; padding:10px 14px; border-radius:8px;
+      font-size:0.85rem; color:var(--t2); text-decoration:none;
+      transition:background 0.2s, color 0.2s;
+    }
+    .page-nav-link:hover { background:rgba(42,122,86,0.10); color:var(--t1); }
+    .page-nav-link:focus-visible { outline:2px solid var(--e1); outline-offset:-2px; }
+    .page-nav-link.active { background:rgba(61,158,114,0.14); color:var(--e1); font-weight:500; }
+
+    .page-toc-wrap { max-width:1060px; margin:2.4rem auto 0; padding:0 2.5rem; }
+    .page-toc {
+      max-width:400px;
+      background:rgba(19,52,36,0.99);
+      border:1px solid rgba(61,158,114,0.32); border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.30); padding:1.1rem 1.3rem;
+    }
+    .page-toc-header {
+      display:flex; align-items:center; gap:8px;
+      font-size:0.70rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase;
+      color:var(--e2-text); margin-bottom:0.6rem;
+    }
+    .page-toc-links { display:flex; flex-direction:column; gap:2px; }
+
+    /* Desktop left-rail placement — wide screens only; below this, panel stays in its current stacked position */
+    @media (min-width:1700px) {
+      .page-hero { overflow:visible; }
+      .page-toc-wrap {
+        position:absolute; top:5rem; left:calc(50% - 820px);
+        width:250px; max-width:none; margin:0; padding:0; z-index:3;
+      }
+    }
+
+    .back-to-top {
+      position:fixed; bottom:28px; right:28px; z-index:900;
+      width:46px; height:46px; border-radius:50%;
+      background:rgba(16,46,30,0.92); border:1px solid var(--e3-border);
+      color:var(--t2); display:flex; align-items:center; justify-content:center;
+      cursor:pointer; opacity:0; pointer-events:none; transform:translateY(10px);
+      transition:opacity 0.3s, transform 0.3s, border-color 0.3s, color 0.3s;
+      backdrop-filter:blur(10px); font-size:0.95rem;
+    }
+    .back-to-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+    .back-to-top:hover { border-color:var(--e3-border-lift); color:var(--t1); }
+    .back-to-top:focus-visible { outline:2px solid var(--e1); outline-offset:3px; }
+
+    @media (max-width:860px) {
+      main section[id], main div[id="pn-action"] { scroll-margin-top:84px; }
+      .page-nav-toggle { padding:13px 0; font-size:0.83rem; }
+      .page-nav-menu { left:8px; right:8px; width:auto; top:48px; }
+      .page-nav-link { padding:12px 14px; font-size:0.86rem; }
+      .back-to-top { bottom:18px; right:18px; width:44px; height:44px; }
+      /* Static desktop "On This Page" box: visually hidden on mobile (not display:none) so the
+         existing tocObserver (which watches #pageToc's position to trigger the sticky bar) keeps
+         functioning correctly — it just no longer renders or takes up layout space here. */
+      .page-toc-wrap {
+        position:absolute; width:1px; height:1px;
+        padding:0; margin:0; border:0; overflow:hidden;
+        clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap;
+      }
+      .page-toc { max-width:none; width:100%; padding:1rem 1.1rem; }
+    }
+
+    /* ══ RESPONSIVE ══ */
+
+    @media (max-width:1024px) {
+      .intro-grid, .signaling-grid, .validation-grid, .gap-grid { grid-template-columns:1fr; gap:3rem; }
+      .drug-grid { grid-template-columns:1fr 1fr; }
+      .systems-grid { grid-template-columns:1fr 1fr; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:2rem; }
+    }
+    @media (max-width:680px) {
+      .nav-links { display:none; }
+      .footer-inner { grid-template-columns:1fr; }
+      section { padding:3rem 1.2rem; }
+      .page-hero { padding:3rem 1.2rem 2.5rem; }
+      /* Drug / systems grids */
+      .drug-grid { grid-template-columns:1fr; }
+      .systems-grid { grid-template-columns:1fr; }
+      .drug-card { padding:1.3rem 1.4rem; }
+      /* Hub cards */
+      .hub-card { padding:0.9rem 1rem; }
+      .hub-card h4 { font-size:0.88rem; }
+      .hub-card p { font-size:0.82rem; }
+      /* Gap list */
+      .gap-list li { font-size:0.90rem; }
+      /* Hypothesis note */
+      .hypothesis-note { padding:0.9rem 1rem; }
+      .hypothesis-note p { font-size:0.80rem; }
+      /* Hero badges */
+      .hero-badges { flex-direction:column; }
+      .hero-badge { font-size:0.78rem; }
+      /* CTA */
+      .cta-btns { flex-direction:column; align-items:stretch; }
+      .btn-primary,.btn-outline { justify-content:center; }
+      /* Footer */
+      .footer-bottom { flex-direction:column; align-items:flex-start; gap:0.5rem; }
+      .footer-bottom a { margin-left:0; margin-right:0.8rem; }
+    }
+    @media (max-width:420px) {
+      .section-title { font-size:1.5rem; }
+      .stat-num { font-size:1.6rem; }
+    }
+
+    /* ══ HAMBURGER MOBILE NAV ══ */
+    .hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:44px; height:44px; background:none; border:1px solid rgba(42,122,86,0.30); border-radius:8px; cursor:pointer; padding:8px; flex-shrink:0; }
+    .hamburger span { display:block; width:22px; height:2px; background:var(--t2); border-radius:2px; transition:all 0.25s; transform-origin:center; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-nav { display:none; position:absolute; top:70px; left:0; right:0; background:rgba(8,20,14,0.98); backdrop-filter:blur(22px); border-bottom:1px solid var(--e3-border); padding:0.8rem 0; z-index:999; flex-direction:column; }
+    .mobile-nav.open { display:flex; }
+    .mobile-nav a { display:block; padding:0.75rem 2rem; color:var(--t2); text-decoration:none; font-size:1rem; font-weight:500; border-bottom:1px solid rgba(30,92,62,0.08); transition:color 0.2s, background 0.2s; }
+    .mobile-nav a:last-child { border-bottom:none; }
+    .mobile-nav a:hover, .mobile-nav a:active { color:var(--t1); background:rgba(42,122,86,0.07); }
+    .mobile-nav .mobile-nav-cta { color:var(--e1); font-weight:600; }
+    @media (max-width:860px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } }
+      @media (max-width:930px) { .hamburger { display:flex; } .nav-links { display:none !important; } nav { position:sticky; } } /* nav collapse: room for BMJ 2026 link */
+    /* ══ NAV: logo + Home, grouped ══ */
+    .nav-brand { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    .nav-divider { width:1px; height:26px; background:rgba(122,175,149,0.28); }
+    .nav-home { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--e2-text,#7AAF95); text-decoration:none; font-size:0.84rem; font-weight:500; transition:color 0.25s; }
+    .nav-home:hover { color:var(--t1,#D4E8DC); }
+    .nav-home:focus-visible { outline:2px solid var(--e1,#3D9E72); outline-offset:3px; border-radius:6px; }
+    @media (min-width:931px) and (max-width:1040px) { .nav-inner { padding-left:1rem; padding-right:1rem; } .nav-brand { gap:8px; } .nav-brand .nav-logo-img { height:46px; } }
+    @media (max-width:400px) { .nav-inner { padding-left:1rem; padding-right:1rem; } }
+
+    /* ---- Drug profile additions (Phase 3A) ---- */
+    .prof-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.8rem; margin:1.4rem 0 1.8rem; }
+    .prof-fact { background:linear-gradient(145deg,var(--bg-mid),var(--bg-deep)); border:1px solid var(--e3-border); border-radius:12px; padding:0.9rem 1.1rem; }
+    .prof-fact span { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); font-weight:600; margin-bottom:0.25rem; }
+    .prof-fact strong { font-size:0.95rem; font-weight:500; color:var(--t1); }
+    .res-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0.9rem; margin-top:1rem; }
+    .res-card { display:block; text-decoration:none; background:linear-gradient(145deg,var(--bg-mid),var(--bg-deep)); border:1px solid var(--e3-border); border-radius:12px; padding:1rem 1.15rem; transition:border-color .25s, transform .25s; }
+    .res-card:hover { border-color:var(--e3-border-lift); transform:translateY(-2px); }
+    .res-card .res-tag { font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--e2-text); font-weight:600; }
+    .res-card h4 { font-size:0.93rem; font-weight:600; color:var(--t1); margin:0.3rem 0; line-height:1.35; }
+    .res-card p { font-size:0.82rem; color:var(--t3); line-height:1.55; font-weight:300; }
+    .prof-list { list-style:none; max-width:820px; }
+    .prof-list li { position:relative; padding:0.15rem 0 0.15rem 1.5rem; margin-bottom:0.85rem; color:var(--t2); font-size:0.95rem; line-height:1.75; font-weight:300; }
+    .prof-list li::before { content:""; position:absolute; left:0.2rem; top:0.85rem; width:6px; height:6px; border-radius:50%; background:var(--e2); }
+    .prof-list li strong { color:var(--t1); font-weight:500; }
+    .bp-exposure { font-size:0.8rem; color:var(--t3); border-left:2px solid var(--e3); padding-left:0.8rem; margin:0.4rem 0 0.8rem; line-height:1.6; }
+    .bp-exposure b { color:var(--e2-text); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; font-size:0.66rem; margin-right:0.4rem; }
+    .prof-sub { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.35rem; color:var(--t1); margin:2.2rem 0 0.8rem; }
+    .prof-table-wrap { overflow-x:auto; border:1px solid var(--e3-border); border-radius:12px; background:rgba(14,35,24,0.55); margin:1rem 0; }
+    table.prof-table { width:100%; border-collapse:collapse; min-width:640px; }
+    .prof-table th { text-align:left; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--e2-text); font-weight:600; padding:0.75rem 1rem; border-bottom:1px solid var(--e3-border); }
+    .prof-table td { font-size:0.86rem; color:var(--t2); line-height:1.55; font-weight:300; padding:0.75rem 1rem; border-bottom:1px solid rgba(30,92,62,0.10); vertical-align:top; }
+    .prof-table tr:last-child td { border-bottom:none; }
+    .prof-table td:first-child { color:var(--t1); font-weight:500; }
+    .rec-badge { display:inline-block; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; padding:3px 10px; border-radius:9999px; border:1px solid rgba(42,122,86,0.28); color:var(--e2-text); background:rgba(42,122,86,0.08); white-space:nowrap; }
+    .rec-badge.recovered { color:#9fd9b8; background:rgba(61,158,114,0.14); }
+    .rec-badge.protect { color:#c9d9a0; background:rgba(160,180,90,0.10); border-color:rgba(160,180,90,0.28); }
+    .rec-badge.notevaluated, .rec-badge.notdescribed, .rec-badge.na { color:var(--t3); background:rgba(138,168,154,0.07); border-color:rgba(138,168,154,0.22); }
+    .tl { list-style:none; max-width:820px; border-left:1px solid var(--e3-border-lift); margin-left:0.4rem; }
+    .tl li { position:relative; padding:0 0 1.15rem 1.6rem; }
+    .tl li::before { content:""; position:absolute; left:-5px; top:0.55rem; width:9px; height:9px; border-radius:50%; background:var(--e2); box-shadow:0 0 0 3px rgba(42,122,86,0.15); }
+    .tl .tl-y { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--e2-text); display:block; }
+    .tl .tl-t { font-size:0.92rem; color:var(--t2); line-height:1.6; font-weight:300; }
+    @media (max-width:640px){ .prof-table-wrap{ border-radius:10px; } }
+
+    /* ---- Closing research question (Phase 3B) ---- */
+    .q-final { max-width:820px; margin:2rem 0 0.4rem; padding:1.5rem 1.7rem; border:1px solid var(--e3-border-lift); border-left:4px solid var(--e2); border-radius:14px; background:linear-gradient(145deg,rgba(30,92,62,0.22),rgba(14,35,24,0.55)); }
+    .q-final .q-final-label { display:block; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--e2-text); font-weight:600; margin-bottom:0.6rem; }
+    .q-final p { font-family:'DM Serif Display',serif; font-size:1.4rem; line-height:1.4; color:var(--t1); margin:0; }
+    @media (max-width:640px){ .q-final { padding:1.2rem 1.15rem; } .q-final p { font-size:1.15rem; } }
+  </style>
+</head>
+<body>
+
+  <canvas id="mito-canvas"></canvas>
+  <div id="atmosphere"></div>
+  <div id="vignette"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="images/dimd-logo.png" alt="DIMD — Drug-Induced Mitochondrial Dysfunction" class="nav-logo-img" width="396" height="192">
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="index.html" class="nav-home"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="science.html" class="active">The Science</a></li>
+        <li><a href="fqad.html">FQAD</a></li>
+        <li><a href="action.html">Take Action</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="bmj-2026.html">BMJ 2026</a></li>
+        <li><a href="registry.html" class="nav-cta">Registry</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile nav drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="science.html">The Science</a>
+      <a href="fqad.html">FQAD</a>
+      <a href="action.html">Take Action</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="about.html">About</a>
+      <a href="bmj-2026.html">BMJ 2026</a>
+      <a href="registry.html" class="mobile-nav-cta">Registry</a>
+    </div>
+  </nav>
+
+  <!-- ON-THIS-PAGE STICKY NAV -->
+  <div class="page-nav" id="pageNav">
+    <div class="page-nav-inner">
+      <button class="page-nav-toggle" id="pageNavToggle" type="button" aria-expanded="false" aria-controls="pageNavMenu">
+        <span class="page-nav-label">On this page: <strong id="pageNavCurrent"></strong></span>
+        <i class="fas fa-chevron-down page-nav-chevron" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="page-nav-menu" id="pageNavMenu" hidden></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+    <main>
+
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <div class="page-breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i>
+          <a href="science.html">The Science</a>
+          <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i>
+          <span>Atorvastatin</span>
+        </div>
+        <h1>Atorvastatin: <em>A Scientific Profile</em></h1>
+        <p class="page-hero-sub">What the experimental, clinical and regulatory literature shows about atorvastatin and mitochondrial function — organized by the eight functions of the cell's mitochondria, with the intended pharmacology kept apart from off-target findings, the parent drug kept apart from its lactone and other statins, and the recovery findings and disagreements between studies kept in view. This profile is not guidance on stopping a medicine that lowers cardiovascular risk.</p>
+        <div class="hero-badges">
+          <div class="hero-badge"><i class="fas fa-flask"></i><span><strong>Fourth in a series of drug profiles</strong></span></div>
+          <div class="hero-badge"><i class="fas fa-book-open"></i><span>Built from a structured literature collection — not an exhaustive census</span></div>
+        </div>
+      </div>
+      <div class="page-toc-wrap">
+        <div class="page-toc" id="pageToc">
+          <div class="page-toc-header"><i class="fas fa-list-ul"></i> On this page</div>
+          <div class="page-toc-links" id="pageTocLinks"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="what-dimd" id="pn-identity">
+      <div class="section-inner">
+        <div class="section-label">Drug Identification</div>
+        <h2 class="section-title">Atorvastatin at a Glance</h2>
+        <div class="section-divider"></div>
+        <p class="body-text">Atorvastatin is a synthetic HMG-CoA reductase inhibitor (a statin) given by mouth as the calcium salt (Lipitor and generics). It was synthesized at Warner-Lambert's Parke-Davis unit in the 1980s and carried the developmental code CI-981. It competitively blocks the enzyme that makes mevalonate, the first committed step of cholesterol synthesis, and it is the most prescribed drug in the United States by estimated prescription count. <a class="ref-cite" href="evidence.html#ref-clincalc2023">ClinCalc LLC (DrugStats database) 2023</a> Its intended action is therefore not mitochondrial: the mitochondrial questions concern what follows when the mevalonate pathway is reduced in muscle, liver, heart, pancreas and brain, and whether atorvastatin or its lactone form also acts on mitochondrial proteins directly. This profile keeps three things apart throughout: the parent acid and its active hydroxylated metabolites; the inactive-for-cholesterol lactone forms; and other statins, whose results are not assigned to atorvastatin.</p><div class="prof-facts"><div class="prof-fact"><span>Class</span><strong>HMG-CoA reductase inhibitor (statin); synthetic, lipophilic</strong></div><div class="prof-fact"><span>Developmental designation</span><strong>CI-981 (also listed as atorvastatin hemicalcium)</strong></div><div class="prof-fact"><span>Trade name</span><strong>Lipitor (Pfizer/Parke-Davis); generics</strong></div><div class="prof-fact"><span>Molecular formula</span><strong>C₃₃H₃₅FN₂O₅ (acid)</strong></div><div class="prof-fact"><span>Average molecular weight</span><strong>558.64 g/mol (acid); calcium salt trihydrate 1209.42 per the label</strong></div><div class="prof-fact"><span>CAS Registry Numbers</span><strong>134523-00-5 (acid); 134523-03-8 (calcium salt)</strong></div><div class="prof-fact"><span>U.S. application</span><strong>NDA 20-702; approved December 1996</strong></div></div><h3 class="prof-sub" style="margin-top:0.5rem;">Authoritative drug resources</h3><p class="body-text" style="max-width:760px;">These sources describe approved use, dosing, interactions and chemistry. This profile does not duplicate them.</p><div class="res-grid"><a class="res-card" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/020702s081lbl.pdf" target="_blank" rel="noopener noreferrer"><span class="res-tag">FDA-labeling</span><h4>FDA label — Lipitor (revised 4/2024)</h4><p>Current prescribing information on indications, dosing, pharmacokinetics, myopathy, immune-mediated necrotizing myopathy, hepatic and glucose warnings, and interactions.</p></a><a class="res-card" href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=atorvastatin" target="_blank" rel="noopener noreferrer"><span class="res-tag">FDA-labeling</span><h4>DailyMed — atorvastatin labels</h4><p>Current brand and generic labels.</p></a><a class="res-card" href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-important-safety-label-changes-cholesterol-lowering-statin-drugs" target="_blank" rel="noopener noreferrer"><span class="res-tag">FDA</span><h4>FDA Drug Safety Communication, February 2012</h4><p>Class-wide label changes on blood sugar, cognitive effects and liver-enzyme monitoring.</p></a><a class="res-card" href="https://pubchem.ncbi.nlm.nih.gov/compound/60823" target="_blank" rel="noopener noreferrer"><span class="res-tag">Reference</span><h4>PubChem — atorvastatin (CID 60823)</h4><p>Chemical structure, identifiers and properties.</p></a><a class="res-card" href="https://clincalc.com/DrugStats/Drugs/atorvastatin" target="_blank" rel="noopener noreferrer"><span class="res-tag">Reference</span><h4>ClinCalc DrugStats — atorvastatin</h4><p>Estimated U.S. outpatient prescription and patient counts by year.</p></a></div>
+      </div>
+    </section>
+
+    <section class="alt-bg-1" id="pn-targets">
+      <div class="section-inner">
+        <div class="section-label">Molecular Targets</div>
+        <h2 class="section-title">Targets and Mechanisms</h2>
+        <div class="section-divider"></div>
+        <ul class="prof-list"><li><strong>Intended target (on-target).</strong> Atorvastatin competitively inhibits HMG-CoA reductase, which converts HMG-CoA to mevalonate. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> Mevalonate feeds more than cholesterol: farnesyl and geranylgeranyl isoprenoids used to attach proteins to membranes (prenylation), dolichol, and the side chain of coenzyme Q10. Every mitochondrial consequence of reduced mevalonate flux is on-target in the pharmacological sense even though it is not the intended therapeutic effect.</li><li><strong>Coenzyme Q10 and the electron-transport chain.</strong> Coenzyme Q10 carries electrons from complexes I and II to complex III. Muscle ubiquinone fell with simvastatin but not with atorvastatin in one randomized study <a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a>, so coenzyme Q10 depletion cannot be treated as the sole or universal mechanism, and for atorvastatin specifically it is not established in human muscle. In human islet and INS-1 cells atorvastatin lowered COQ10B protein, and mevalonate restored it. <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a></li><li><strong>Direct respiratory off-targets (off-target).</strong> Several statin lactones inhibited complex III at its Qo site, by up to 84% in myoblasts <a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a>. In human muscle homogenates exposed in the laboratory, atorvastatin inhibited complex IV at low-nanomolar concentrations and complex III at higher ones, but not complexes I or II. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> These are drug-added-to-tissue experiments and are not the same as measuring those complexes after a patient has taken the drug.</li><li><strong>Mitochondrial protein import and quality control.</strong> Statin exposure lowered TOMM40 and TOMM22 and impaired mitochondrial function, dynamics and mitophagy in myotubes, with partial rescue by restoring TOMM40/TOMM22. <a class="ref-cite" href="evidence.html#ref-yang2025">Yang et al. 2025</a> The statin tested and whether atorvastatin alone shows the effect were not separated in the summary used for this profile.</li><li><strong>Redox and cell-communication signaling.</strong> Atorvastatin raised mitochondrial ROS and system xC− dependent glutamate efflux in myotubes. <a class="ref-cite" href="evidence.html#ref-rebalka2019">Rebalka et al. 2019</a></li><li><strong>Immune target (a separate mechanism).</strong> The statin target enzyme itself, HMG-CoA reductase, is the autoantigen in anti-HMGCR immune-mediated necrotizing myopathy, an autoimmune disease that can persist after statin withdrawal. <a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a> It is not a mitochondrial mechanism and is not presented here as part of a mitochondrial cascade.</li></ul>
+      </div>
+    </section>
+
+    <section class="alt-bg-2" id="pn-domains">
+      <div class="section-inner">
+        <div class="section-label">Eight Mitochondrial Functions</div>
+        <h2 class="section-title">Effects Across the Eight Domains of Mitochondrial Function</h2>
+        <div class="section-divider"></div>
+        <p class="body-text" style="max-width:780px;">These follow the eight functions described in <a class="ref-cite" href="science.html#pn-signaling">Beyond the Powerhouse</a>. Each part records what atorvastatin studies measured, the concentration and duration used, and where results conflict. Findings are specific to atorvastatin; they are not extrapolated from other statins, and where a function was not measured for atorvastatin the profile says so.</p><div class="bp-wrap"><div class="bp-controls"><button type="button" class="bp-toggle-all" id="bpToggleAll" aria-pressed="false">Expand all</button></div><div class="bp-list">              <details class="bp-item" id="pf-bioenergetics">
+                <summary><span class="bp-num">1</span><span class="bp-title">Cellular Bioenergetics</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p><strong>Human muscle after oral dosing.</strong> Eight sedentary overweight adults took atorvastatin 80 mg a day for 56 days, with muscle biopsies at days 0, 14, 28 and 56. Maximal ADP-stimulated respiration in permeabilized fibers fell progressively, by more than 30% at day 56 and significantly at days 28 and 56 (not day 14); glutamate-, complex I- and succinate-supported respiration fell similarly, apparent Km did not change, and adding FCCP or cytochrome c did not restore respiration. Citrate synthase and respiratory-chain protein levels were unchanged. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> There was no control group, no randomization and one dose; the effect is a change from each person's own baseline.</p><p><strong>Which enzyme?</strong> The same paper tested atorvastatin added to day-0 muscle homogenates: complex IV was inhibited about 50% at roughly 10 nM and complex III in a dose-dependent way (about 70% at 1.5 mM), whereas complexes I and II were unaffected. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> Because complex-level activity was not measured in the biopsies from dosed participants, the paper does not show that the in vivo respiratory loss is caused by complex III or IV inhibition. The authors argue against ATP-synthase inhibition and outer-membrane damage.</p><p><strong>Lactone forms and complex III.</strong> In myoblasts several statin lactones were about three-fold more potent cytotoxicants than the matching acids and inhibited complex III up to 84%; muscle from patients with statin-induced myopathy showed about 18% lower complex III activity. <a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a> Atorvastatin-specific values were not extracted from the abstract-level source, and the 18% figure is a cross-sectional difference in patients, not a measurement of atorvastatin before and after.</p><p><strong>Human ex vivo heart and skeletal muscle.</strong> Tissue from patients taking atorvastatin, rosuvastatin, simvastatin or pravastatin showed lower respiration in skeletal and cardiac muscle, similar statin tissue levels in both, complex III inhibition in skeletal but not cardiac muscle, and unchanged ex vivo contractility. <a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a> This is grouped-statin evidence from patients with heart disease.</p><p><strong>Pancreatic β cells.</strong> Atorvastatin at 10 or 100 ng/mL lowered ATP and representative subunits of complexes I, III, IV and V in INS-1 cells and, at 100 ng/mL for 48 hours, lowered insulin secretion in human islets; pravastatin did not. <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a> These measurements used protein levels and ATP, not oxygen consumption or membrane potential.</p><p><strong>Whole-body and clinical measures.</strong> After eight weeks of atorvastatin, resting and submaximal energy expenditure, fatty-acid oxidation, maximal oxygen uptake and anaerobic threshold did not change. <a class="ref-cite" href="evidence.html#ref-chung2008">Chung et al. 2008</a> In a 420-person placebo-controlled trial of atorvastatin 80 mg for six months, strength and exercise capacity did not change significantly while myalgia was more frequent (19 versus 10). <a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a> These are clinical and whole-body endpoints, not direct mitochondrial measurements, and they do not contradict a localized loss in permeabilized-fiber respiration; the maximal oxygen uptake result in the biopsy study itself was flat on average with five of eight participants lower.</p><p class="bp-exposure"><b>Exposure context</b>Ryan: 80 mg/day orally; muscle drug measured in five samples, estimated at about 5–39 nM (≈ 3–22 ng/mL), a range the authors consider too small to interpret. In vitro arms: complex IV ≈ 10 nM (≈ 5.6 ng/mL), complex III up to 1.5 mM (≈ 840 µg/mL), fibers 10 µM (≈ 5.6 µg/mL). Urbano: 10–100 ng/mL (≈ 18–180 nM). Typical plasma values are in the exposure table below; tissue and mitochondrial concentrations are not plasma concentrations.</p></div>
+              </details>              <details class="bp-item" id="pf-metabolism">
+                <summary><span class="bp-num">2</span><span class="bp-title">Metabolism</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p><strong>On-target metabolic effect.</strong> Blocking HMG-CoA reductase lowers hepatic cholesterol synthesis and LDL cholesterol; in the human study LDL fell 47% and total cholesterol 32%. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> In muscle, atorvastatin raised campesterol, a plant sterol marker of altered sterol metabolism, in the same randomized trial that found no atorvastatin effect on muscle ubiquinone. <a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a></p><p><strong>Glucose handling.</strong> In the biopsy study six of eight participants had lower insulin sensitivity on intravenous glucose testing; the two who improved were women who lost 3–5 kg, so weight change confounds the result. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> In human islets and INS-1 cells atorvastatin lowered basal and glucose-stimulated insulin secretion and ATP, with mevalonate and N-acetylcysteine reversing the defects while co-applied. <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a> The U.S. label has carried a warning about increases in blood sugar and HbA1c since 2012. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> Whether the cell findings are the mechanism of that clinical signal is a hypothesis; the moxifloxacin islet findings (<a class="ref-cite" href="moxifloxacin.html">moxifloxacin profile</a>) used mouse islets acutely and a different drug target, and the two sets of results share a cell type and a theme, not a demonstrated mechanism.</p><p><strong>Heart fuel use.</strong> In human heart tissue from statin users, fatty-acid oxidation and complex I and II activity were lower without a change in ex vivo contractility. <a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a> The authors attribute the preserved contraction to the heart's high mitochondrial content; that is an interpretation.</p><p class="bp-exposure"><b>Exposure context</b>Ryan: IVGTT after 56 days of 80 mg/day; Urbano: human islets 48 h, 100 ng/mL produced the main effect (the 10 ng/mL islet change was not significant).</p></div>
+              </details>              <details class="bp-item" id="pf-genomes">
+                <summary><span class="bp-num">3</span><span class="bp-title">Mitochondrial Genome and Gene Expression</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>No atorvastatin-specific measurement of mitochondrial DNA copy number, deletions or mitochondrial transcription in human muscle was found in the collected sources, so this domain is mostly a gap. The closest data are indirect: in the human biopsy study citrate synthase and respiratory-chain protein levels did not change while respiration fell, which argues against a simple loss of mitochondrial content over 56 days. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></p><p>Transcriptional control of mitochondrial biogenesis is affected in animal and patient tissue: atorvastatin was reported to raise PGC-1 family expression in rat heart and lower it in skeletal muscle, and patients with statin myopathy had lower PGC-1 mRNA in deltoid biopsies. <a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a> In mice, atorvastatin 5 mg/kg/day for two weeks had opposite effects in glycolytic and oxidative muscle that depended on PGC-1β. <a class="ref-cite" href="evidence.html#ref-pgc1b2018">(author list not extracted) 2018</a> These are expression and biogenesis-signaling results, not mitochondrial DNA measurements.</p><p class="bp-exposure"><b>Exposure context</b>Mouse atorvastatin 5 mg/kg/day for two weeks; human biopsy study 80 mg/day for 56 days. No human mitochondrial-DNA data located.</p></div>
+              </details>              <details class="bp-item" id="pf-calcium">
+                <summary><span class="bp-num">4</span><span class="bp-title">Calcium Signaling and the Sarcoplasmic Reticulum</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>In the biopsy study, calcium retention capacity of permeabilized muscle fibers (a measure of resistance to calcium-triggered permeability transition) was lower after atorvastatin treatment. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> The authors discuss disruption of calcium homeostasis as a statin mechanism proposed in earlier literature.</p><p>A ryanodine-receptor (RyR1) leak mechanism for statin myotoxicity has been described in the literature, with a commentary and an underlying 2019 study identified during searching; neither was extracted for this profile, so no atorvastatin-specific statement about the sarcoplasmic reticulum is made here and the item is carried as an outstanding verification.</p><p class="bp-exposure"><b>Exposure context</b>Calcium retention capacity was measured in biopsies from participants taking 80 mg/day for up to 56 days; no sarcoplasmic-reticulum calcium measurement was found for atorvastatin.</p></div>
+              </details>              <details class="bp-item" id="pf-redox">
+                <summary><span class="bp-num">5</span><span class="bp-title">Redox Regulation and Immune Signaling</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p><strong>Increases in oxidant signal.</strong> Atorvastatin raised mitochondrial ROS in mouse myotubes by about 41% and glutamate efflux through system xC− by up to about 122%; sulfasalazine blocked the glutamate rise, the glutamate effect also appeared in primary human myotubes but not in fibroblasts, and α-tocopherol and cysteamine reduced it. <a class="ref-cite" href="evidence.html#ref-rebalka2019">Rebalka et al. 2019</a> The authors propose that the glutamate could drive peripheral pain signaling and that xC− activation offsets oxidative stress by raising cysteine and glutathione; pain was not measured, so the link to myalgia is proposed and not demonstrated.</p><p><strong>Not all readouts rise.</strong> In permeabilized human muscle fibers H₂O₂ emission fell only with succinate after atorvastatin. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> In islet cells, ROS rose in a dose- and time-dependent way and N-acetylcysteine restored complex protein levels, ATP and secretion in INS-1 cells. <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a> The skeletal-muscle ROS signal depends on the model, and the effect is cell-type specific.</p><p><strong>Heart versus skeletal muscle.</strong> In rat heart atorvastatin was reported to lower ROS and raise antioxidant capacity, whereas skeletal muscle showed a large ROS increase, impaired mitochondria and reduced biogenesis signaling, with quercetin counteracting the skeletal-muscle effects in rat. <a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a></p><p class="bp-exposure"><b>Exposure context</b>Rebalka: atorvastatin concentration not extracted from the abstract-level source. Urbano: 10–100 ng/mL. Ryan: H₂O₂ emission in fibers from dosed participants.</p></div>
+              </details>              <details class="bp-item" id="pf-quality">
+                <summary><span class="bp-num">6</span><span class="bp-title">Mitochondrial Dynamics, Biogenesis and Quality Control</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Statin exposure lowered TOMM40 and TOMM22, impaired function, dynamics and mitophagy and raised superoxide in mouse and primary human myotubes, with partial rescue on restoring the import components. <a class="ref-cite" href="evidence.html#ref-yang2025">Yang et al. 2025</a> In astrocytes, statin-induced coenzyme Q depletion lowered ATP-linked respiration and raised proton leak while driving fission and altered biogenesis, which the authors describe as active remodeling rather than simple energy failure. <a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a> Both are statin studies in which an atorvastatin-only result was not extracted.</p><p>Biogenesis responses differ by tissue and muscle type: increased in rat heart and in oxidative mouse muscle, decreased in glycolytic mouse muscle and in biopsies from patients with statin myopathy. <a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a> · <a class="ref-cite" href="evidence.html#ref-pgc1b2018">(author list not extracted) 2018</a> A conclusion that atorvastatin impairs quality control in human muscle cannot be drawn from these data; an adaptive response is as consistent with them as an injury response.</p><p class="bp-exposure"><b>Exposure context</b>Cell and animal models; tissue-specific direction of effect. No human atorvastatin mitophagy or dynamics measurement was found.</p></div>
+              </details>              <details class="bp-item" id="pf-biosynthesis">
+                <summary><span class="bp-num">7</span><span class="bp-title">Biosynthesis and Cofactor Supply</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p><strong>On-target pathway.</strong> The mevalonate pathway supplies isoprenoids for prenylation, dolichol and the coenzyme Q10 side chain, and atorvastatin lowers its flux by design. The mevalonate rescue in islet and INS-1 cells (500 µM restored complex protein levels, COQ10B and secretion) shows that in that model the defects depend on the pathway being blocked, not on a direct drug action on the complexes. <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a></p><p><strong>Coenzyme Q10 is not a single quantity.</strong> Circulating, muscle-tissue and mitochondrial coenzyme Q10, and its function in the electron-transport chain, are different measurements. In the randomized trial, muscle ubiquinone fell with simvastatin 80 mg but not with atorvastatin 40 mg or placebo, although muscle sterols changed with both statins. <a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a> Coenzyme Q10 was not measured in the biopsy study. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> Astrocyte studies tie statin-induced coenzyme Q deficiency to respiratory and metabolic change. <a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a> A reduction in coenzyme Q10 is therefore one possible route, shown for some statins and cell types, and not a demonstrated universal explanation for atorvastatin in human muscle.</p><p><strong>Separating on-target from off-target.</strong> Findings rescued by mevalonate or by replacing downstream products point to the intended pathway; findings produced by adding drug to tissue or isolated enzymes at nanomolar to millimolar levels, or specific to the lactone, point to direct off-target interaction. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> · <a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a> Most studies in this collection do not run the discriminating experiment.</p><p class="bp-exposure"><b>Exposure context</b>Urbano: mevalonate 50–1000 µM tested, 500 µM effective; Päivä: atorvastatin 40 mg and simvastatin 80 mg arms as described in the abstract-level source.</p></div>
+              </details>              <details class="bp-item" id="pf-fate">
+                <summary><span class="bp-num">8</span><span class="bp-title">Cell Fate, Senescence and Regeneration</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>In mouse oxidative muscle atorvastatin was reported to decrease apoptosis while in glycolytic muscle it impaired mitochondrial function. <a class="ref-cite" href="evidence.html#ref-pgc1b2018">(author list not extracted) 2018</a> No atorvastatin-specific measurement of cellular senescence, mitochondrial permeability-transition-driven death in human muscle in vivo, or satellite-cell regeneration was found in the collected sources; the reduced calcium retention capacity in human fibers indicates greater susceptibility to calcium-triggered permeability transition ex vivo, which was not tested as cell death. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></p><p>Regeneration has an unusual role in the immune disease: statin exposure is described as upregulating HMG-CoA reductase on regenerating muscle fibers in genetically susceptible people, sustaining an autoimmune response. <a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a> That is a regeneration-linked immune mechanism and not evidence about mitochondrial recovery.</p><p><strong>Other organs.</strong> Liver: the label records transaminase elevations (persistent increases above three times the upper limit of normal in about 0.7% of trial patients) and rare hepatic failure after marketing. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> No hepatic mitochondrial measurement for atorvastatin was extracted. Heart: see the ex vivo findings under Cellular Bioenergetics. Pancreas: see Metabolism. Brain: astrocyte models of statin-induced coenzyme Q loss exist <a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a>; the 2012 label change describes generally non-serious and reversible cognitive effects. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> No atorvastatin-specific neuronal mitochondrial measurement was found.</p><p class="bp-exposure"><b>Exposure context</b>Mouse atorvastatin 5 mg/kg/day for two weeks; human fibers from participants after up to 56 days at 80 mg/day.</p></div>
+              </details></div></div><h3 class="prof-sub">Where the findings disagree</h3><ul class="prof-list"><li><strong>Human muscle respiration: a large fall versus no whole-body change.</strong> Permeabilized fibers from eight adults on 80 mg/day showed more than a 30% fall in maximal respiration by day 56 (<a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a>); eight weeks of atorvastatin did not change whole-body energy expenditure, fat oxidation or maximal oxygen uptake (<a class="ref-cite" href="evidence.html#ref-chung2008">Chung et al. 2008</a>); and 420 participants on 80 mg for six months showed no significant change in strength or exercise capacity (<a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a>). The designs, doses, durations and endpoints differ, and these are indirect measures; they bound the clinical meaning of the respirometry result without cancelling it.</li><li><strong>Coenzyme Q10: lower with one statin, not with atorvastatin.</strong> Muscle ubiquinone fell with simvastatin but not with atorvastatin (<a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a>); atorvastatin lowered COQ10B protein in islet cells (<a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a>); and coenzyme Q was not measured in the biopsy study (<a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a>). Different statins, tissues, doses and analytes are involved.</li><li><strong>Skeletal versus cardiac muscle.</strong> Complex III inhibition was seen in skeletal but not cardiac tissue of statin users and contractility was unchanged (<a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a>); atorvastatin raised biogenesis signaling in rat heart and lowered it in skeletal muscle (<a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a>). Direction of effect depends on tissue.</li><li><strong>Which enzyme is the off-target.</strong> Complex III (Qo site) for lactones (<a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a>), complex IV for atorvastatin added to muscle homogenates (<a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a>), and complexes I, III, IV and V by protein level in islet cells (<a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a>). The assays (activity, protein level, respiration), forms (acid, lactone), concentrations and tissues differ, so these cannot yet be merged into one mechanism.</li><li><strong>Pharmacological versus pharmacologic-target-independent action.</strong> Mevalonate reversed the islet-cell defects (<a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a>), which supports a mevalonate-pathway explanation in that model, while enzyme inhibition by the drug added to homogenates (<a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a>) and lactone effects on isolated respiration (<a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a>) point to direct action. Both may operate.</li></ul>
+      </div>
+    </section>
+
+    <section class="alt-bg-1" id="pn-additional">
+      <div class="section-inner">
+        <div class="section-label">Additional Mechanisms</div>
+        <h2 class="section-title">Additional Mechanisms of Toxicity</h2>
+        <div class="section-divider"></div>
+        <p class="body-text" style="max-width:780px;">These pathways are not mitochondrial in the narrow sense but intersect with it. They are kept brief here.</p><div class="bp-wrap"><div class="bp-list">              <details class="bp-item" id="pf-imnm">
+                <summary><span class="bp-num">1</span><span class="bp-title">Immune-mediated necrotizing myopathy (anti-HMGCR)</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>The label describes immune-mediated necrotizing myopathy as a rare autoimmune condition and says to discontinue atorvastatin if it is suspected. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> The review of the discovery of anti-HMGCR antibodies describes severe, persistent necrotizing myopathy despite statin withdrawal, with the statin target as autoantigen, a strong HLA-DRB1*11:01 association, occurrence in statin-naive patients including children, and response to immunotherapy. <a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a> This is an immune mechanism with a self-sustaining component (HMG-CoA reductase upregulated on regenerating fibers). It is not automatically a self-propagating mitochondrial cascade, and no mitochondrial measurement in this disease was collected. A 2022 systematic review of case reports gave an incidence of roughly 2–3 per 100,000; that figure was not independently verified.</p></div>
+              </details>              <details class="bp-item" id="pf-liver">
+                <summary><span class="bp-num">2</span><span class="bp-title">Liver effects</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>The label reports transaminase elevations, persistent in about 0.7% of trial patients at more than three times the upper limit of normal, and rare fatal and non-fatal hepatic failure after marketing. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> In the 56-day human biopsy study bilirubin and alkaline phosphatase rose but stayed within normal limits. <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a> The 2012 communication removed the recommendation for routine periodic liver-enzyme monitoring. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> No atorvastatin-specific hepatic mitochondrial measurement was located.</p></div>
+              </details>              <details class="bp-item" id="pf-glucose">
+                <summary><span class="bp-num">3</span><span class="bp-title">Glucose dysregulation</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>Increases in HbA1c and fasting glucose are described in the label, a warning added to all statin labels in 2012. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> The mitochondrial findings in islet cells and the insulin-sensitivity result in the biopsy study are described under Metabolism; clinical glucose effects and mitochondrial findings have not been linked experimentally.</p></div>
+              </details>              <details class="bp-item" id="pf-myalgia">
+                <summary><span class="bp-num">4</span><span class="bp-title">Statin-associated muscle symptoms and rhabdomyolysis</span><i class="fas fa-chevron-down bp-chev" aria-hidden="true"></i></summary>
+                <div class="bp-body"><p>In the 420-person trial, myalgia was reported by 19 atorvastatin 80 mg and 10 placebo participants, creatine kinase rose on average without any value above ten times normal, and function did not differ. <a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a> The label lists age 65 or older, uncontrolled hypothyroidism, renal impairment, higher doses and certain interacting drugs as risk factors and describes discontinuation if markedly elevated creatine kinase or myopathy occurs. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> Muscle symptoms, creatine kinase elevation, rhabdomyolysis and mitochondrial respiration are different quantities and were not measured together in one atorvastatin cohort in the collected literature.</p></div>
+              </details></div></div>
+      </div>
+    </section>
+
+    <section class="alt-bg-2" id="pn-tissue">
+      <div class="section-inner">
+        <div class="section-label">Tissue-Specific Evidence</div>
+        <h2 class="section-title">Experimental Evidence by Tissue and Model</h2>
+        <div class="section-divider"></div>
+        <p class="body-text" style="max-width:780px;">Most evidence comes from cultured cells. Cell lines, primary cells and animals respond differently, and the table keeps the model, species and exposure alongside each finding.</p><div class="prof-table-wrap"><table class="prof-table"><thead><tr><th>Tissue / model</th><th>Species</th><th>Findings</th><th>Exposure</th><th>Evidence</th></tr></thead><tbody><tr><td>Vastus lateralis (biopsy, in vivo dosing)</td><td>Human</td><td>Maximal ADP-stimulated respiration fell more than 30% by day 56; ETS and citrate synthase protein unchanged; calcium retention capacity lower; no post-withdrawal biopsy</td><td>80 mg/day, 56 days (n = 8)</td><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></td></tr><tr><td>Muscle homogenate and fibers (drug added in vitro)</td><td>Human</td><td>Complex IV inhibited ~50% at ~10 nM; complex III inhibited dose-dependently; complexes I and II unaffected; fibers exposed to 10 µM also showed lower respiration</td><td>Laboratory exposure, nM to mM</td><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></td></tr><tr><td>Muscle (randomized trial)</td><td>Human</td><td>Muscle ubiquinone unchanged with atorvastatin (fell with simvastatin); campesterol rose with both</td><td>Atorvastatin 40 mg, 8 weeks (per abstract-level source)</td><td><a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a></td></tr><tr><td>Whole body (gas exchange)</td><td>Human</td><td>No change in energy expenditure, fat oxidation, VO₂max or anaerobic threshold</td><td>8 weeks</td><td><a class="ref-cite" href="evidence.html#ref-chung2008">Chung et al. 2008</a></td></tr><tr><td>Strength and exercise capacity (RCT)</td><td>Human</td><td>No significant change; more myalgia (19 vs 10)</td><td>80 mg/day, 6 months (n = 420)</td><td><a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a></td></tr><tr><td>Heart auricle and skeletal muscle (ex vivo)</td><td>Human</td><td>Lower respiration in both; lower heart FAO and complexes I and II; complex III inhibition in skeletal muscle only; contractility preserved (grouped statins)</td><td>Clinical statin use</td><td><a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a></td></tr><tr><td>Human islets; INS-1 cells</td><td>Human; rat</td><td>Lower insulin secretion, ATP, complex I/III/IV/V proteins, COQ10B; higher ROS; mevalonate and NAC reversed (INS-1); pravastatin inactive</td><td>10–100 ng/mL, 24–48 h</td><td><a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a></td></tr><tr><td>C2C12 and primary myotubes</td><td>Mouse; human</td><td>Mitochondrial ROS ↑ ~41%; glutamate efflux ↑ up to ~122% via system xC−; not in fibroblasts</td><td>Concentration not extracted</td><td><a class="ref-cite" href="evidence.html#ref-rebalka2019">Rebalka et al. 2019</a></td></tr><tr><td>Myoblasts and patient muscle</td><td>Mouse; human</td><td>Lactones inhibit complex III up to 84%; ~18% lower complex III activity in myopathy muscle (grouped statins)</td><td>Concentrations not extracted</td><td><a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a></td></tr><tr><td>Cardiac and skeletal muscle; patient biopsies</td><td>Rat; human</td><td>Heart: biogenesis and antioxidants ↑; skeletal muscle: ROS ↑, biogenesis ↓; patient deltoid biopsies lower PGC-1 mRNA</td><td>Doses not extracted</td><td><a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a></td></tr><tr><td>Glycolytic and oxidative muscle; PGC-1β knockout</td><td>Mouse</td><td>Impaired mitochondrial function in glycolytic muscle; enhanced in oxidative muscle with less apoptosis; genotype-dependent</td><td>5 mg/kg/day, 2 weeks</td><td><a class="ref-cite" href="evidence.html#ref-pgc1b2018">(author list not extracted) 2018</a></td></tr><tr><td>Myotubes (TOMM40/22)</td><td>Mouse; human</td><td>Import-complex components down; function, dynamics, mitophagy impaired; partial rescue (statin not separated)</td><td>Not extracted</td><td><a class="ref-cite" href="evidence.html#ref-yang2025">Yang et al. 2025</a></td></tr><tr><td>Astrocytes</td><td>Rat</td><td>Coenzyme Q deficiency; lower ATP-linked respiration; higher proton leak; remodeling (statin not separated)</td><td>Not extracted</td><td><a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a></td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="alt-bg-1" id="pn-clinical">
+      <div class="section-inner">
+        <div class="section-label">Clinical and Regulatory Correlations</div>
+        <h2 class="section-title">Clinical and Regulatory Context</h2>
+        <div class="section-divider"></div>
+        <ul class="prof-list"><li><strong>Therapeutic benefit.</strong> Atorvastatin is approved to reduce the risk of myocardial infarction and stroke and to lower LDL cholesterol; the label describes dose ranges of 10–80 mg once daily. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> This profile does not evaluate that benefit and is not guidance to stop or change a medicine; decisions about statin treatment belong with the patient's prescriber.</li><li><strong>Muscle.</strong> Muscle pain, weakness and cramps (statin-associated muscle symptoms), creatine-kinase elevation, myopathy and rhabdomyolysis lie on a spectrum with different frequencies. In a placebo-controlled trial of atorvastatin 80 mg, myalgia was more frequent (19 versus 10 participants), creatine kinase rose slightly on average, no value exceeded ten times normal, and strength and exercise capacity did not differ. <a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a> Risk factors in the label include age 65 and over, hypothyroidism, renal impairment, higher doses and interacting drugs. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a></li><li><strong>Immune-mediated necrotizing myopathy.</strong> A rare autoimmune myopathy with anti-HMGCR antibodies that can progress after the statin is stopped and is treated with immunotherapy; the label says to discontinue atorvastatin if it is suspected. <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> · <a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a></li><li><strong>Glucose and liver.</strong> The label carries warnings about increases in blood sugar and HbA1c (added class-wide in 2012) and about transaminase elevations and rare hepatic failure. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> · <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a></li><li><strong>Statin plus fluoroquinolone.</strong> A systematic review found 16 case reports of combined statin and quinolone use with rhabdomyolysis (12), hepatitis, myopathy, weakness or tendinopathy; most patients were over 60, many had kidney disease or took CYP3A4, P-gp or OATP1B1 inhibitors, and all recovered clinically in about 3 to 28 days after the drugs were stopped. <a class="ref-cite" href="evidence.html#ref-zhou2024">Zhou et al. 2024</a> The authors explain the interaction by pharmacokinetics. Case reports cannot establish incidence, causation or synergy, no study examined whether the two drugs combine at the level of the mitochondria, and moxifloxacin did not appear in the series. How the two classes could combine mitochondrially is addressed as a research question in <a class="ref-cite" href="science.html#pn-combined">Combined Exposure and Mitochondrial Burden</a>.</li><li><strong>Regulatory history.</strong> Lipitor (NDA 20-702) was approved in December 1996. A 1997 Federal Register notice records the regulatory review period used for patent-term restoration. Later label changes in this collection include the 2012 class-wide changes on blood sugar, cognition and liver monitoring, and, per the Pfizer label history, an immune-mediated necrotizing myopathy warning in September 2020 and a revised myopathy and rhabdomyolysis warning in November 2020; the current label retrieved was revised 4/2024. <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a> · <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a> Original FDA review documents, postmarketing communications beyond 2012 and guideline history were not extracted and are recorded as outstanding.</li><li><strong>Prescribing volume.</strong> About 115.3 million prescriptions to about 29.4 million patients in 2023, an outpatient estimate drawn from U.S. government data by a third-party database. <a class="ref-cite" href="evidence.html#ref-clincalc2023">ClinCalc LLC (DrugStats database) 2023</a> The estimate relates to prescriptions in one year; the survey method and weighting were not extracted.</li></ul><h3 class="prof-sub">Human exposure: atorvastatin pharmacokinetics</h3><p class="body-text" style="max-width:780px;">These values describe atorvastatin specifically and are drawn from the prescribing information and published pharmacokinetic studies. They are not interchangeable with values for other statins.</p><div class="prof-table-wrap"><table class="prof-table"><thead><tr><th>Parameter</th><th>Reported value</th><th>Source</th></tr></thead><tbody><tr><td>Dose range</td><td>10–80 mg once daily in adults; starting dose 10–20 mg (40 mg if more than 45% LDL-C lowering is needed)</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Absolute bioavailability</td><td>About 14%; systemic availability of HMG-CoA reductase inhibitory activity about 30%</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Peak and food</td><td>Peak plasma level in 1–2 h; food lowers Cmax about 25% and AUC about 9%; evening dosing gives about 30% lower Cmax and AUC with similar LDL-C effect</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Distribution</td><td>Volume of distribution about 381 L; protein binding 98% or more; blood-to-plasma ratio about 0.25</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Metabolism and active metabolites</td><td>Extensive; CYP3A4 important; ortho- and para-hydroxylated active derivatives plus beta-oxidation products; active metabolites account for about 70% of circulating inhibitory activity</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Half-life</td><td>Parent about 14 h; inhibitory activity 20–30 h</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Excretion</td><td>Mainly bile, no enterohepatic recirculation; under 2% in urine</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Transporters</td><td>Substrate of OATP1B1 and OATP1B3; BCRP efflux; P-glycoprotein discussed in interactions</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Special populations</td><td>Healthy elderly: Cmax about 40% and AUC about 30% higher; Child-Pugh A: Cmax and AUC each about 4-fold; Child-Pugh B: about 16-fold and 11-fold</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Lactone forms</td><td>Acid converts to lactone spontaneously or by UGT1A1 and UGT1A3 glucuronidation; the low-expression UGT1A1*28 allele was associated with lower plasma lactone. The retrieved label text does not discuss lactones; plasma lactone exposure relative to the acid was not extracted from a primary source</td><td><a class="ref-cite" href="evidence.html#ref-stormo2013">Stormo et al. 2013</a></td></tr><tr><td>Genetics</td><td>CYP3A5*3/*3 carriers had Cmax and AUC 2.6- and 2.8-fold those of CYP3A5*1/*1; SLCO1B1 c.521T>C also raised AUC</td><td><a class="ref-cite" href="evidence.html#ref-slco1b1cyp3a5">(author list not extracted) 2022</a></td></tr><tr><td>Tissue and mitochondrial concentration</td><td>Muscle drug level measured in five biopsy samples (est. 5–39 nM); mitochondrial concentration not found</td><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></td></tr><tr><td>Interaction risk factors named by the label</td><td>Cyclosporine, gemfibrozil, several antivirals, azole antifungals, macrolides, niacin, fibrates, colchicine and grapefruit juice; rifampin may lower levels. Fluoroquinolones and coenzyme Q10 do not appear in the retrieved table</td><td>FDA label (Lipitor, 4/2024)</td></tr><tr><td>Estimated U.S. use</td><td>About 115.3 million prescriptions and 29.4 million patients in 2023; rank 1; about 58.4% of statin prescriptions</td><td><a class="ref-cite" href="evidence.html#ref-clincalc2023">ClinCalc LLC (DrugStats database) 2023</a></td></tr></tbody></table></div><h3 class="prof-sub">Exposure forms and the questions they raise</h3><p class="body-text" style="max-width:780px;">Plasma level of the parent acid, active hydroxylated metabolites, lactone forms and tissue level are different quantities, and a pharmacokinetic reason for higher exposure is not the same as a mitochondrial reason for injury.</p><div class="prof-table-wrap"><table class="prof-table"><thead><tr><th>Quantity or situation</th><th>What was measured</th><th>What it does not show</th></tr></thead><tbody><tr><td>Parent acid and active metabolites</td><td>Label-level plasma pharmacokinetics; about 70% of circulating inhibitory activity from metabolites; 14% bioavailability.</td><td>These describe cholesterol-enzyme inhibition, not mitochondrial concentration or effect.</td></tr><tr><td>Lactone forms</td><td>Formed by UGT glucuronidation or spontaneously; lower with UGT1A1*28; in myoblasts lactones were roughly three-fold more cytotoxic than acids.</td><td>No atorvastatin-lactone concentration in human muscle or mitochondria was found; the clinical link between lactone exposure and muscle symptoms is a hypothesis.</td></tr><tr><td>Muscle tissue</td><td>Five muscle samples after dosing, est. 5–39 nM; statin levels similar in skeletal and cardiac tissue in a grouped-statin study.</td><td>Too few samples to relate drug level to injury; subcellular distribution unknown.</td></tr><tr><td>Genetic and interaction-driven exposure</td><td>CYP3A5 and SLCO1B1 genotypes change plasma exposure; CYP3A4/P-gp/OATP1B1 inhibitors accompany most statin–quinolone case reports.</td><td>Higher plasma exposure is a pharmacokinetic cause of risk and does not show a mitochondrial interaction.</td></tr></tbody></table></div><h3 class="prof-sub">Exposure context for the experimental studies</h3><p class="body-text" style="max-width:780px;">Approximate µg/mL values are converted from the reported concentration using the free-base molecular weight and may differ slightly if a salt was used. The right-hand column gives each paper's own statement about clinical exposure; it is not an independent measurement, and the papers disagree with one another.</p><div class="prof-table-wrap"><table class="prof-table"><thead><tr><th>Study</th><th>Concentration and duration</th><th>≈ µg/mL</th><th>Authors' clinical comparison</th></tr></thead><tbody><tr><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan 2024 (complex IV, in vitro)</a></td><td>≈ 10 nM</td><td>≈ 0.006</td><td>Authors compare with muscle levels measured in five samples (est. 5–39 nM)</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan 2024 (complex III, in vitro)</a></td><td>Up to 1.5 mM</td><td>Up to ≈ 840</td><td>Abstract describes mid-micromolar inhibition; not a tissue level</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan 2024 (fibers, in vitro)</a></td><td>10 µM</td><td>≈ 5.6</td><td>Separate group of women</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano 2017</a></td><td>10 and 100 ng/mL; 24–48 h</td><td>0.01–0.1</td><td>Authors relate to clinical plasma range; concentration relevance not extracted</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-pgc1b2018">Mouse studies (PGC-1β)</a></td><td>5 mg/kg/day, 2 weeks</td><td>Dose, not concentration</td><td>Animal dose</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan 2024 (in vivo)</a></td><td>80 mg/day, 56 days</td><td>Plasma value not extracted</td><td>Maximum labeled dose</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-parker2013">STOMP</a></td><td>80 mg/day, 6 months</td><td>Plasma value not extracted</td><td>Maximum labeled dose</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="alt-bg-2" id="pn-recovery">
+      <div class="section-inner">
+        <div class="section-label">Injury, Recovery and Persistence</div>
+        <h2 class="section-title">What the Studies Show About Recovery</h2>
+        <div class="section-divider"></div>
+        <p class="body-text" style="max-width:780px;">No atorvastatin study in this collection demonstrates mitochondrial recovery after withdrawal. The only direct human tissue study took no post-withdrawal biopsy, the cell rescues were concurrent protection, and the one set of studies showing recovery describes clinical resolution of acute muscle injury in case reports. Recovery of a clinical endpoint is not recovery of mitochondrial function, and protection during co-treatment is not recovery after injury. Dechallenge and rechallenge experience in statin-associated muscle symptoms exists clinically but was not examined here as a mitochondrial observation, and a registered trial of atorvastatin dose and muscle mitochondrial function (NCT03351998) has posted results that were not extracted; both are recorded as outstanding.</p><p class="body-text" style="max-width:780px;"><strong>How the categories are used.</strong> <em>Recovered</em> is used here only for the clinical case-report outcome and is labeled as such. <em>Not evaluated</em> means the source shows no post-withdrawal observation was part of the study. <em>Not described</em> means the source reviewed does not say, so the question stays open. <em>Not applicable</em> is used for a mechanism that is not mitochondrial.</p><div class="prof-table-wrap"><table class="prof-table"><thead><tr><th>Study</th><th>Category</th><th>What was observed</th></tr></thead><tbody><tr><td><a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a></td><td><span class="rec-badge notevaluated">Recovery not evaluated</span></td><td>Respiration was measured at days 14, 28 and 56 while participants stayed on atorvastatin; there was no post-withdrawal biopsy. Slower postexercise oxygen-recovery kinetics were measured on treatment and describe how fast muscle recovers from exercise, not recovery from drug exposure.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a></td><td><span class="rec-badge protect">Protection during co-treatment</span></td><td>Mevalonate and N-acetylcysteine, given together with atorvastatin, reversed defects in complex proteins, ATP and insulin secretion. Concurrent protection, not recovery after established injury; no washout was tested.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a> · <a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a></td><td><span class="rec-badge notdescribed">Not described in source reviewed</span></td><td>Cross-sectional comparisons of tissue from patients; washout or post-withdrawal observation is not described in the abstract-level sources.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a> · <a class="ref-cite" href="evidence.html#ref-chung2008">Chung et al. 2008</a></td><td><span class="rec-badge notdescribed">Not described in source reviewed</span></td><td>Abstract-level sources do not describe a post-treatment observation period for the mitochondrial or sterol endpoints.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a></td><td><span class="rec-badge notdescribed">Not described in source reviewed</span></td><td>Six-month trial with clinical endpoints; recovery of mitochondrial function was not part of the design.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-rebalka2019">Rebalka et al. 2019</a> · <a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a> · <a class="ref-cite" href="evidence.html#ref-pgc1b2018">(author list not extracted) 2018</a></td><td><span class="rec-badge notdescribed">Not described in source reviewed</span></td><td>Cell and animal studies; withdrawal or reversibility is not described in the abstract-level sources.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-zhou2024">Zhou et al. 2024</a></td><td><span class="rec-badge recovered">Recovery demonstrated</span></td><td>Clinical resolution of rhabdomyolysis or myopathy in 16 of 16 case-report patients within about 3 to 28 days of stopping the drugs. Clinical recovery from an acute event in case reports; mitochondrial function was not measured and the recovery occurred with drug withdrawal and supportive care.</td></tr><tr><td><a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a></td><td><span class="rec-badge na">Not applicable</span></td><td>Persistent weakness despite withdrawal in anti-HMGCR disease is an autoimmune persistence, which responds to immunotherapy; it is not a mitochondrial recovery classification.</td></tr></tbody></table></div><p class="body-text" style="max-width:780px;">Partial recovery and persistent change during an observation period were looked for and not assigned to any study in the current collection. Recovery of a single endpoint is not recovery of mitochondrial function, tissue maintenance or regenerative capacity, and delayed manifestations after clearance of the drug cannot be addressed by studies that end shortly after exposure.</p>
+      </div>
+    </section>
+
+    <section class="alt-bg-1" id="pn-history">
+      <div class="section-inner">
+        <div class="section-label">Historical Development</div>
+        <h2 class="section-title">How the Evidence Developed</h2>
+        <div class="section-divider"></div>
+        <ul class="tl"><li><span class="tl-y">1980s</span><span class="tl-t">Atorvastatin (CI-981) synthesized at Warner-Lambert's Parke-Davis unit</span></li><li><span class="tl-y">Dec 1996</span><span class="tl-t">Lipitor approved in the United States (NDA 20-702)</span></li><li><span class="tl-y">2005</span><span class="tl-t">Randomized comparison: muscle ubiquinone falls with simvastatin but not atorvastatin <a class="ref-cite" href="evidence.html#ref-paiva2005">Päivä et al. 2005</a></span></li><li><span class="tl-y">2008</span><span class="tl-t">Whole-body oxidative metabolism unchanged by atorvastatin <a class="ref-cite" href="evidence.html#ref-chung2008">Chung et al. 2008</a></span></li><li><span class="tl-y">2012</span><span class="tl-t">FDA class-wide label changes on blood sugar, cognition and liver monitoring <a class="ref-cite" href="evidence.html#ref-fdadsc2012">U.S. Food and Drug Administration 2012</a>; heart-versus-skeletal-muscle ‘mitohormesis’ study <a class="ref-cite" href="evidence.html#ref-bouitbir2012">Bouitbir et al. 2012</a></span></li><li><span class="tl-y">2013</span><span class="tl-t">STOMP randomized trial of atorvastatin 80 mg and muscle function <a class="ref-cite" href="evidence.html#ref-parker2013">Parker et al. 2013</a>; UGT1A1*28 and lactone exposure <a class="ref-cite" href="evidence.html#ref-stormo2013">Stormo et al. 2013</a></span></li><li><span class="tl-y">2015</span><span class="tl-t">Statin lactones identified as complex III inhibitors <a class="ref-cite" href="evidence.html#ref-schirris2015">Schirris et al. 2015</a></span></li><li><span class="tl-y">2017</span><span class="tl-t">Atorvastatin, but not pravastatin, impairs human islet mitochondrial function <a class="ref-cite" href="evidence.html#ref-urbano2017">Urbano et al. 2017</a></span></li><li><span class="tl-y">2019</span><span class="tl-t">System xC− and glutamate efflux in statin-treated myotubes <a class="ref-cite" href="evidence.html#ref-rebalka2019">Rebalka et al. 2019</a></span></li><li><span class="tl-y">2020</span><span class="tl-t">Label adds immune-mediated necrotizing myopathy and revised myopathy warnings (per Pfizer label history)</span></li><li><span class="tl-y">2024</span><span class="tl-t">Progressive fall in human muscle respiration on 80 mg/day <a class="ref-cite" href="evidence.html#ref-ryan2024">Ryan et al. 2024</a>; ex vivo human heart and muscle <a class="ref-cite" href="evidence.html#ref-somers2024">Somers et al. 2024</a>; systematic review of statin–quinolone case reports <a class="ref-cite" href="evidence.html#ref-zhou2024">Zhou et al. 2024</a>; current label revised 4/2024 <a class="ref-cite" href="evidence.html#ref-lipitorlabel2024">U.S. Food and Drug Administration; Pfizer (Parke-Davis) 2024</a></span></li><li><span class="tl-y">2025–2026</span><span class="tl-t">TOMM40/TOMM22 and statin-impaired dynamics <a class="ref-cite" href="evidence.html#ref-yang2025">Yang et al. 2025</a>; astrocyte coenzyme Q deficiency <a class="ref-cite" href="evidence.html#ref-wojcicki2026">Wojcicki et al. 2026</a>; anti-HMGCR review <a class="ref-cite" href="evidence.html#ref-christopherstine2026">Christopher-Stine 2026</a></span></li></ul>
+      </div>
+    </section>
+
+    <section class="gap-section" id="pn-questions">
+      <div class="section-inner">
+        <div class="section-label">Open Questions</div>
+        <h2 class="section-title">Unanswered Scientific Questions</h2>
+        <div class="section-divider"></div>
+        <ul class="prof-list"><li>What biological mechanisms could explain delayed onset of muscle, glucose or neurological symptoms months or years after starting atorvastatin, or persistence after it is stopped?</li><li>Does the progressive fall in muscle respiration seen over 56 days at 80 mg/day continue, plateau or reverse on long-term treatment, at usual doses and after withdrawal?</li><li>Do atorvastatin or its lactone inhibit complex III or complex IV inside mitochondria at the concentrations reached in human muscle, and is that what drives the fall in respiration?</li><li>How much of the mitochondrial effect depends on reduced mevalonate flux (rescuable by mevalonate) and how much on direct drug action, in each tissue?</li><li>What determines susceptibility: genotype (SLCO1B1, CYP3A5, UGT1A1/1A3), age, sex, training state, thyroid and kidney function, and pre-existing mitochondrial vulnerability?</li><li>Does cumulative exposure matter more than dose, and do later insults such as infection, surgery, other drugs or intense exercise unmask an earlier effect?</li><li>Can two exposures that both lower muscle respiration (a statin and a fluoroquinolone) be additive or synergistic at the mitochondrial level, and how would that be distinguished from higher drug levels caused by pharmacokinetic interaction?</li><li>Is a reversible adaptive response (as in rat heart and oxidative mouse muscle) distinguishable in humans from early injury?</li></ul><div class="q-final"><span class="q-final-label">The question that frames the rest</span><p>Are we looking at the lasting consequences of the original injury, or an ongoing biological process that continues to generate new injury?</p></div><div class="hypothesis-note" style="max-width:760px;margin-top:1.6rem;"><i class="fas fa-scale-balanced"></i><p><strong>Scope.</strong> These are research questions, not assertions of causal mechanism. This profile is built from a structured literature collection, not an exhaustive census. Additional studies will be added as they are verified. See the <a class="ref-cite" href="evidence.html">Evidence page</a> for full references.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="text-decoration:none; display:block;">
+          <img src="images/dimd-logo.png" alt="DIMD — Drug-Induced Mitochondrial Dysfunction" class="nav-logo-img" width="396" height="192">
+          <div class="nav-logo-sub" style="margin-top:8px;">Science · Evidence · Policy</div>
+        </a>
+        <p>Patient-led · Evidence-focused · Science-driven.<br>
+        This site is for educational and advocacy purposes only and does not provide medical advice.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="science.html">Understanding DIMD</a>
+        <a href="fqad.html">FQAD</a>
+        <a href="evidence.html">Evidence &amp; References</a>
+      </div>
+      <div class="footer-col">
+        <h4>Act</h4>
+        <a href="registry.html">FQAD Registry</a>
+        <a href="action.html">Take Action</a>
+        <a href="https://doi.org/10.5281/zenodo.20128765" target="_blank" rel="noopener">FDA Petition</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="about.html">The Researcher</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:admin-dimd@proton.me">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DIMD Initiative — Johanna Ihli, BSN &nbsp;·&nbsp; ORCID: 0009-0008-1486-7242</p>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <a href="evidence.html">References</a>
+        <a href="mailto:admin-dimd@proton.me">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING MITOCHONDRIA -->
+  <script>
+  (function(){
+    const canvas=document.getElementById('mito-canvas');
+    const ctx=canvas.getContext('2d');
+    function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+    resize(); window.addEventListener('resize',resize);
+    function drawMito(ctx,x,y,rx,ry,angle,alpha){
+      ctx.save(); ctx.globalAlpha=alpha; ctx.translate(x,y); ctx.rotate(angle);
+      const c='#1A5C3E';
+      ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2); ctx.strokeStyle=c; ctx.lineWidth=1.6; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0,0,rx*.68,ry*.68,0,0,Math.PI*2); ctx.strokeStyle=c; ctx.lineWidth=1.0; ctx.stroke();
+      const folds=Math.max(2,Math.round(rx/11)), step=(ry*1.2)/(folds+1);
+      ctx.lineWidth=0.72;
+      for(let i=1;i<=folds;i++){
+        const fy=(-ry*.55)+(i*step),amp=rx*.23;
+        ctx.beginPath(); ctx.moveTo(-rx*.50,fy); ctx.bezierCurveTo(-rx*.16,fy-amp,rx*.16,fy+amp,rx*.50,fy); ctx.stroke();
+      }
+      [0.25,0.5,0.75,1.0,1.5,1.75].forEach(t=>{
+        const a2=t*Math.PI*2;
+        ctx.beginPath(); ctx.arc(Math.cos(a2)*rx*.68,Math.sin(a2)*ry*.68,rx*.036,0,Math.PI*2); ctx.fillStyle=c; ctx.fill();
+      });
+      ctx.restore();
+    }
+    const COUNT=22; const P=[];
+    function rp(edge){
+      const rx=14+Math.random()*42,ry=rx*(.34+Math.random()*.24);
+      const speed=.08+Math.random()*.16,dir=Math.random()*Math.PI*2;
+      let x,y;
+      if(edge){
+        const e=Math.floor(Math.random()*4);
+        if(e===0){x=Math.random()*canvas.width;y=-rx*2;}
+        else if(e===1){x=canvas.width+rx*2;y=Math.random()*canvas.height;}
+        else if(e===2){x=Math.random()*canvas.width;y=canvas.height+rx*2;}
+        else{x=-rx*2;y=Math.random()*canvas.height;}
+      }else{x=Math.random()*canvas.width;y=Math.random()*canvas.height;}
+      return{x,y,rx,ry,angle:Math.random()*Math.PI*2,drift:(Math.random()-.5)*.0025,alpha:.05+Math.random()*.20,vx:Math.cos(dir)*speed,vy:Math.sin(dir)*speed};
+    }
+    for(let i=0;i<COUNT;i++)P.push(rp(false));
+    function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<P.length;i++){
+        const p=P[i];p.x+=p.vx;p.y+=p.vy;p.angle+=p.drift;
+        const pad=p.rx*2.5;
+        if(p.x<-pad||p.x>canvas.width+pad||p.y<-pad||p.y>canvas.height+pad){P[i]=rp(true);continue;}
+        drawMito(ctx,p.x,p.y,p.rx,p.ry,p.angle,p.alpha);
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+  </script>
+
+  <script>
+  function toggleMobileNav() {
+    var nav = document.getElementById("mobileNav");
+    var btn = document.getElementById("hamburger");
+    if (!nav || !btn) return;
+    var isOpen = nav.classList.contains("open");
+    nav.classList.toggle("open", !isOpen);
+    btn.classList.toggle("open", !isOpen);
+    btn.setAttribute("aria-expanded", String(!isOpen));
+    nav.setAttribute("aria-hidden", String(isOpen));
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    // Wire hamburger button
+    var hamburgerBtn = document.getElementById("hamburger");
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener("click", function() { toggleMobileNav(); });
+    }
+    // Close nav when a link is tapped
+    var links = document.querySelectorAll(".mobile-nav a");
+    links.forEach(function(link) {
+      link.addEventListener("click", function() {
+        var nav = document.getElementById("mobileNav");
+        var btn = document.getElementById("hamburger");
+        if (nav) nav.classList.remove("open");
+        if (btn) { btn.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+      });
+    });
+  });
+  </script>
+  <script>
+  (function(){
+    var SECTIONS = [{"id": "pn-identity", "label": "Drug Identification"}, {"id": "pn-targets", "label": "Targets & Mechanisms"}, {"id": "pn-domains", "label": "Eight Mitochondrial Domains"}, {"id": "pn-additional", "label": "Additional Mechanisms"}, {"id": "pn-tissue", "label": "Tissue Evidence"}, {"id": "pn-clinical", "label": "Clinical & Regulatory"}, {"id": "pn-recovery", "label": "Recovery & Persistence"}, {"id": "pn-history", "label": "Historical Development"}, {"id": "pn-questions", "label": "Unanswered Questions"}];
+
+    var pageNav = document.getElementById('pageNav');
+    var toggle = document.getElementById('pageNavToggle');
+    var menu = document.getElementById('pageNavMenu');
+    var currentLabel = document.getElementById('pageNavCurrent');
+    var backToTop = document.getElementById('backToTop');
+    var toc = document.getElementById('pageToc');
+    var tocLinks = document.getElementById('pageTocLinks');
+    if (!pageNav || !toggle || !menu) return;
+
+    function buildLinks(container){
+      if (!container) return;
+      SECTIONS.forEach(function(s){
+        var el = document.getElementById(s.id);
+        if (!el) return;
+        var a = document.createElement('a');
+        a.href = '#' + s.id;
+        a.className = 'page-nav-link';
+        a.textContent = s.label;
+        a.dataset.target = s.id;
+        container.appendChild(a);
+      });
+    }
+    function makeTopLink(){
+      var a = document.createElement('a');
+      a.href = '#';
+      a.className = 'page-nav-link';
+      a.textContent = 'Top of Page';
+      a.dataset.target = '__top';
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        window.scrollTo({ top:0, behavior:'smooth' });
+        closeMenu(false);
+      });
+      return a;
+    }
+    if (menu) menu.appendChild(makeTopLink());
+    buildLinks(menu);
+    if (tocLinks) tocLinks.appendChild(makeTopLink());
+    buildLinks(tocLinks);
+
+    var links = document.querySelectorAll('.page-nav-link');
+    if (currentLabel && SECTIONS.length) currentLabel.textContent = SECTIONS[0].label;
+    var firstSectionLink = SECTIONS.length ? document.querySelector('.page-nav-link[data-target="' + SECTIONS[0].id + '"]') : null;
+    if (firstSectionLink) firstSectionLink.classList.add('active');
+
+    function openMenu(){
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      document.addEventListener('click', onDocClick);
+      document.addEventListener('keydown', onKeydown);
+    }
+    function closeMenu(focusToggle){
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKeydown);
+      if (focusToggle) toggle.focus();
+    }
+    function onDocClick(e){
+      if (!pageNav.contains(e.target) && !menu.contains(e.target)) closeMenu(false);
+    }
+    function onKeydown(e){
+      if (e.key === 'Escape') closeMenu(true);
+    }
+    toggle.addEventListener('click', function(){
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) closeMenu(false); else openMenu();
+    });
+    links.forEach(function(link){
+      link.addEventListener('click', function(){ closeMenu(false); });
+    });
+
+    function onBackToTopScroll(){
+      if (backToTop) {
+        if (window.scrollY > 900) backToTop.classList.add('visible');
+        else backToTop.classList.remove('visible');
+      }
+    }
+    window.addEventListener('scroll', onBackToTopScroll, { passive:true });
+    onBackToTopScroll();
+
+    if (backToTop) {
+      backToTop.addEventListener('click', function(){
+        window.scrollTo({ top:0, behavior:'smooth' });
+      });
+    }
+
+    function setActive(id){
+      var match = null;
+      for (var i=0;i<SECTIONS.length;i++){ if (SECTIONS[i].id === id){ match = SECTIONS[i]; break; } }
+      if (!match) return;
+      if (currentLabel) currentLabel.textContent = match.label;
+      links.forEach(function(link){
+        link.classList.toggle('active', link.dataset.target === id);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var sectionEls = SECTIONS.map(function(s){ return document.getElementById(s.id); }).filter(Boolean);
+      var sectionObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+      sectionEls.forEach(function(el){ sectionObserver.observe(el); });
+    }
+
+    if (toc) {
+      /* Bar appears only after the box has scrolled up out of view */
+      var onTocScroll = function(){
+        var past = toc.getBoundingClientRect().bottom <= 70;
+        pageNav.classList.toggle('visible', past);
+        if (!past) closeMenu(false);
+      };
+      window.addEventListener('scroll', onTocScroll, { passive:true });
+      window.addEventListener('resize', onTocScroll);
+      onTocScroll();
+    }
+  })();
+  </script>
+<script>
+  /* Beyond the Powerhouse: expand/collapse all; open a part when a link or hash points into it */
+  (function(){
+    var items = Array.prototype.slice.call(document.querySelectorAll('.bp-wrap .bp-item'));
+    var btn = document.getElementById('bpToggleAll');
+    function sync(){ if(!btn) return; var all = items.every(function(d){return d.open;}); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-pressed', String(all)); }
+    if (btn) btn.addEventListener('click', function(){ var all = items.every(function(d){return d.open;}); items.forEach(function(d){ d.open = !all; }); sync(); });
+    items.forEach(function(d){ d.addEventListener('toggle', sync); });
+    function openHash(){
+      var id = decodeURIComponent((location.hash||'').slice(1)); if(!id) return;
+      var el = document.getElementById(id); var d = el && el.closest && el.closest('details.bp-item');
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openHash); window.addEventListener('load', openHash);
+    sync();
+  })();
+</script>
+<script>
+  /* Profile page: gentle scroll reveal (same behavior as the Science page). Each element reveals once; content stays visible without JS,
+     with reduced-motion, or if anything below fails. */
+  (function(){
+    try {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var SEL = 'main section[id] .section-label, main section[id] .section-title, main section[id] .section-divider, ' +
+                'main section[id] .evd-badge, main section[id] .body-text, main section[id] .pull-quote, main section[id] .hypothesis-note, ' +
+                'main section[id] .stat-card, main section[id] .citation-card, main section[id] .drug-card, ' +
+                'main section[id] .hub-card, main section[id] .mission-statement, main section[id] .gap-list li, ' +
+                'main section[id] .bp-head > *, main section[id] .bp-item, main section[id] .bp-implications > *, ' +
+                'main section[id] .vv-sub, main section[id] .vv-questions, ' +
+                'main section[id] .prof-fact, main section[id] .res-card, main section[id] .prof-list li, main section[id] .prof-table-wrap, main section[id] .tl li, main section[id] .prof-sub';
+      var els = [].slice.call(document.querySelectorAll(SEL));
+      if (!els.length) return;
+      var done = function(el){ el.classList.add('rv-in'); setTimeout(function(){ el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-y'); }, 1000); };
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var above = en.boundingClientRect.bottom < 0;
+          if (!en.isIntersecting && !above) return;
+          io.unobserve(en.target);
+          if (above) { en.target.classList.add('rv-in'); en.target.classList.remove('rv'); return; }
+          done(en.target);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -2% 0px' });   /* fires as the top edge enters the viewport */
+      var heights = els.map(function(el){ return el.getBoundingClientRect().height; });
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function(el, i){
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.98) return;            /* already on screen (or above) at load: never hidden */
+        el.style.setProperty('--rv-y', Math.min(28, Math.max(6, heights[i] * 0.2)) + 'px');   /* 20% of own height, capped */
+        el.classList.add('rv'); io.observe(el);
+      });
+      document.documentElement.classList.add('js-reveal');   /* last step: only hide once everything is wired */
+    } catch (e) { document.documentElement.classList.remove('js-reveal'); }
+  })();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>
