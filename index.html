@@ -748,6 +748,11 @@
     .med-table tbody tr:hover { background:rgba(42,122,86,0.05); }
     .med-table tbody td { padding:0.65rem 0.9rem; color:var(--t2); line-height:1.50; font-weight:300; vertical-align:top; }
     .med-table tbody td:first-child { color:var(--t1); font-weight:500; }
+    .swipe-hint { display:none; align-items:center; gap:8px; font-size:0.78rem; font-weight:500; color:var(--e2-text); margin:0 0 0.5rem; }
+    .swipe-hint.show { display:flex; }
+    .swipe-hint svg { width:16px; height:16px; flex-shrink:0; animation:swipeNudge 1.8s ease-in-out infinite; }
+    @keyframes swipeNudge { 0%,100%{transform:translateX(0);} 50%{transform:translateX(5px);} }
+    @media (prefers-reduced-motion: reduce) { .swipe-hint svg { animation:none; } }
     .med-expand-source { font-size:0.76rem; color:var(--t3); margin-top:0.8rem; font-style:italic; }
 
     /* ══ HAMBURGER MOBILE NAV ══ */
@@ -1035,7 +1040,8 @@
               <div class="med-expand-body" id="medClassesBody">
                 <p class="med-expand-intro">A 2008 review in <em>Molecular Nutrition &amp; Food Research</em> summarized multiple medication classes that have been documented to affect mitochondrial function or induce mitochondrial damage. These included pain relievers and anti-inflammatory drugs, anesthetics, antiarrhythmics, antibiotics, antidepressants, antipsychotics, cholesterol-lowering medications and statins, chemotherapy agents, diabetes medications, HIV/AIDS medications, seizure medications, mood stabilizers, and Parkinson's disease medications.</p>
                 <p class="med-expand-disclaimer">This list is provided for educational and research-context purposes only. It is not a recommendation to stop, avoid, or change any medication. The purpose is to show that mitochondrial toxicity has been documented across multiple medication classes and may be relevant to broader drug-safety evaluation. Patients should speak with a qualified clinician before making any medication decisions.</p>
-                <div class="med-table-wrap">
+                <div class="swipe-hint" id="medSwipeHint" aria-hidden="true"><span>Swipe left for mitochondrial concern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+                <div class="med-table-wrap" id="medTableWrap">
                   <table class="med-table">
                     <thead><tr><th>Medication Class</th><th>Examples</th><th>Mitochondrial Concern</th></tr></thead>
                     <tbody>
@@ -1081,7 +1087,7 @@
               <div class="bmj-announce-label">BMJ Future Health Europe 2026</div>
               <h3 class="bmj-announce-title">Missed. Untracked. Uncounted.</h3>
               <div class="bmj-announce-date">Virtual Problem Clinic | Held November 17, 2026</div>
-              <p class="bmj-announce-text">A collaborative discussion addressing three critical questions surrounding fluoroquinolone-associated disability (FQAD) and fluoroquinolone toxicity: Why are patients missed, why are they not tracked, and why do they remain uncounted? <strong>Thank you to all who joined the virtual BMJ Problem Clinic on November 17, 2026. The recap and slides are now online.</strong></p>
+              <p class="bmj-announce-text">A collaborative webinar attended by 19 participants, addressing three critical questions surrounding fluoroquinolone-associated disability (FQAD) and fluoroquinolone toxicity: Why are patients missed, why are they not tracked, and why do they remain uncounted? <strong>Thank you to all who joined the virtual BMJ Problem Clinic on November 17, 2026. The recap and slides are now online.</strong></p>
             </div>
             <a href="bmj-2026.html#clinic" class="btn-primary">See the Recap <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </div>
@@ -1413,7 +1419,22 @@
     btn.classList.toggle('open', !isOpen);
     body.classList.toggle('open', !isOpen);
     btn.setAttribute('aria-expanded', !isOpen);
+    setTimeout(medSwipeCheck, 50);
   }
+  /* Swipe hint: only while the medication table can scroll sideways, hidden at the last column */
+  function medSwipeCheck() {
+    var w = document.getElementById('medTableWrap'), h = document.getElementById('medSwipeHint');
+    if (!w || !h) return;
+    var over = w.scrollWidth > w.clientWidth + 2;
+    var atEnd = w.scrollLeft + w.clientWidth >= w.scrollWidth - 2;
+    h.classList.toggle('show', over && !atEnd);
+  }
+  (function(){
+    var w = document.getElementById('medTableWrap');
+    if (w) w.addEventListener('scroll', medSwipeCheck, {passive:true});
+    window.addEventListener('resize', medSwipeCheck);
+    window.addEventListener('load', medSwipeCheck);
+  })();
   </script>
   <script>
   function toggleMobileNav() {

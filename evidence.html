@@ -173,6 +173,13 @@
     .ref-library::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(42,122,86,0.10),transparent); pointer-events:none; z-index:1; }
 
     /* Section nav / jump links */
+    .lit-nav-band { padding:2rem 0 0.6rem; }
+    .lit-nav-band .section-label { margin-bottom:1rem; }
+    .lit-nav-group { margin-bottom:0.6rem; }
+    .lit-nav-label { font-size:0.74rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--t3); margin-bottom:0.55rem; }
+    .lit-nav-label a { color:inherit; text-decoration:none; border-bottom:1px dotted var(--e3-border-lift); }
+    .lit-nav-band .ref-filter-bar { margin-top:1.1rem; margin-bottom:0.6rem; }
+    .ref-nav-btn span { white-space:normal; }
     .ref-nav { display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:2rem; }
     .ref-nav-btn { display:inline-flex; align-items:center; gap:7px; background:rgba(16,40,28,0.80); border:1px solid var(--e3-border); border-radius:9999px; padding:7px 16px; font-size:0.78rem; font-weight:500; color:var(--t2); text-decoration:none; transition:all 0.25s; cursor:pointer; }
     .ref-nav-btn:hover { background:rgba(42,122,86,0.10); border-color:var(--e3-border-lift); color:var(--t1); }
@@ -224,7 +231,8 @@
     .ref-tag.own { background:rgba(26,92,62,0.18); border:1px solid rgba(42,122,86,0.30); color:var(--t2); }
     .ref-title { font-size:0.90rem; color:var(--t2); line-height:1.55; font-weight:300; margin-bottom:0.3rem; font-style:italic; }
     .ref-entry[id], .reg-doc[id], .lit2026-card[id] { scroll-margin-top:96px; }
-    @media (max-width:860px) { .ref-entry[id], .reg-doc[id], .lit2026-card[id] { scroll-margin-top:84px; } }
+    .ref-section[id], .lit2026-section[id] { scroll-margin-top:96px; }
+    @media (max-width:860px) { .ref-entry[id], .reg-doc[id], .lit2026-card[id], .ref-section[id], .lit2026-section[id] { scroll-margin-top:84px; } }
     .ref-entry:target { border-color:rgba(61,158,114,0.45); }
     .ref-title a { color:inherit; text-decoration:none; border-bottom:1px dotted rgba(122,175,149,0.35); }
     .ref-title a:hover, .ref-title a:focus-visible { color:var(--t1); border-bottom-color:var(--e2); }
@@ -481,7 +489,7 @@
     }
     @media (max-width:420px) {
       .section-title { font-size:1.5rem; }
-      .ref-nav-btn span { display:none; }
+      .ref-nav-btn { line-height:1.3; }
     }
 
     /* ══ HAMBURGER MOBILE NAV ══ */
@@ -589,11 +597,7 @@
           </div>
           <div class="hero-badge">
             <i class="fas fa-book-open"></i>
-            <span><strong>76 references</strong> spanning foundational biology to 2026 literature</span>
-          </div>
-          <div class="hero-badge">
-            <i class="fas fa-file-contract"></i>
-            <span>FDA Docket <strong>FDA-2026-P-5116</strong> on record</span>
+            <span><strong>77 references</strong> spanning foundational biology to 2026 literature</span>
           </div>
         </div>
       </div>
@@ -605,6 +609,61 @@
         </div>
       </div>
     </div>
+
+    <!-- LITERATURE NAVIGATION -->
+    <section class="lit-nav-band" id="pn-litnav">
+      <div class="section-inner">
+        <div class="section-label">Browse the Literature</div>
+        <div class="lit-nav-group">
+          <div class="lit-nav-label">Core literature, by mechanism</div>
+          <nav class="ref-nav" aria-label="Core literature categories">
+            <a class="ref-nav-btn" href="#sec-foundations"><i class="fas fa-dna"></i> <span>Foundational Mito Biology</span></a>
+            <a class="ref-nav-btn" href="#sec-mtdna"><i class="fas fa-bolt"></i> <span>mtDNA Injury &amp; Energy Failure</span></a>
+            <a class="ref-nav-btn" href="#sec-fq"><i class="fas fa-capsules"></i> <span>Fluoroquinolone Mechanisms</span></a>
+            <a class="ref-nav-btn" href="#sec-clinical"><i class="fas fa-chart-line"></i> <span>Clinical Pattern</span></a>
+            <a class="ref-nav-btn" href="#sec-topo"><i class="fas fa-circle-nodes"></i> <span>Topoisomerase Crosswalk</span></a>
+            <a class="ref-nav-btn" href="#sec-broader"><i class="fas fa-globe"></i> <span>Broader DIMD Framework</span></a>
+          </nav>
+        </div>
+        <div class="lit-nav-group">
+          <div class="lit-nav-label"><a href="#sec-lit2026">2026 literature update</a>, by evidence type</div>
+          <nav class="ref-nav" aria-label="2026 literature categories">
+            <a class="ref-nav-btn" href="#sec-lit-human"><i class="fas fa-users"></i> <span>Human Population Evidence</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-signals"><i class="fas fa-chart-simple"></i> <span>Postmarketing Signals &amp; Cases</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-cell"><i class="fas fa-vial"></i> <span>Human Cell &amp; Tissue Models</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-otherdrugs"><i class="fas fa-pills"></i> <span>Other Drug-Class Evidence</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-qc"><i class="fas fa-recycle"></i> <span>Quality-Control Support</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-boundary"><i class="fas fa-scale-unbalanced"></i> <span>Mechanistic Boundaries</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-frameworks"><i class="fas fa-lightbulb"></i> <span>Hypotheses &amp; Frameworks</span></a>
+            <a class="ref-nav-btn" href="#sec-lit-regulatory"><i class="fas fa-landmark"></i> <span>Regulatory &amp; Clinical Resources</span></a>
+          </nav>
+        </div>
+        <!-- Filter / search -->
+      <div class="ref-filter-bar" role="search">
+        <div class="ref-filter-search">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="text" id="refSearchInput" placeholder="Search by author, title, or keyword…" aria-label="Search references by author, title, or keyword">
+        </div>
+        <select id="refTypeFilter" class="ref-filter-select" aria-label="Filter by evidence type">
+          <option value="">All evidence types</option>
+          <option value="primary">Primary / Experimental Study</option>
+          <option value="human">Human Population Evidence</option>
+          <option value="review">Review / Narrative Synthesis</option>
+          <option value="experimental">Cell &amp; Tissue Model</option>
+          <option value="signal">FAERS / Pharmacovigilance Signal</option>
+          <option value="case">Case Report</option>
+          <option value="computational">Computational Analysis</option>
+          <option value="hypothesis">Hypothesis &amp; Theory</option>
+          <option value="book">Clinical Reference / Book</option>
+          <option value="regulatory">Regulatory Document</option>
+          <option value="profile">Researcher Profile</option>
+        </select>
+        <button type="button" id="refFilterClear" class="ref-filter-clear">Clear filters</button>
+        <span class="ref-filter-count" id="refFilterCount"></span>
+      </div>
+        <p class="ref-empty-msg" id="refEmptyMsg">No references match your search. Try a different term or evidence type.</p>
+      </div>
+    </section>
 
     <!-- FEATURED PUBLICATIONS -->
     <section class="featured-pubs" id="pn-featured">
@@ -682,44 +741,10 @@
 
         <div class="org-note">
           <i class="fas fa-circle-info"></i>
-          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–76).</p>
+          <p><strong>Organization note:</strong> References are organized by mechanistic domain rather than organ system — reflecting the systems-level nature of drug-induced mitochondrial dysfunction. A study about mitochondrial ROS in neuronal cells and a study about tendon injury share a mechanistic root; separating them by organ would obscure the connection the DIMD framework is built to reveal. Each card states its evidence type plainly — reviews, primary experimental studies, human population studies, and clinical-reference books are not visually weighted the same way. Reference numbers correspond to the master bibliography (#1–77).</p>
         </div>
 
-        <!-- Filter / search -->
-        <div class="ref-filter-bar" role="search">
-          <div class="ref-filter-search">
-            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="text" id="refSearchInput" placeholder="Search by author, title, or keyword…" aria-label="Search references by author, title, or keyword">
-          </div>
-          <select id="refTypeFilter" class="ref-filter-select" aria-label="Filter by evidence type">
-            <option value="">All evidence types</option>
-            <option value="primary">Primary / Experimental Study</option>
-            <option value="human">Human Population Evidence</option>
-            <option value="review">Review / Narrative Synthesis</option>
-            <option value="experimental">Cell &amp; Tissue Model</option>
-            <option value="signal">FAERS / Pharmacovigilance Signal</option>
-            <option value="case">Case Report</option>
-            <option value="computational">Computational Analysis</option>
-            <option value="hypothesis">Hypothesis &amp; Theory</option>
-            <option value="book">Clinical Reference / Book</option>
-            <option value="regulatory">Regulatory Document</option>
-            <option value="profile">Researcher Profile</option>
-          </select>
-          <button type="button" id="refFilterClear" class="ref-filter-clear">Clear filters</button>
-          <span class="ref-filter-count" id="refFilterCount"></span>
-        </div>
-        <p class="ref-empty-msg" id="refEmptyMsg">No references match your search. Try a different term or evidence type.</p>
 
-        <!-- Jump nav -->
-        <div class="ref-nav">
-          <a class="ref-nav-btn" href="#sec-foundations"><i class="fas fa-dna"></i> <span>Foundational Mito Biology</span></a>
-          <a class="ref-nav-btn" href="#sec-mtdna"><i class="fas fa-bolt"></i> <span>mtDNA Injury &amp; Energy Failure</span></a>
-          <a class="ref-nav-btn" href="#sec-fq"><i class="fas fa-capsules"></i> <span>Fluoroquinolone Mechanisms</span></a>
-          <a class="ref-nav-btn" href="#sec-clinical"><i class="fas fa-chart-line"></i> <span>Clinical Pattern</span></a>
-          <a class="ref-nav-btn" href="#sec-topo"><i class="fas fa-circle-nodes"></i> <span>Topoisomerase Crosswalk</span></a>
-          <a class="ref-nav-btn" href="#sec-broader"><i class="fas fa-globe"></i> <span>Broader DIMD Framework</span></a>
-          <a class="ref-nav-btn" href="#sec-lit2026"><i class="fas fa-newspaper"></i> <span>2026 Literature Update</span></a>
-        </div>
 
         <!-- SECTION I -->
         <div class="ref-section" id="sec-foundations">
@@ -1572,16 +1597,6 @@
           <p><strong>Organization note:</strong> This 2026 evidence update is organized by <strong>evidence type</strong> rather than mechanism. Human epidemiology, FAERS pharmacovigilance signals, single case reports, laboratory/experimental models, computational analyses, hypothesis-and-theory frameworks, and regulatory or clinical-reference documents do not carry equal evidentiary weight, and this page aims to be explicit about that rather than presenting all citations as equivalent. Each entry states its evidence type plainly. References #35–37 extend the pattern to other drug classes (statins, antibiotic comparisons); Reference #38 is independent mechanistic support, not drug-injury evidence.</p>
         </div>
 
-        <div class="ref-nav">
-          <a class="ref-nav-btn" href="#sec-lit-human"><i class="fas fa-users"></i> <span>Human Population Evidence</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-signals"><i class="fas fa-chart-simple"></i> <span>Postmarketing Signals &amp; Cases</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-cell"><i class="fas fa-vial"></i> <span>Human Cell &amp; Tissue Models</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-otherdrugs"><i class="fas fa-pills"></i> <span>Other Drug-Class Evidence</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-qc"><i class="fas fa-recycle"></i> <span>Quality-Control Support</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-boundary"><i class="fas fa-scale-unbalanced"></i> <span>Mechanistic Boundaries</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-frameworks"><i class="fas fa-lightbulb"></i> <span>Hypotheses &amp; Frameworks</span></a>
-          <a class="ref-nav-btn" href="#sec-lit-regulatory"><i class="fas fa-landmark"></i> <span>Regulatory &amp; Clinical Resources</span></a>
-        </div>
 
         <!-- Human Population Evidence -->
         <div class="ref-section lit2026-group" id="sec-lit-human">
@@ -1636,6 +1651,29 @@
             <div class="ref-actions">
               <a href="https://doi.org/10.1002/phar.2841" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
               <span class="access-badge"><i class="fas fa-lock"></i> Publisher</span>
+            </div>
+          </div>
+
+          <div class="lit2026-card" id="ref-phang2025" data-evtype="human" data-search="phang bergstrom atayee hart cawthon blackwell kramer distefano kershaw cummings molina mito-modulatory medication use skeletal muscle bioenergetics older men women study of muscle mobility aging SOMMA medication load oxidative phosphorylation respirometry">
+            <div class="l26-top">
+              <div class="l26-top-left"><span class="ev-badge human">Human Observational Cohort · Cross-Sectional</span><span class="l26-num">Ref #77</span></div>
+              <span class="l26-year">2025</span>
+            </div>
+            <div class="l26-title">Mito-Modulatory Medication Use and Skeletal Muscle Bioenergetics Among Older Men and Women: The Study of Muscle, Mobility, and Aging</div>
+            <div class="l26-meta">Phang HJ, Bergstrom J, Atayee RS, Hart LA, Cawthon PM, Blackwell T, Kramer PA, Distefano G, Kershaw EE, Cummings SR, Molina AJA. · <em>Journal of Gerontology: Series A, Biological Sciences and Medical Sciences.</em> 2025;80(6):glaf063.</div>
+            <div class="l26-block">
+              <span class="l26-block-label">Finding</span>
+              <p>Cross-sectional analysis of <strong>448 adults aged 70–92</strong> (188 men, 260 women) from the Study of Muscle, Mobility, and Aging. <strong>51%</strong> used at least one medication from classes the authors defined as mito-modulatory. Mitochondrial function was measured ex vivo by high-resolution respirometry of permeabilized vastus lateralis fibers (maximal oxidative phosphorylation and electron transport capacity) and in vivo by ³¹P magnetic resonance spectroscopy (ATP production capacity). In men, use was associated with lower values on all three measures, with lower values at higher medication counts; in women, differences were largely absent after adjustment. The sex-by-use interaction was significant for the two respirometry measures (p = .029, p = .035) but not for ATP production capacity (p = .32).</p>
+            </div>
+            <div class="l26-block">
+              <span class="l26-block-label">Why it matters</span>
+              <p>Direct measurement of mitochondrial function in people taking commonly prescribed medications, relevant to the question of whether medication load is associated with mitochondrial capacity.</p>
+            </div>
+            <div class="l26-strength"><i class="fas fa-scale-balanced"></i> Observational, cross-sectional association — not causation. In men the differences attenuated after adjustment for multimorbidity and total medication number, and were not significant in the inverse-probability-weighted sensitivity analysis. Confounding by indication cannot be excluded; no dose, adherence or indication data were collected; individual drug effects and drug–drug interactions were not tested.</div>
+            <div class="l26-doi"><i class="fas fa-link"></i> DOI: <a href="https://doi.org/10.1093/gerona/glaf063" target="_blank" rel="noopener noreferrer">10.1093/gerona/glaf063</a> · PMID 40127000 · PMCID PMC12128851</div>
+            <div class="ref-actions">
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12128851/" target="_blank" rel="noopener noreferrer" class="ref-action-link">VIEW ARTICLE <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <span class="access-badge open"><i class="fas fa-lock-open"></i> Open Access (PMC)</span>
             </div>
           </div>
         </div>
